@@ -1,0 +1,15 @@
+# Store and check out every text file with LF line endings, on every OS.
+# Overrides core.autocrlf, so Windows stops printing "LF will be replaced by CRLF".
+* text=auto eol=lf
+
+# Binary assets: never touch line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.xlsx binary
