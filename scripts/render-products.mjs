@@ -478,34 +478,53 @@ function view(p, isSeries = false) {
           ${p.photos.length > 1 ? `<div class="pd-thumbs">${p.photos.map((src, i) => `<button type="button" class="pd-thumb${i === 0 ? " on" : ""}" data-src="${esc(src)}" aria-label="Foto ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`
     : `<div class="pd-main pd-noimg">${FRIDGE_ICON}</div>`;
 
+  // No price yet: same wording as the cards, set as plain text (not link-styled).
   const priceBlock = price
-    ? `<div class="pd-price">${price}</div>
-          <p class="pd-note">Harga dapat berubah, konfirmasi via WhatsApp.</p>`
-    : `<div class="pd-price pd-price-cta">Hubungi kami untuk harga</div>`;
+    ? `<div class="pd-price">${price}</div>`
+    : `<div class="pd-price pd-price-ask">Cek harga via WA</div>`;
+  const warrantyRow = p.specs.find((x) => /garansi/i.test(String(x.label)));
+  const warranty = warrantyRow ? String(warrantyRow.value).trim() : "";
+  const cta = price ? "Pesan via WhatsApp" : "Tanya harga & stok via WhatsApp";
   const stockBlock = soldOut(p)
     ? `<div class="pd-stock out">Stok habis</div>
           <p class="pd-note">Tanya inden atau produk pengganti lewat WhatsApp.</p>`
     : p.stock > 0
       ? `<div class="pd-stock">Tersedia</div>`
       : "";
+  // Phones show the first SPEC_PREVIEW rows; the rest open with "Lihat semua spesifikasi".
+  const SPEC_PREVIEW = 6;
   const specs = p.specs.length ? `
-      <div class="pd-section">
-        <h2>Spesifikasi ${esc(title)}${model ? ` ${esc(model)}` : ""}</h2>
+      <div class="pd-section pd-specs${p.specs.length > SPEC_PREVIEW ? " is-long" : ""}">
+        <h2>Spesifikasi${model ? ` <span class="pd-h2-sub">${esc(model)}</span>` : ""}</h2>
         <table class="spec-table"><tbody>
-          ${p.specs.map((x) => `<tr><th scope="row">${esc(x.label)}</th><td>${esc(x.value)}</td></tr>`).join("\n          ")}
-        </tbody></table>
+          ${p.specs.map((x, i) => `<tr${i >= SPEC_PREVIEW ? ' class="spec-more"' : ""}><th scope="row">${esc(x.label)}</th><td>${esc(x.value)}</td></tr>`).join("\n          ")}
+        </tbody></table>${p.specs.length > SPEC_PREVIEW ? `
+        <button type="button" class="spec-toggle" aria-expanded="false">Lihat semua spesifikasi (${p.specs.length})</button>` : ""}
       </div>
 ` : "";
+  // "- item" lines become a real list; other lines stay paragraphs.
+  const descHtml = (() => {
+    const out = []; let list = [];
+    const flush = () => { if (list.length) { out.push(`<ul>${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`); list = []; } };
+    for (const raw of description.split("\n")) {
+      const line = raw.trim();
+      if (!line) { flush(); continue; }
+      const m = line.match(/^[-•*]\s*(.+)$/);
+      if (m) list.push(m[1]); else { flush(); out.push(`<p>${esc(line)}</p>`); }
+    }
+    flush();
+    return out.join("");
+  })();
   const desc = description ? `
       <div class="pd-section">
         <h2>Deskripsi Produk</h2>
-        <div class="pd-desc">${esc(description)}</div>
+        <div class="pd-desc">${descHtml}</div>
       </div>
 ` : "";
   return {
     id: p.id, title, model, sub, price, description, gallery,
     priceHtml: `${priceBlock}\n          ${stockBlock}`,
-    specs, desc, msg: defaultMessage(p),
+    specs, desc, msg: defaultMessage(p), warranty, cta,
   };
 }
 
@@ -543,13 +562,13 @@ function renderDetailPage(e, entities) {
   const variantBlock = isSeries ? `
           <div class="pd-variants" role="group" aria-label="${vLabel}">
             <span class="pd-vlabel">${vLabel}</span>
-            ${e.members.map((m, i) => `<button type="button" class="pd-vbtn${i === 0 ? " on" : ""}" data-id="${esc(m.id)}" title="${esc(String(m.variant).trim())}">${esc(pdShort ? pdShort[i] : String(m.variant).trim())}</button>`).join("\n            ")}
+            ${e.members.map((m, i) => `<button type="button" class="pd-vbtn${i === 0 ? " on" : ""}" data-id="${esc(m.id)}" data-label="${esc(pdShort ? pdShort[i] : String(m.variant).trim())}" aria-pressed="${i === 0 ? "true" : "false"}" title="${esc(String(m.variant).trim())}">${esc(pdShort ? pdShort[i] : String(m.variant).trim())}</button>`).join("\n            ")}
           </div>` : "";
 
   const data = isSeries
     ? JSON.stringify(Object.fromEntries(e.members.map((m) => {
         const mv = view(m, true);
-        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, specs: mv.specs, desc: mv.desc, msg: mv.msg }];
+        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, priceText: mv.price || "Cek harga via WA", specs: mv.specs, desc: mv.desc, msg: mv.msg, warranty: mv.warranty, cta: mv.cta }];
       }))).replace(/</g, "\\u003c")
     : "";
   const seriesScript = isSeries ? `
@@ -566,12 +585,11 @@ function renderDetailPage(e, entities) {
         document.getElementById('pdPrice').innerHTML = v.price;
         document.getElementById('pdSpecs').innerHTML = v.specs;
         document.getElementById('pdDesc').innerHTML = v.desc;
-        var wa = document.getElementById('pdWa');
-        wa.dataset.msg = v.msg;
-        wa.dataset.product = v.title;
-        if (window.__waUrl) wa.href = window.__waUrl(v.msg);
-        document.title = v.title + ' — 23 Electronic';
-        document.querySelectorAll('.pd-vbtn').forEach(function (b) { b.classList.toggle('on', b.dataset.id === id); });
+        document.getElementById('pdWarranty').textContent = v.warranty ? 'Garansi ' + v.warranty : 'Garansi resmi pabrik';
+        var btn = document.querySelector('.pd-vbtn[data-id="' + id + '"]');
+        window.__pd.set({ msg: v.msg, product: v.title, cta: v.cta, price: v.priceText, variant: btn ? btn.dataset.label : '' });
+        document.title = v.title + (btn ? ' ' + btn.dataset.label : '') + ' — 23 Electronic';
+        document.querySelectorAll('.pd-vbtn').forEach(function (b) { var on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         if (fromClick && history.replaceState) history.replaceState(null, '', '#' + id);
       }
       document.querySelectorAll('.pd-vbtn').forEach(function (b) {
@@ -620,39 +638,22 @@ function renderDetailPage(e, entities) {
           ${groups.length ? `<div class="pd-tags">${groups.map((g) => `<span class="tag">${esc(g)}</span>`).join(" ")}</div>` : ""}
           <h1 id="pdTitle">${esc(title)}</h1>
           <p class="pd-model" id="pdSub">${esc(v.sub)}</p>${variantBlock}
-          <div id="pdPrice">
+          <div id="pdPrice" aria-live="polite">
           ${v.priceHtml}
-          </div>
-          <a href="#" id="pdWa" class="btn btn-wa pd-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}">${p.category === "ac" ? "Pesan Unit Only via WhatsApp" : "Chat WhatsApp"}</a>
-          <p class="pd-note">Stok dan harga final dikonfirmasi admin via WhatsApp.</p>
+          </div>${p.category === "ac" ? `
+          <label class="pd-opt">
+            <input type="checkbox" id="pdInstall" checked>
+            <span><b>Termasuk jasa pasang</b><small>Jasa pasang, vakum, pipa + kabel + selang 3 m, bracket outdoor. Biaya dikonfirmasi admin.</small></span>
+          </label>` : ""}
+          <a href="#" id="pdWa" class="btn btn-wa pd-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg><span id="pdWaLabel">${esc(v.cta)}</span></a>
+          <p class="pd-note">Harga dan stok final dikonfirmasi admin via WhatsApp.</p>${p.category === "ac" ? `
+          <a href="../pasang-ac.html" id="pdInstallCalc" class="pd-install-link">Hitung jasa pasang &amp; bahan tambahan ›</a>` : ""}
           <ul class="pd-trust">
-            <li>Garansi resmi pabrik</li>
+            <li id="pdWarranty">${v.warranty ? `Garansi ${esc(v.warranty)}` : "Garansi resmi pabrik"}</li>
             <li>Bisa diantar hari yang sama (area Ciputat, tergantung pesanan)</li>
-            <li>Cicilan DP 0% via Indodana, Kredivo, Akulaku, AEON, YES Credit</li>
+            <li>Cicilan DP 0% (admin Rp 200.000 flat) via Indodana, Kredivo, Akulaku, AEON, YES Credit, Shopee PayLater</li>
             <li>Toko fisik di Jl. Dewi Sartika, buka setiap hari 08.00–21.00</li>
-          </ul>${p.category === "ac" ? `
-          <div class="pd-install">
-            <div class="pd-install-h"><b>Jasa Pasang AC</b><span class="pd-install-price">Hubungi kami untuk harga</span></div>
-            <ul>
-              <li>Jasa pasang</li>
-              <li>Vakum</li>
-              <li>Pipa + kabel + selang 3m</li>
-              <li>Bracket outdoor</li>
-            </ul>
-            <a href="../pasang-ac.html" id="pdInstallBuy" class="btn btn-primary pd-install-buy">Beli dengan Jasa Pasang</a>
-            <a href="../pasang-ac.html?mode=satuan" class="pd-install-wa">Atau beli jasa satuan ›</a>
-            <script>
-              (function () {
-                var b = document.getElementById('pdInstallBuy');
-                b.addEventListener('click', function () {
-                  var t = document.getElementById('pdTitle'), s = document.getElementById('pdSub'), pk = document.querySelector('.pd-vbtn.on');
-                  var u = '../pasang-ac.html?produk=' + encodeURIComponent((t ? t.textContent : '') + (s && s.textContent ? ' ' + s.textContent : ''));
-                  if (pk) u += '&pk=' + encodeURIComponent(pk.textContent.trim());
-                  b.href = u;
-                });
-              })();
-            </script>
-          </div>` : ""}
+          </ul>
         </div>
       </div>
       <div id="pdSpecs">${v.specs}</div>
@@ -667,6 +668,15 @@ ${related.length ? `
 ` : ""}    </div>
   </section>
 
+  <!-- Phones: product-aware bar replaces the generic floating "Chat Admin" button -->
+  <div class="pd-bar" id="pdBar">
+    <div class="pd-bar-info">
+      <b>${esc(title)}</b>
+      <span><span id="pdBarVariant"${isSeries ? "" : " hidden"}>${esc(isSeries ? (pdShort ? pdShort[0] : String(e.members[0].variant).trim()) : "")}</span><span id="pdBarPrice">${esc(v.price || "Cek harga via WA")}</span></span>
+    </div>
+    <a href="#" id="pdBarWa" class="btn btn-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg>Tanya via WA</a>
+  </div>
+
   <div id="cta"></div>
   <div id="footer"></div>
 
@@ -679,6 +689,44 @@ ${related.length ? `
       document.getElementById('pdMain').src = b.dataset.src;
       document.querySelectorAll('.pd-thumb').forEach(function (x) { x.classList.toggle('on', x === b); });
     });
+    // One state for the WhatsApp message: the buy button and the phone bar always send the same text.
+    (function () {
+      document.body.classList.add('pd-page');
+      var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
+      var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
+      var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      function message() {
+        if (!inst) return S.msg;
+        return S.msg.replace(/[.\\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+      }
+      function render() {
+        var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;
+        [wa, barWa].forEach(function (a) { a.href = u; a.dataset.msg = m; a.dataset.product = S.product; a.target = '_blank'; a.rel = 'noopener'; });
+        lbl.textContent = S.cta; barP.textContent = S.price; barV.textContent = S.variant; barV.hidden = !S.variant;
+      }
+      window.__pd = { set: function (o) { for (var k in o) S[k] = o[k]; render(); } };
+      if (inst) inst.addEventListener('change', render);
+      render();
+      // The bar appears only while the main buy button is off screen.
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[0].isIntersecting); }).observe(wa);
+      else bar.classList.add('show');
+      var calc = document.getElementById('pdInstallCalc');
+      if (calc) calc.addEventListener('click', function () {
+        var t = document.getElementById('pdTitle'), s = document.getElementById('pdSub'), pk = document.querySelector('.pd-vbtn.on');
+        var u = '../pasang-ac.html?produk=' + encodeURIComponent((t ? t.textContent : '') + (s && s.textContent ? ' ' + s.textContent : ''));
+        if (pk) u += '&pk=' + encodeURIComponent(pk.textContent.trim());
+        calc.href = u;
+      });
+      // Specs re-render on variant change, so the toggle is delegated.
+      document.addEventListener('click', function (ev) {
+        var t = ev.target.closest('.spec-toggle');
+        if (!t) return;
+        var sec = t.closest('.pd-specs'), open = sec.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        t.textContent = open ? 'Sembunyikan spesifikasi' : 'Lihat semua spesifikasi (' + sec.querySelectorAll('tr').length + ')';
+      });
+    })();
   </script>${seriesScript}
 </body>
 </html>
