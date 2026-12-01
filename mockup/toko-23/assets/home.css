@@ -1,7 +1,7 @@
 /* =====================================================================
    23 Electronic — home page, marketplace storefront (category standard).
    Loaded only by index.html after styles.css; every rule is scoped to body.v2
-   so the other pages keep their look until this one is approved.
+   shared chrome, colours and product cards live in styles.css.
    ===================================================================== */
 
 body.v2 {
@@ -28,19 +28,6 @@ body.v2 :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 body.v2 svg use { pointer-events: none; }
 body.v2 h1, body.v2 h2 { text-wrap: balance; }
 
-/* shared header: calmer marketplace chrome */
-body.v2 .topbar { background: #fff; color: var(--ink-2); border-bottom: 1px solid var(--line); }
-body.v2 .topbar a { color: var(--ink-2); }
-body.v2 .topbar a:hover { color: var(--navy); }
-body.v2 .header { box-shadow: none; border-bottom: 1px solid var(--line); }
-body.v2 .header-search { border: 1px solid #cdd2da; border-radius: 10px; }
-body.v2 .header-search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-soft); }
-body.v2 .header-search .hs-btn { background: var(--navy); }
-body.v2 .header-search .hs-btn:hover { background: #18216e; }
-body.v2 .header-actions .nav-cta { border-radius: 10px; }
-body.v2 .subnav a:hover, body.v2 .subnav a.active { color: var(--navy); }
-body.v2 .subnav a.active { border-bottom-color: var(--navy); }
-body.v2 .cta-strip { background: var(--navy); }
 
 /* ---------- building blocks ---------- */
 body.v2 .mk { padding-bottom: 32px; }
@@ -155,36 +142,6 @@ body.v2 .assure small { font-size: 12.5px; color: var(--ink-2); }
    PRODUCT GRID (generated .card markup)
    ===================================================================== */
 body.v2 .pgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-body.v2 .pgrid .card {
-  border: 0; border-radius: var(--radius); box-shadow: var(--shadow);
-  transition: box-shadow .2s ease-out, transform .2s ease-out;
-}
-body.v2 .pgrid .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: transparent; }
-body.v2 .pgrid .card-img { border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
-body.v2 .pgrid .card-badge { border-radius: 6px; }
-body.v2 .pgrid .card-body { padding: 10px 12px 12px; }
-body.v2 .pgrid .card h3 { font-size: 14px; font-weight: 500; line-height: 1.35; margin-bottom: 4px; }
-body.v2 .pgrid .card h3 a.card-title {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-body.v2 .pgrid .card h3 a.card-title:hover { color: var(--navy); }
-body.v2 .pgrid .card-model { font-size: 12px; margin: 0 0 4px; }
-body.v2 .pgrid .card-variants { gap: 4px; margin: 2px 0 4px; }
-body.v2 .pgrid .cv-chip { min-height: 26px; padding: 2px 8px; font-size: 11.5px; border-radius: 6px; background: #fff; color: var(--ink); border: 1px solid #cdd2da; }
-body.v2 .pgrid .cv-chip:hover, body.v2 .pgrid .cv-chip.on { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
-body.v2 .pgrid .price { font-size: 17px; font-weight: 800; color: var(--ink); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
-body.v2 .pgrid .price.is-ask { font-size: 14px; color: var(--wa); }
-body.v2 .card-loc { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
-body.v2 .card-loc svg { width: 12px; height: 12px; }
-body.v2 .card-wa {
-  margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 38px; border-radius: 8px;
-  background: #fff; color: var(--wa); border: 1px solid var(--wa);
-  font-weight: 700; font-size: 13.5px; text-decoration: none;
-  transition: background-color .15s ease-out, color .15s ease-out;
-}
-body.v2 .card-wa svg { width: 16px; height: 16px; }
-body.v2 .card-wa:hover { background: var(--wa); color: #fff; }
 
 /* =====================================================================
    BRANDS, STORE, REVIEWS, SERVICE, FAQ, AREA

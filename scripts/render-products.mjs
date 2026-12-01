@@ -287,10 +287,13 @@ function card(e, prefix = "") {
               <div class="card-body">
                 <h3><a class="card-title" href="${esc(href)}">${esc(title)}</a></h3>
                 ${metaHtml ?? `<div class="card-meta">${esc(meta)}</div>`}
-                <div class="price">${esc(priceText)}</div>
+                <div class="price${/\d/.test(priceText) ? "" : " is-ask"}">${esc(priceText)}</div>
+                <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
+                <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="${esc(msg)}" aria-label="Tanya stok ${esc(title)} di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg>Tanya stok</a>
               </div>
             </div>`;
 }
+const WA_PATH = "M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z";
 
 // Flat list for the header search (public/assets/search-index.json). u = page path, k = extra search text.
 export function buildSearchIndex(products) {
@@ -467,7 +470,8 @@ function view(p, isSeries = false) {
   const model = String(p.model ?? "").trim();
   const sub = isSeries ? model : [model, String(p.variant ?? "").trim()].filter(Boolean).join(" · ");
   const price = formatPrice(p.price);
-  const description = String(p.description ?? "").trim();
+  // Excel/admin imports leave runs of \r before each \n; collapse them so the text keeps one line break per line.
+  const description = String(p.description ?? "").replace(/\r+\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
   const gallery = p.photos.length
     ? `<div class="pd-main"><img id="pdMain" src="${esc(p.photos[0])}" alt="${esc(p.alt || title)}"></div>

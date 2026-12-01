@@ -245,30 +245,6 @@
     (function () {
       var hero = document.getElementById('heroWa');
       if (hero) { hero.href = window.__waLink; hero.target = '_blank'; hero.rel = 'noopener'; }
-
-      // Every product card gets its own "Tanya stok" WhatsApp button with the product name in the message.
-      document.querySelectorAll('#featuredGrid .card').forEach(function (card) {
-        var body = card.querySelector('.card-body');
-        var titleEl = card.querySelector('.card-title') || card.querySelector('h3');
-        if (!body || !titleEl || body.querySelector('.card-wa')) return;
-        var name = titleEl.textContent.trim();
-        var model = card.querySelector('.card-model span');
-        var msg = 'Halo 23 Electronic, mau tanya stok & harga ' + name + (model && model.textContent.trim() ? ' ' + model.textContent.trim() : '') + '.';
-        var loc = document.createElement('div');
-        loc.className = 'card-loc';
-        loc.innerHTML = '<svg aria-hidden="true"><use href="#i-pin"/></svg>Ciputat';
-        body.appendChild(loc);
-        var a = document.createElement('a');
-        a.className = 'card-wa';
-        a.href = window.__waUrl ? window.__waUrl(msg) : window.__waLink;
-        a.target = '_blank'; a.rel = 'noopener';
-        a.innerHTML = '<svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya stok';
-        a.setAttribute('aria-label', 'Tanya stok ' + name + ' di WhatsApp');
-        body.appendChild(a);
-      });
-      document.querySelectorAll('#featuredGrid .price').forEach(function (p) {
-        if (!/\d/.test(p.textContent)) p.classList.add('is-ask');
-      });
     })();
   </script>
 </body>
