@@ -112,20 +112,16 @@ body.v2 .pick:hover { border-color: var(--navy); background: var(--navy-soft); }
 /* =====================================================================
    CATEGORIES
    ===================================================================== */
-body.v2 .cat-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+body.v2 .cat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 body.v2 .cat-row a {
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   padding: 10px 4px; border-radius: 10px;
-  font-size: 13.5px; font-weight: 700; color: var(--ink); text-align: center; text-decoration: none;
+  font-size: 15px; font-weight: 700; color: var(--ink); text-align: center; text-decoration: none;
   transition: background-color .15s ease-out;
 }
 body.v2 .cat-row a:hover { background: var(--navy-soft); }
-body.v2 .cat-thumb { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
-/* product photos carry the shop's frame template; zoom in on the product itself */
-body.v2 .cat-thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.7); transform-origin: 50% 56%; }
-body.v2 .cat-icon { background: var(--navy-soft); border-color: transparent; color: var(--navy); }
-body.v2 .cat-icon svg { width: 30px; height: 30px; }
-body.v2 .cat-pk { font-size: 20px; font-weight: 800; }
+body.v2 .cat-thumb { width: 100%; max-width: 168px; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); display: block; }
+body.v2 .cat-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; } /* whole photo, never cropped */
 
 /* =====================================================================
    ASSURANCE ROW
@@ -184,7 +180,7 @@ body.v2 .area-row li { padding: 6px 12px; border-radius: 999px; background: var(
    ===================================================================== */
 @media (max-width: 1080px) {
   body.v2 .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  body.v2 .cat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
 }
 @media (max-width: 900px) {
   body.v2 .banner-grid { grid-template-columns: 1fr; }
@@ -206,10 +202,10 @@ body.v2 .area-row li { padding: 6px 12px; border-radius: 999px; background: var(
   body.v2 .mk-panel { padding: 16px; }
   body.v2 .mk-head h2 { font-size: 18px; }
   /* categories scroll sideways like a marketplace app */
-  body.v2 .cat-row { display: flex; overflow-x: auto; gap: 4px; margin: 12px -16px 0; padding: 0 12px 4px; scrollbar-width: none; }
-  body.v2 .cat-row::-webkit-scrollbar { display: none; }
-  body.v2 .cat-row a { flex: 0 0 82px; padding: 6px 2px; font-size: 12.5px; }
-  body.v2 .cat-thumb { width: 62px; height: 62px; }
+  body.v2 .cat-row { gap: 4px; margin-top: 12px; }
+
+  body.v2 .cat-row a { padding: 6px 2px; font-size: 13px; }
+  body.v2 .cat-thumb { border-radius: 8px; }
   body.v2 .assure { gap: 8px; }
   body.v2 .assure li { padding: 12px; gap: 10px; align-items: flex-start; }
   body.v2 .assure svg { width: 24px; height: 24px; }

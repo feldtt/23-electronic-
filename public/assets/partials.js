@@ -18,25 +18,11 @@
   const isCat = (c) => cat === c ? ' class="active"' : '';
 
   // ===== Top utility bar =====
-  const topbar = `
-    <div class="topbar">
-      <div class="container">
-        <div class="top-left">
-          <span>📍 Jl. Dewi Sartika, Ciputat</span>
-          <span>🕗 Senin–Minggu 08.00–21.00</span>
-        </div>
-        <div class="top-right">
-          <a href="${telLink}">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1c0 9.39 7.61 17 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>
-            0811-1523-239
-          </a>
-          <a href="${base}kontak-lokasi.html">Kontak &amp; Lokasi</a>
-          <a href="${base}faq.html">Bantuan / FAQ</a>
-          <a href="${base}kebijakan-garansi.html">Garansi</a>
-        </div>
-      </div>
-    </div>
-  `;
+  // Retired 2026-12: address, hours and phone now sit in the header (header-info + phone button);
+  // Kontak, FAQ and Garansi are in the sub-nav and footer. Pages still have an empty #topbar slot.
+  const topbar = '';
+  const phoneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1c0 9.39 7.61 17 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>';
+  const pinIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
 
   // ===== Main header =====
   const header = `
@@ -53,6 +39,11 @@
           </a>
         </div>
         <div class="header-actions">
+          <a href="${base}kontak-lokasi.html" class="header-info">
+            <strong>Buka 08.00–21.00</strong>
+            <span>${pinIcon}Jl. Dewi Sartika, Ciputat</span>
+          </a>
+          <a href="${telLink}" class="header-call" aria-label="Telepon toko 0811-1523-239" title="0811-1523-239">${phoneIcon}</a>
           <a href="${waLink}" class="nav-cta" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
             <span class="nav-cta-text">Chat Admin</span>
@@ -78,7 +69,7 @@
         <a href="${base}promo/index.html" class="${isActive('promo')}">Promo</a>
         <a href="${base}review-dan-testimoni.html" class="${isActive('review')}">Review</a>
         <a href="${base}tentang-toko-23.html" class="${isActive('tentang')}">Tentang</a>
-        <a href="${base}kontak-lokasi.html" class="subnav-cta ${isActive('kontak')}">📍 Lokasi Toko</a>
+        <a href="${base}kontak-lokasi.html" class="subnav-cta ${isActive('kontak')}">${pinIcon} Lokasi Toko</a>
       </div>
     </nav>
   `;
