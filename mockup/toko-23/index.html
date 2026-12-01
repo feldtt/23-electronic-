@@ -46,42 +46,59 @@
         <a href="#" class="banner-credit wa-link" data-msg="Halo 23 Electronic, saya mau tanya cicilan untuk [produk yang dibeli].">
           <span class="bc-title">Cicilan DP 0%</span>
           <span class="bc-note">Admin Rp 200.000 flat · KTP + nomor HP aktif</span>
-          <span class="bc-logos">Indodana · Kredivo · Akulaku · AEON · YES Credit · Shopee PayLater</span>
+          <span class="bc-logos" aria-label="Penyedia cicilan: Indodana, Kredivo, Akulaku, AEON, YES Credit, Shopee PayLater"><i>Indodana</i><i>Kredivo</i><i>Akulaku</i><i>AEON</i><i>YES Credit</i><i>Shopee PayLater</i></span>
           <span class="bc-go">Tanya cicilan<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-
-        <!-- Produk yang paling sering ditanyakan. Ditulis langsung, jarang diganti.
-             Setiap item punya data-hero-page: import:mockup berhenti dengan pesan jelas kalau halaman produknya tidak ada.
-             SLOT MESIN CUCI: salin salah satu item di bawah setelah produk mesin cuci pertama dimasukkan (foto, nama, model, alamat halaman). -->
-        <div class="banner-picks">
-          <h2>Paling sering ditanyakan</h2>
-          <a class="pick" data-hero-page="ac-midea-msft-05crn8" href="produk/ac-midea-msft-05crn8.html">
-            <img src="/assets/uploads/produk-ac-midea-msft-05crn8.png" alt="AC Midea MSFT-05CRN8 1/2 PK" width="600" height="600">
-            <span class="pick-body"><strong>AC Midea 1/2 PK</strong><small>MSFT-05CRN8</small></span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="pick" data-hero-page="sharp-sj-236" href="produk/sharp-sj-236.html#kulkas-sharp-sj-236-mn-hs">
-            <img src="/assets/uploads/produk-kulkas-sharp-sj-236-mn-hs-1.png" alt="Kulkas 2 pintu Sharp SJ-236MN-HS" width="600" height="600">
-            <span class="pick-body"><strong>Kulkas 2 Pintu Sharp</strong><small>SJ-236MN-HS</small></span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- KATEGORI -->
+  <!-- PALING SERING DITANYAKAN: produk yang paling dekat ke chat, jadi tampil besar tepat di bawah banner.
+       Ditulis langsung, jarang diganti. Setiap kartu punya data-hero-page: import:mockup berhenti dengan pesan jelas kalau halaman produknya tidak ada.
+       SLOT MESIN CUCI: salin salah satu <article> di bawah setelah produk mesin cuci pertama dimasukkan (foto, nama, model, alamat halaman, pesan WA). -->
   <section class="mk-sec">
     <div class="container">
-      <div class="mk-panel">
-        <div class="mk-head"><h2>Kategori</h2><a href="produk/index.html">Lihat semua<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <nav class="cat-row" aria-label="Kategori produk">
-          <a href="produk/ac.html"><span class="cat-thumb"><img src="/assets/uploads/produk-ac-daikin-ftkh15yv14.png" alt="" width="600" height="600" loading="lazy"></span>AC Split</a>
-          <a href="produk/kulkas.html"><span class="cat-thumb"><img src="/assets/uploads/produk-kulkas-aqua-aqr-285-2-1.png" alt="" width="600" height="600" loading="lazy"></span>Kulkas</a>
-          <a href="produk/mesin-cuci.html"><span class="cat-thumb"><img src="/assets/uploads/produk-mesin-cuci-electrolux-ewt8078k6wa-1.png" alt="" width="600" height="600" loading="lazy"></span>Mesin Cuci</a>
-          <a href="produk/tv-dan-elektronik-rumah.html"><span class="cat-thumb"><img src="/assets/uploads/produk-tv-coocaa-43s3u-1.png" alt="" width="600" height="600" loading="lazy"></span>TV</a>
-        </nav>
+      <div class="mk-head mk-head-out"><h2>Paling sering ditanyakan</h2></div>
+      <div class="hot-row">
+        <article class="hot" data-hero-page="ac-midea-msft-05crn8">
+          <a class="hot-img" href="produk/ac-midea-msft-05crn8.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-ac-midea-msft-05crn8.png" alt="" width="600" height="600"></a>
+          <div class="hot-body">
+            <span class="hot-meta">AC Split · 1/2 PK</span>
+            <h3><a href="produk/ac-midea-msft-05crn8.html">AC Midea 1/2 PK</a></h3>
+            <span class="hot-model">MSFT-05CRN8</span>
+            <span class="hot-price">Cek harga via WA</span>
+            <div class="hot-actions">
+              <a href="#" class="mk-btn mk-btn-wa wa-link" data-msg="Halo 23 Electronic, mau tanya stok & harga AC Midea 1/2 PK MSFT-05CRN8."><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya stok</a>
+              <a href="produk/ac-midea-msft-05crn8.html" class="mk-link">Lihat detail</a>
+            </div>
+          </div>
+        </article>
+        <article class="hot" data-hero-page="sharp-sj-236">
+          <a class="hot-img" href="produk/sharp-sj-236.html#kulkas-sharp-sj-236-mn-hs" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-kulkas-sharp-sj-236-mn-hs-1.png" alt="" width="600" height="600"></a>
+          <div class="hot-body">
+            <span class="hot-meta">Kulkas · 2 Pintu</span>
+            <h3><a href="produk/sharp-sj-236.html#kulkas-sharp-sj-236-mn-hs">Kulkas 2 Pintu Sharp</a></h3>
+            <span class="hot-model">SJ-236MN-HS</span>
+            <span class="hot-price">Cek harga via WA</span>
+            <div class="hot-actions">
+              <a href="#" class="mk-btn mk-btn-wa wa-link" data-msg="Halo 23 Electronic, mau tanya stok & harga Kulkas 2 Pintu Sharp SJ-236MN-HS."><svg aria-hidden="true"><use href="#i-wa"/></svg>Tanya stok</a>
+              <a href="produk/sharp-sj-236.html#kulkas-sharp-sj-236-mn-hs" class="mk-link">Lihat detail</a>
+            </div>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI: jalan pintas ringkas (kategori juga ada di menu atas) -->
+  <section class="mk-sec mk-sec-tight">
+    <div class="container">
+      <nav class="cat-strip" aria-label="Kategori produk">
+        <a href="produk/ac.html"><span class="cat-thumb"><img src="/assets/uploads/produk-ac-daikin-ftkh15yv14.png" alt="" width="600" height="600" loading="lazy"></span>AC Split</a>
+        <a href="produk/kulkas.html"><span class="cat-thumb"><img src="/assets/uploads/produk-kulkas-aqua-aqr-285-2-1.png" alt="" width="600" height="600" loading="lazy"></span>Kulkas</a>
+        <a href="produk/mesin-cuci.html"><span class="cat-thumb"><img src="/assets/uploads/produk-mesin-cuci-electrolux-ewt8078k6wa-1.png" alt="" width="600" height="600" loading="lazy"></span>Mesin Cuci</a>
+        <a href="produk/tv-dan-elektronik-rumah.html"><span class="cat-thumb"><img src="/assets/uploads/produk-tv-coocaa-43s3u-1.png" alt="" width="600" height="600" loading="lazy"></span>TV</a>
+      </nav>
     </div>
   </section>
 
