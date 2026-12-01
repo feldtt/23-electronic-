@@ -12,10 +12,10 @@ body.v2 {
   --line: #e4e7ec;
   --navy: #1f2a8a;          /* from the logo */
   --navy-soft: #eceffb;
-  --red: #d42a1e;           /* shop facade red, promo badges only */
-  --wa: #0e7a40;
-  --wa-dark: #0a5f31;
-  --wa-soft: #e8f5ee;
+  --promo: #ffd84d;         /* promo surfaces (cicilan banner); orange is reserved for actions */
+  --wa: #d63d1e;           /* primary action: brand orange */
+  --wa-dark: #b9341a;
+  --wa-soft: #fdeee9;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.06);
   --shadow-hover: 0 6px 16px -4px rgba(16, 24, 40, 0.16);
@@ -83,14 +83,14 @@ body.v2 .bm-photo {
 body.v2 .banner-side { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
 body.v2 .banner-credit {
   display: flex; flex-direction: column; gap: 4px;
-  background: var(--red); color: #fff; border-radius: var(--radius);
+  background: var(--promo); color: #131a57; border-radius: var(--radius);
   padding: 18px 20px; text-decoration: none;
   transition: background-color .15s ease-out;
 }
-body.v2 .banner-credit:hover { background: #bb2419; }
+body.v2 .banner-credit:hover { background: #ffcf26; }
 body.v2 .bc-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 body.v2 .bc-note { font-size: 13.5px; font-weight: 600; }
-body.v2 .bc-logos { font-size: 12.5px; color: rgba(255,255,255,0.9); }
+body.v2 .bc-logos { font-size: 12.5px; color: #2b326b; }
 body.v2 .bc-go { display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; font-size: 14px; font-weight: 700; }
 body.v2 .bc-go svg { width: 16px; height: 16px; }
 
