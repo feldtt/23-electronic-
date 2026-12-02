@@ -1,0 +1,56 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Showcase AGATE-300",
+  "model": "AGATE-300",
+  "photo": "/assets/uploads/produk-showcase-rsa-agate-300-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-rsa-agate-300-1.png"
+  ],
+  "alt": "Showcase RSA AGATE-300 warna putih",
+  "description": "Fitur Utama:\n- Bodi warna putih\n- Pendingin dengan kipas besar, dingin merata\n- Lampu vertikal di dalam kabinet\n- Rak, kaki dan roda bisa diatur\n- Handle pintu\n- Refrigeran R600a, ramah lingkungan\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 1 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "282 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "5 (bisa diatur)"
+    },
+    {
+      "label": "Suhu",
+      "value": "+4 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "220 Watt"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220 V / 1 Phase"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    }
+  ],
+  "wa_message": "",
+  "order": 2013,
+  "stock": null,
+  "price": 4050000,
+  "featured": false,
+  "published": true
+}

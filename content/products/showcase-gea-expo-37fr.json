@@ -1,0 +1,64 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Showcase EXPO-37FR",
+  "model": "EXPO-37FR",
+  "photo": "/assets/uploads/produk-showcase-gea-expo-37fr-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-gea-expo-37fr-1.png"
+  ],
+  "alt": "Showcase GEA EXPO-37FR",
+  "description": "Fitur Utama:\n- Lampu LED spot light\n- Kipas pendingin besar (big fan cooling system)\n- Pintu kaca 2 lapis (tempered + tempered) dengan kunci\n- Evaporator roll-bond\n- Roda castor\n- Termostat analog\n- Ramah lingkungan (bebas CFC & HCFC)\n- 5 rak\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 1 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "271 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "5"
+    },
+    {
+      "label": "Suhu",
+      "value": "+2 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "180 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "54 x 56,5 x 171,4 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "47 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Analog"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 2002,
+  "stock": null,
+  "price": 4550000,
+  "featured": false,
+  "published": true
+}

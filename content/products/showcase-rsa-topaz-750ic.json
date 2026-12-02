@@ -1,0 +1,56 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Showcase TOPAZ-750IC",
+  "model": "TOPAZ-750IC",
+  "photo": "/assets/uploads/produk-showcase-rsa-topaz-750ic-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-rsa-topaz-750ic-1.png"
+  ],
+  "alt": "Showcase RSA TOPAZ-750IC",
+  "description": "Fitur Utama:\n- Frame pintu kaca ramping, produk lebih terlihat\n- Kanopi menyala untuk iklan\n- Pintu kaca 2 lapis, menutup sendiri\n- Kondensor bebas perawatan\n- Pendingin dengan kipas, frost free\n- Lampu LED internal\n- Kunci, rak kawat, kusen pintu PVC\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 2 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "730 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "8"
+    },
+    {
+      "label": "Suhu",
+      "value": "+4 s/d +10 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "450 Watt"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220 V / 1 Phase / 50 Hz"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R290"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "112 x 61 x 197,3 cm"
+    }
+  ],
+  "wa_message": "",
+  "order": 2015,
+  "stock": null,
+  "price": 10400000,
+  "featured": false,
+  "published": true
+}

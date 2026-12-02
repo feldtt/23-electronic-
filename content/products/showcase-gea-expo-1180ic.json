@@ -1,0 +1,64 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Showcase EXPO-1180IC",
+  "model": "EXPO-1180IC",
+  "photo": "/assets/uploads/produk-showcase-gea-expo-1180ic-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-gea-expo-1180ic-1.png"
+  ],
+  "alt": "Showcase GEA EXPO-1180IC Hitam",
+  "description": "Fitur Utama:\n- Lampu LED internal (spot light)\n- Pendingin dengan kipas (fan cooling system)\n- Body hitam, baja dicat\n- 3 pintu kaca 2 lapis dengan 1 lapisan Low-E, dengan handle\n- Termostat digital\n- Kanopi atas flat metal\n- Kunci pintu\n- 15 rak\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 3 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "1180 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "15"
+    },
+    {
+      "label": "Suhu",
+      "value": "+2 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "580 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R290"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "165 x 59,6 x 200,3 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "156 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Digital"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 2006,
+  "stock": null,
+  "price": 15750000,
+  "featured": false,
+  "published": true
+}

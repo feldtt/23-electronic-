@@ -1,0 +1,56 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Showcase EXPO-800AH/CN",
+  "model": "EXPO-800AH/CN",
+  "photo": "/assets/uploads/produk-showcase-gea-expo-800ah-cn-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-gea-expo-800ah-cn-1.png"
+  ],
+  "alt": "Showcase GEA EXPO-800AH/CN",
+  "description": "Fitur Utama:\n- Lampu LED\n- Rangka aluminium kokoh\n- Kanopi atas dengan lampu (flat lighted)\n- Pintu dengan kunci\n- Roda castor\n- 10 rak\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 2 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "800 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "10"
+    },
+    {
+      "label": "Suhu",
+      "value": "+4 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "630 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R134a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "106,2 x 68 x 200 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "132 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 2005,
+  "stock": null,
+  "price": 13400000,
+  "featured": false,
+  "published": true
+}

@@ -1,0 +1,64 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Showcase RUBY-200",
+  "model": "RUBY-200",
+  "photo": "/assets/uploads/produk-showcase-rsa-ruby-200-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-rsa-ruby-200-1.png"
+  ],
+  "alt": "Showcase RSA RUBY-200",
+  "description": "Fitur Utama:\n- No frost (tanpa bunga es)\n- Lampu LED internal dengan saklar\n- Pendingin dengan kipas (fan cooling system)\n- Termostat analog\n- Pintu kaca tempered 2 lapis\n- Handle pintu terintegrasi dan slot gembok\n- Rak bisa diatur, roda castor dan kaki\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 1 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "200 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "3 (bisa diatur)"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "180 Watt"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220 V / 1 Phase / 50 Hz"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R290"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "54 x 56 x 132,5 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "42 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Analog"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + 5 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 2011,
+  "stock": null,
+  "price": 2450000,
+  "featured": false,
+  "published": true
+}

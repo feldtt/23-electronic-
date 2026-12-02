@@ -1,0 +1,64 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Showcase EXPO-50FD",
+  "model": "EXPO-50FD",
+  "photo": "/assets/uploads/produk-showcase-gea-expo-50fd-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-gea-expo-50fd-1.png"
+  ],
+  "alt": "Showcase GEA EXPO-50FD",
+  "description": "Fitur Utama:\n- Lampu LED di bagian atas\n- Pendingin dengan kipas (cooling fan)\n- Body galvanis steel dilapisi powder coating\n- Pintu kaca frameless dengan kunci\n- Termostat analog\n- 2 rak bisa diatur\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase mini 1 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "52 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "2 (bisa diatur)"
+    },
+    {
+      "label": "Suhu",
+      "value": "+2 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "93 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "44,5 x 51 x 50,1 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "20,5 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Analog"
+    },
+    {
+      "label": "Garansi",
+      "value": "3 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 2001,
+  "stock": null,
+  "price": 2100000,
+  "featured": false,
+  "published": true
+}

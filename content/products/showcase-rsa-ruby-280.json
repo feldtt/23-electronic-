@@ -1,0 +1,60 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Showcase RUBY-280",
+  "model": "RUBY-280",
+  "photo": "/assets/uploads/produk-showcase-rsa-ruby-280-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-rsa-ruby-280-1.png"
+  ],
+  "alt": "Showcase RSA RUBY-280",
+  "description": "Fitur Utama:\n- No frost (tanpa bunga es)\n- Pendingin dengan kipas (fan cooling system)\n- Pintu kaca\n- 5 rak\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 1 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "280 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "5"
+    },
+    {
+      "label": "Suhu",
+      "value": "+2 s/d +8 °C"
+    },
+    {
+      "label": "Sistem Pendingin",
+      "value": "Kipas (fan cooling), no frost"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "190 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "54,8 x 53 x 174,5 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "61 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 2012,
+  "stock": null,
+  "price": 4100000,
+  "featured": false,
+  "published": true
+}

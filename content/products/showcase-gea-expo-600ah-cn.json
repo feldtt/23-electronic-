@@ -1,0 +1,56 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Showcase"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Showcase EXPO-600AH/CN",
+  "model": "EXPO-600AH/CN",
+  "photo": "/assets/uploads/produk-showcase-gea-expo-600ah-cn-1.png",
+  "photos": [
+    "/assets/uploads/produk-showcase-gea-expo-600ah-cn-1.png"
+  ],
+  "alt": "Showcase GEA EXPO-600AH/CN",
+  "description": "Fitur Utama:\n- Lampu LED\n- Rangka aluminium kokoh\n- Kanopi atas dengan lampu (flat lighted)\n- Pintu dengan kunci\n- Roda castor\n- 8 rak\n- Untuk minuman kaleng, minuman kemasan dan buah-buahan",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Showcase 2 pintu kaca"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "575 Liter"
+    },
+    {
+      "label": "Jumlah Rak",
+      "value": "8"
+    },
+    {
+      "label": "Suhu",
+      "value": "+4 s/d +8 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "450 Watt"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R134a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "95 x 63 x 190 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "110 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 2003,
+  "stock": null,
+  "price": 11200000,
+  "featured": false,
+  "published": true
+}
