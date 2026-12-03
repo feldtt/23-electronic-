@@ -190,6 +190,17 @@ function kgLabel(m) {
 }
 const kgValue = (l) => parseFloat(String(l).replace(",", ".")) || 99;
 
+// Kulkas / showcase / freezer: total litres from the first "Kapasitas ..." spec row that is about the whole unit
+// ("Kapasitas", "Kapasitas Total", "Kapasitas (Gross / Netto)"; not freezer/chiller/beku/simpan rows).
+// "1.050 Liter" -> 1050, "202 / 187 Liter" -> 202 (gross), "Bruto 222 L / Netto 205 L" -> 222.
+function literOf(m) {
+  const row = (m.specs || []).find((x) => /^kapasitas/i.test(x.label) && !/freezer|kulkas|chiller|beku|simpan/i.test(x.label) && /\d\s*(?:l\b|liter)/i.test(x.value));
+  const n = row && String(row.value).match(/(\d{1,3}(?:\.\d{3})+|\d+)/);
+  return n ? Number(n[1].replace(/\./g, "")) : null;
+}
+const LITER_BANDS = [[0, 199, "< 200 L"], [200, 399, "200 - 399 L"], [400, 599, "400 - 599 L"], [600, 899, "600 - 899 L"], [900, Infinity, "900 L ke atas"]];
+const literBand = (n) => (n == null ? "" : (LITER_BANDS.find(([lo, hi]) => n >= lo && n <= hi) || [])[2] || "");
+
 // TV filters: screen size ("43") from the Ukuran Layar spec or the "43\"" group, resolution bucket from the Resolusi spec.
 const specOf = (m, re) => ((m.specs || []).find((x) => re.test(String(x.label).trim())) || {}).value ?? "";
 const isSizeGroup = (g) => /^\d+\s*(?:"|”|″|inci|inch)$/i.test(String(g).trim());
@@ -284,7 +295,8 @@ function card(e, prefix = "") {
   const tipeGroups = e.category === "tv" ? e.groups.filter((g) => !isSizeGroup(g)) : e.groups;
   const sizes = [...new Set(e.members.map(tvSize).filter(Boolean))];
   const ress = [...new Set(e.members.map(tvRes).filter(Boolean))];
-  return `<div class="card" data-id="${esc(e.id)}" data-uk="${esc(sizes.join("|"))}" data-res="${esc(ress.join("|"))}" data-brand="${esc(brand)}" data-tipe="${esc(tipeGroups.join("|"))}" data-pk="${esc(pks.join("|"))}" data-kg="${esc(kgs.join("|"))}">
+  const lts = [...new Set(e.members.map((m) => literBand(literOf(m))).filter(Boolean))];
+  return `<div class="card" data-id="${esc(e.id)}" data-uk="${esc(sizes.join("|"))}" data-res="${esc(ress.join("|"))}" data-brand="${esc(brand)}" data-tipe="${esc(tipeGroups.join("|"))}" data-pk="${esc(pks.join("|"))}" data-kg="${esc(kgs.join("|"))}" data-lt="${esc(lts.join("|"))}">
               ${img}
               <div class="card-body">
                 <h3><a class="card-title" href="${esc(href)}">${esc(title)}</a></h3>
@@ -372,6 +384,11 @@ function wrapFilters(body, items, category = "ac") {
     const pks = cnt((e) => e.members.map(wash ? kgLabel : pkLabel).filter(Boolean));
     const pkSort = wash ? (a, b) => kgValue(a) - kgValue(b) : (a, b) => pkValue(a) - pkValue(b);
     blocks += filterBlock(wash ? "kg" : "pk", wash ? "Kapasitas" : "Daya (PK)", sorted(pks, pkSort).map((p) => [p, `${p} (${pks.get(p)})`]));
+  }
+  if (category === "kulkas" || category === "freezer") {
+    const lt = cnt((e) => e.members.map((m) => literBand(literOf(m))).filter(Boolean));
+    const order = LITER_BANDS.map((b) => b[2]);
+    blocks += filterBlock("lt", "Kapasitas (Liter)", sorted(lt, (a, b) => order.indexOf(a) - order.indexOf(b)).map((v) => [v, `${v} (${lt.get(v)})`]));
   }
   if (category === "tv") {
     const uk = cnt((e) => e.members.map(tvSize).filter(Boolean));

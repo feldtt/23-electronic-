@@ -1,7 +1,7 @@
 {
   "category": "freezer",
   "group": [
-    "Chest Freezer"
+    "Chest Freezer 2 Pintu"
   ],
   "series": "",
   "variant": "",
@@ -15,6 +15,10 @@
     {
       "label": "Tipe",
       "value": "Chest freezer 2 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "688 Liter"
     },
     {
       "label": "Kapasitas Beku",
