@@ -3,7 +3,10 @@
 //
 // Public (any device on the LAN, used by the website tracker):
 //   POST /api/track              records a pageview / click event
-// Admin (loopback only, needs header "X-Admin: 1"):
+// Admin login (loopback only, needs header "X-Admin: 1"; see scripts/admin-auth.mjs):
+//   POST /api/login {username, password}  sets an HttpOnly session cookie
+//   POST /api/logout             GET /api/session
+// Admin (loopback only, "X-Admin: 1" and a logged-in session):
 //   GET  /api/stats?days=7       aggregated traffic + WhatsApp numbers
 //   GET/POST /api/products       list / create
 //   PUT/DELETE /api/products/:id update / delete
@@ -16,6 +19,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createAuth } from "./admin-auth.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.ADMIN_PORT) || 8082;
@@ -29,6 +33,7 @@ const uploadDirs = [
 ];
 mkdirSync(analyticsDir, { recursive: true });
 mkdirSync(productsDir, { recursive: true });
+const auth = createAuth(root);
 
 const CATEGORIES = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
 const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "price", "featured", "published"];
@@ -38,31 +43,38 @@ const EVENT_TYPES = new Set(["pageview", "click_whatsapp", "click_call", "click_
 const isLoopback = (addr = "") => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(addr);
 const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 const json = (res, code, body) => {
-  res.writeHead(code, { "Content-Type": "application/json; charset=utf-8" });
+  res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
   res.end(JSON.stringify(body));
 };
+// Over the limit: stop keeping data and answer 413 (the rest of the upload is read and dropped).
 const readBody = (req, limit) => new Promise((resolve, reject) => {
-  const chunks = []; let size = 0;
+  const chunks = []; let size = 0; let over = false;
   req.on("data", (c) => {
+    if (over) return;
     size += c.length;
-    if (size > limit) { reject(Object.assign(new Error("Payload too large"), { code: 413 })); req.destroy(); return; }
+    if (size > limit) { over = true; chunks.length = 0; reject(Object.assign(new Error("Payload too large"), { code: 413 })); return; }
     chunks.push(c);
   });
   req.on("end", () => resolve(Buffer.concat(chunks)));
   req.on("error", reject);
 });
 
+// The admin UI runs on this computer (http://localhost:4321/admin/). Only those origins may
+// call the admin API from a browser, with cookies.
+function localOrigin(origin) {
+  try {
+    const u = new URL(origin);
+    return (u.protocol === "http:" || u.protocol === "https:") && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+  } catch { return false; }
+}
 function corsFor(req, res, isTrack) {
   const origin = req.headers.origin;
   if (isTrack) {
     res.setHeader("Access-Control-Allow-Origin", "*");
-  } else if (origin) {
-    let host = "";
-    try { host = new URL(origin).hostname; } catch { /* ignore */ }
-    if (host === "localhost" || host === "127.0.0.1" || host === "[::1]") {
-      res.setHeader("Access-Control-Allow-Origin", origin);
-      res.setHeader("Vary", "Origin");
-    }
+  } else if (origin && localOrigin(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Admin");
@@ -482,10 +494,25 @@ const server = http.createServer(async (req, res) => {
 
     if (!route.startsWith("/api/")) return json(res, 404, { error: "Not found" });
 
-    // Everything below is admin-only.
-    if (!isLoopback(req.socket.remoteAddress) || req.headers["x-admin"] !== "1") {
+    // Everything below is admin-only: this computer, the custom header (a plain form or link on
+    // another site cannot send it), and, when a browser sends an Origin, a local one.
+    if (!isLoopback(req.socket.remoteAddress) || req.headers["x-admin"] !== "1" || (req.headers.origin && !localOrigin(req.headers.origin))) {
       return json(res, 403, { error: "Only accessible from this computer" });
     }
+
+    if (route === "/api/login" && req.method === "POST") {
+      let body = null;
+      try { body = JSON.parse((await readBody(req, 2048)).toString("utf8")); } catch (e) { if (e.code === 413) throw e; }
+      const r = await auth.login(body, res);
+      return json(res, r.code, r.body);
+    }
+    if (route === "/api/logout" && req.method === "POST") { auth.logout(req, res); return json(res, 200, { ok: true }); }
+    const who = auth.session(req);
+    if (route === "/api/session" && req.method === "GET") {
+      if (who) return json(res, 200, { ok: true, user: who.user });
+      return json(res, 401, auth.hasPassword() ? { error: "Login required", login: true } : { error: "No admin password yet. In the project folder run: npm run admin:password", setup: true, login: true });
+    }
+    if (!who) return json(res, 401, { error: "Login required", login: true });
 
     if (route === "/api/stats" && req.method === "GET") {
       const days = Math.min(90, Math.max(1, Number(url.searchParams.get("days")) || 7));

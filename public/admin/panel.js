@@ -124,15 +124,57 @@
   enhanceAll();
 
   // ---------- api ----------
+  // credentials: 'include' sends the HttpOnly session cookie set by /api/login.
   async function api(path, opt = {}) {
     const res = await fetch(API + path, {
       ...opt,
+      credentials: 'include',
       headers: { 'X-Admin': '1', ...(opt.body && !(opt.body instanceof Blob) ? { 'Content-Type': 'application/json' } : {}), ...opt.headers },
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    if (res.status === 401 && data.login && path !== '/login') showLogin(data.setup ? data.error : '');
+    if (!res.ok) throw Object.assign(new Error(data.error || `Error ${res.status}`), { status: res.status, data });
     return data;
   }
+
+  // ---------- login ----------
+  // Everything typed here is sent as JSON text and only shown back with textContent.
+  function showLogin(msg) {
+    const box = $('#login');
+    if (box.hidden) { box.hidden = false; $('#lgPass').value = ''; setTimeout(() => $('#lgUser').focus(), 0); }
+    loginError(msg);
+  }
+  function loginError(msg) {
+    const el = $('#lgErr');
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = $('#lgUser').value.trim();
+    const password = $('#lgPass').value;
+    if (!username || !password) return loginError('Enter your username and password.');
+    const btn = $('#lgBtn'); btn.disabled = true; loginError('');
+    try {
+      await api('/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+      location.reload();
+    } catch (err) {
+      $('#lgPass').value = '';
+      if (err.status === 429) loginError(`Too many failed attempts. Try again in ${Math.ceil((err.data.retryAfter || 900) / 60)} minutes.`);
+      else if (err.status === 401 || err.status === 503) loginError(err.message);
+      else loginError('Could not reach the admin server. Is "npm run admin" running?');
+      btn.disabled = false; $('#lgPass').focus();
+    }
+  });
+  $('#logoutBtn').addEventListener('click', async () => {
+    try { await api('/logout', { method: 'POST' }); } catch { /* ignore */ }
+    location.reload();
+  });
+  // Hide the logo if the file is missing (replaces an inline onerror, which the CSP blocks).
+  document.querySelectorAll('.brand-logo').forEach((img) => {
+    const hide = () => { img.style.display = 'none'; };
+    if (img.complete && !img.naturalWidth) hide(); else img.addEventListener('error', hide);
+  });
 
   function toast(msg, err) {
     const t = document.createElement('div');
@@ -148,7 +190,8 @@
       await api('/products');
       el.className = 'srv ok'; el.lastElementChild.textContent = 'Server online';
       return true;
-    } catch {
+    } catch (err) {
+      if (err.status === 401) { el.className = 'srv ok'; el.lastElementChild.textContent = 'Server online'; return false; }
       el.className = 'srv bad'; el.lastElementChild.textContent = 'Server offline';
       return false;
     }
@@ -847,6 +890,10 @@
   const loadXlsx = () => window.XLSX ? Promise.resolve(window.XLSX) : (xlsxP ||= new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    // Pinned hash: a changed file on the CDN will not run.
+    s.integrity = 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==';
+    s.crossOrigin = 'anonymous';
+    s.referrerPolicy = 'no-referrer';
     s.onload = () => res(window.XLSX);
     s.onerror = () => { xlsxP = null; rej(new Error('Could not load the Excel library (internet needed). Use the CSV version instead.')); };
     document.head.appendChild(s);
@@ -1086,6 +1133,13 @@
     }
   }
 
-  checkServer().then((ok) => { if (ok) api('/products').then((r) => ($('#navCount').textContent = r.length)).catch(() => {}); });
-  route();
+  // Start: ask the server who is logged in. Not logged in -> the login screen, nothing else loads.
+  api('/session').then(() => {
+    $('#logoutBtn').hidden = false;
+    checkServer().then((ok) => { if (ok) api('/products').then((r) => ($('#navCount').textContent = r.length)).catch(() => {}); });
+    route();
+  }).catch((err) => {
+    if (err.status === 401) return; // showLogin() already ran inside api()
+    checkServer(); route(); // server offline: the pages show how to start it
+  });
 })();

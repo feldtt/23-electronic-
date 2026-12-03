@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <!-- Only this page's own scripts (plus the pinned SheetJS file for Excel import) may run, so text
+       typed into any box can never become code. API calls may only go to the local admin server. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:8082 http://127.0.0.1:8082; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Seller Center — 23 Electronic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +18,7 @@
   <div class="shell">
     <aside class="side" id="side">
       <div class="brand">
-        <img src="/assets/uploads/logo-23-electronic.png" alt="" onerror="this.style.display='none'">
+        <img src="/assets/uploads/logo-23-electronic.png" alt="" class="brand-logo">
         <div><b>23 Electronic</b><span>Seller Center</span></div>
       </div>
       <nav class="nav">
@@ -36,11 +40,30 @@
         <div class="top-right">
           <span class="srv" id="srv"><i></i><span>Checking server…</span></span>
           <button class="btn btn-ghost" id="rebuildBtn" title="Apply product changes to the website pages">Publish to website</button>
+          <button class="btn btn-ghost" id="logoutBtn" type="button" hidden>Sign out</button>
         </div>
       </header>
 
       <main id="view"></main>
     </div>
+  </div>
+
+  <div class="login" id="login" hidden>
+    <form class="login-card" id="loginForm" novalidate>
+      <div class="login-brand">
+        <img src="/assets/uploads/logo-23-electronic.png" alt="" class="brand-logo">
+        <div><b>23 Electronic</b><span>Seller Center</span></div>
+      </div>
+      <h2>Sign in</h2>
+      <label class="login-f">Username
+        <input id="lgUser" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="64" required>
+      </label>
+      <label class="login-f">Password
+        <input id="lgPass" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      </label>
+      <p class="login-err" id="lgErr" role="alert" hidden></p>
+      <button class="btn" id="lgBtn" type="submit">Sign in</button>
+    </form>
   </div>
 
   <div class="toasts" id="toasts"></div>
