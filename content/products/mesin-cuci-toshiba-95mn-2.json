@@ -19,10 +19,6 @@
       "value": "8,5 kg"
     },
     {
-      "label": "Kapasitas Pengering",
-      "value": "4,6 kg"
-    },
-    {
       "label": "Tipe",
       "value": "Twin Tub (2 tabung)"
     },
@@ -35,16 +31,12 @@
       "value": "220 V / 50 Hz"
     },
     {
-      "label": "Daya Pencucian",
-      "value": "370 Watt"
+      "label": "Daya Listrik",
+      "value": "135 W (cuci) / 370 W (pengering)"
     },
     {
-      "label": "Daya Pengering",
-      "value": "135 Watt"
-    },
-    {
-      "label": "Volume Air Maks.",
-      "value": "59 Liter"
+      "label": "Program Cuci",
+      "value": "2"
     },
     {
       "label": "Dimensi Unit (L x D x T)",
@@ -60,7 +52,7 @@
     },
     {
       "label": "Garansi",
-      "value": "2 Tahun Sparepart + 5 Tahun Motor"
+      "value": "5 Tahun Sparepart + 5 Tahun Motor"
     }
   ],
   "wa_message": "",

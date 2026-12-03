@@ -12,35 +12,19 @@
     "/assets/uploads/produk-ac-samsung-ar09tghqasinse.png"
   ],
   "alt": "",
-  "description": "Fitur Utama:\r\r\r\r\n- Digital Inverter Technology: suhu stabil tanpa sering hidup-mati\r\r\r\r\n- Fast Cooling: kipas berputar maksimal untuk pendinginan lebih cepat\r\r\r\r\n- HD Filter: menyaring debu, alergen, dan serbuk\r\r\r\r\n- 2-Way Auto Swing: arah udara bergerak otomatis ke dua arah",
+  "description": "Fitur Utama:\n- Fast Cool: pendinginan cepat\n- Good Sleep: suhu menyesuaikan saat tidur\n- Timer 24 jam dan Auto Restart\n- Mode dehumidifikasi (kurangi lembap)\n- Refrigeran R-32, rating energi 4 bintang",
   "specs": [
     {
       "label": "Produk SKU",
-      "value": "AR40F09D0AMNSE"
+      "value": "AR09TGHQASINSE"
     },
     {
       "label": "Type",
-      "value": "AC Inverter"
+      "value": "AC Standard (non-inverter)"
     },
     {
       "label": "Warna",
       "value": "Putih"
-    },
-    {
-      "label": "Daya Listrik (Watt)",
-      "value": "826 (150 - 1030) Watt"
-    },
-    {
-      "label": "Dimensi (p x t x l)",
-      "value": "72 x 29 x 20 cm"
-    },
-    {
-      "label": "Berat",
-      "value": "8 Kg"
-    },
-    {
-      "label": "Garansi",
-      "value": "1 Tahun Sparepart + 5 Tahun Kompresor"
     },
     {
       "label": "Daya PK",
@@ -48,7 +32,11 @@
     },
     {
       "label": "Kapasitas Pendinginan",
-      "value": "9000 (2700 - 9900) BTU/h"
+      "value": "9.000 BTU/h"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "824 Watt"
     },
     {
       "label": "Tipe Refrigerant",
@@ -59,20 +47,24 @@
       "value": "⌀1/4 ⌀3/8"
     },
     {
+      "label": "Dimensi (p x t x l)",
+      "value": "80,5 x 28,5 x 19,4 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "8,8 Kg"
+    },
+    {
       "label": "Dimensi Ou. (p x t x l)",
-      "value": "67 x 47 x 26 cm"
+      "value": "68,1 x 43,4 x 28,5 cm"
     },
     {
       "label": "Berat Outdoor",
-      "value": "17 Kg"
+      "value": "24 Kg"
     },
     {
-      "label": "Made In",
-      "value": "China"
-    },
-    {
-      "label": "CSPF Rating",
-      "value": "4.84"
+      "label": "Rating Energi",
+      "value": "4 Bintang"
     }
   ],
   "wa_message": "",

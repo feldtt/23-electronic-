@@ -5,26 +5,18 @@
   ],
   "series": "Toshiba 75MN",
   "variant": "Pink",
-  "title": "Toshiba 7,5 Kg Twin Tube",
+  "title": "Toshiba 6,5 Kg Twin Tube",
   "model": "VH-H75MN-WR",
   "photo": "/assets/uploads/produk-mesin-cuci-toshiba-75mn-1.png",
   "photos": [
     "/assets/uploads/produk-mesin-cuci-toshiba-75mn-1.png"
   ],
   "alt": "Toshiba 75MN VH-H75MN-WR warna Pink",
-  "description": "Mesin cuci 2 tabung Toshiba dengan kapasitas cuci 7,5 kg, bak cuci dan pengering terpisah serta filter bebas kotoran, sehingga mencuci dan mengeringkan baju jadi lebih cepat dan praktis.\r\nSistem kerja motor yang kuat membuat mesin tahan lama dan hemat listrik. Putaran drum yang lembut membuat serat kain lebih terawat dan tidak mudah rusak.\r\n\r\nFitur Utama:\r\n- Filter kotoran tipe kaset (lint filter cassette type)\r\n- Program cuci Heavy / Normal\r\n- Golden Soak Period (perendaman)\r\n- 2 saluran air masuk (water inlet)\r\n- Timer cuci dan timer pengering\r\n- Tutup transparan\r\n- SuperJet Spin",
+  "description": "Mesin cuci 2 tabung Toshiba dengan kapasitas cuci 6,5 kg, bak cuci dan pengering terpisah serta filter bebas kotoran, sehingga mencuci dan mengeringkan baju jadi lebih cepat dan praktis.\r\nSistem kerja motor yang kuat membuat mesin tahan lama dan hemat listrik. Putaran drum yang lembut membuat serat kain lebih terawat dan tidak mudah rusak.\r\n\r\nFitur Utama:\r\n- Filter kotoran tipe kaset (lint filter cassette type)\r\n- Program cuci Heavy / Normal\r\n- Golden Soak Period (perendaman)\r\n- 2 saluran air masuk (water inlet)\r\n- Timer cuci dan timer pengering\r\n- Tutup transparan\r\n- SuperJet Spin",
   "specs": [
     {
-      "label": "Kapasitas Cuci (Kotor)",
-      "value": "7,5 kg"
-    },
-    {
-      "label": "Kapasitas Cuci (Bersih)",
+      "label": "Kapasitas Cuci",
       "value": "6,5 kg"
-    },
-    {
-      "label": "Kapasitas Pengering",
-      "value": "4,6 kg"
     },
     {
       "label": "Tipe",
@@ -39,24 +31,12 @@
       "value": "220 V / 50 Hz"
     },
     {
-      "label": "Daya Pencucian",
-      "value": "440 Watt"
+      "label": "Daya Listrik",
+      "value": "120 W (cuci) / 340 W (pengering)"
     },
     {
-      "label": "Daya Pengering",
-      "value": "235 Watt"
-    },
-    {
-      "label": "Volume Air Maks.",
-      "value": "59 Liter"
-    },
-    {
-      "label": "Ukuran Tabung Cuci (L x D x T)",
-      "value": "414 x 418 x 502 mm"
-    },
-    {
-      "label": "Ukuran Tabung Pengering (L x D x T)",
-      "value": "248 x 387 mm"
+      "label": "Program Cuci",
+      "value": "2"
     },
     {
       "label": "Dimensi Unit (L x D x T)",
@@ -68,11 +48,11 @@
     },
     {
       "label": "Berat Bersih",
-      "value": "19,5 kg"
+      "value": "18 kg"
     },
     {
       "label": "Garansi",
-      "value": "2 Tahun Sparepart + 5 Tahun Motor"
+      "value": "5 Tahun Sparepart + 5 Tahun Motor"
     }
   ],
   "wa_message": "",
