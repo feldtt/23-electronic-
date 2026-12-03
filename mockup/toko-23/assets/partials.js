@@ -24,6 +24,40 @@
   const phoneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1c0 9.39 7.61 17 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>';
   const pinIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
 
+  // ===== All-categories panel (grid icon left of the search box, desktop) =====
+  // Everything that left the sub-nav lives here, so the bar itself only shows the main categories.
+  const q = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
+  const CAT_COLS = [
+    ['AC', `${base}produk/ac.html`, [['AC Standard', q('ac', 'Standard')], ['AC Low Watt', q('ac', 'Low Watt')], ['AC Inverter', q('ac', 'Inverter')], ['Kalkulator PK', `${base}kalkulator-pk.html`]]],
+    ['Kulkas', `${base}produk/kulkas.html`, [['Kulkas 1 Pintu', q('kulkas', 'Kulkas 1 Pintu')], ['Kulkas 2 Pintu', q('kulkas', 'Kulkas 2 Pintu')], ['Showcase', q('kulkas showcase')]]],
+    ['Freezer', `${base}produk/freezer.html`, [['Chest Freezer 1 Pintu', q('freezer', 'Chest Freezer 1 Pintu')], ['Chest Freezer 2 Pintu', q('freezer', 'Chest Freezer 2 Pintu')]]],
+    ['Mesin Cuci', `${base}produk/mesin-cuci.html`, [['1 Tabung (Top Loading)', q('mesin cuci', 'Top Loading')], ['2 Tabung (Twin Tube)', q('mesin cuci', 'Twin Tube')]]],
+    ['TV & Elektronik', `${base}produk/tv-dan-elektronik-rumah.html`, [['Smart TV', q('tv', 'Smart TV')], ['Google TV', q('tv', 'Google TV')], ['Digital TV', q('tv', 'Digital TV')]]],
+  ];
+  const ico = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const MORE = [
+    ['Semua Produk', `${base}produk/index.html`, ico('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')],
+    ['Jasa Service', `${base}jasa-service/index.html`, ico('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>')],
+    ['Area Layanan', `${base}area-layanan/index.html`, ico('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>')],
+    ['Promo', `${base}promo/index.html`, ico('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>')],
+    ['Review', `${base}review-dan-testimoni.html`, ico('<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>')],
+    ['Tentang Toko', `${base}tentang-toko-23.html`, ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')],
+    ['FAQ', `${base}faq.html`, ico('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')],
+    ['Lokasi Toko', `${base}kontak-lokasi.html`, ico('<path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M9 20v-6h6v6"/>')],
+  ];
+  const catPanel = `
+          <div class="hcat" id="hcat">
+            <button type="button" class="hcat-btn" id="hcatBtn" aria-label="Semua kategori" aria-haspopup="true" aria-expanded="false" aria-controls="hcatPanel" title="Semua kategori">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>
+            </button>
+            <div class="hcat-panel" id="hcatPanel">
+              <div class="hcat-h">Kategori produk</div>
+              <div class="hcat-cols">${CAT_COLS.map(([t, u, subs]) => `<div><a class="hcat-t" href="${u}">${t.replace('&', '&amp;')}</a>${subs.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
+              <div class="hcat-h">Lainnya</div>
+              <div class="hcat-more">${MORE.map(([l, h, i]) => `<a href="${h}">${i}<span>${l}</span></a>`).join('')}</div>
+            </div>
+          </div>`;
+
   // ===== Main header =====
   const header = `
     <header class="header">
@@ -31,6 +65,7 @@
         <a href="${base}index.html" class="logo" aria-label="23 Electronic">
           <img src="/assets/uploads/logo-23-electronic.png" alt="23 Electronic" class="logo-img" width="180" height="56" />
         </a>
+        ${catPanel}
         <div class="header-search">
           <input class="hs-input" type="text" placeholder="Cari produk: AC, Kulkas, Mesin Cuci..." aria-label="Cari produk" id="hsInput" />
           <a class="hs-btn" href="${waLink}" target="_blank" rel="noopener" id="hsBtn">
@@ -61,7 +96,7 @@
         <a href="${base}index.html" class="${isActive('home')}">Beranda</a>
         <a href="${base}produk/index.html" class="${isActive('produk')}">Semua Produk</a>
         <div class="nav-dd" id="ddAc"><a href="${base}produk/ac.html"${isCat('ac')}>AC <span class="dd-caret">&#9662;</span></a><div class="dd-panel" id="ddAcPanel"></div></div>
-        <a href="${base}produk/kulkas.html"${isCat('kulkas')}>Kulkas</a>
+        <div class="nav-dd" id="ddKulkas"><a href="${base}produk/kulkas.html"${isCat('kulkas')}>Kulkas <span class="dd-caret">&#9662;</span></a><div class="dd-panel" id="ddKulkasPanel"></div></div>
         <a href="${base}produk/freezer.html"${isCat('freezer')}>Freezer</a>
         <a href="${base}produk/mesin-cuci.html"${isCat('mesin-cuci')}>Mesin Cuci</a>
         <a href="${base}produk/tv-dan-elektronik-rumah.html"${isCat('tv-dan-elektronik-rumah')}>TV &amp; Elektronik</a>
@@ -390,7 +425,7 @@
       }
       s = s.replace(/ standar /g, ' standard ').replace(/ (hemat|irit|lowatt) /g, ' low watt ');
       const tokens = norm(s).split(' ').filter((t) => t && t !== 'pk');
-      const label = [cat ? CAT_LABEL[cat] : '', g || '', pk !== null ? `${pkText(pk)} PK` : '', ...tokens].filter(Boolean).join(' ') || String(q || '').trim();
+      const label = [cat && !String(g || '').toLowerCase().startsWith(CAT_LABEL[cat].toLowerCase()) ? CAT_LABEL[cat] : '', g || '', pk !== null ? `${pkText(pk)} PK` : '', ...tokens].filter(Boolean).join(' ') || String(q || '').trim();
       const out = { exact: [], near: [], label, cat, pk, tokens };
       if (!cat && pk === null && !tokens.length) return out;
       const pool = (index || []).filter((x) => (!cat || x.c === cat) && (!g || (x.g || []).includes(g)));
@@ -470,7 +505,7 @@
     fetch('/assets/search-index.json').then((r) => r.json()).then((all) => {
       const ac = all.filter((x) => x.c === 'ac');
       if (!ac.length) return;
-      const groups = [...new Set(ac.flatMap((x) => x.g || []))].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+      const groups = [...new Set(ac.flatMap((x) => x.g || []))].filter((g) => !/\bPK$/i.test(g)).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
       const groupHtml = groups.map((g) => {
         const inG = ac.filter((x) => (x.g || []).includes(g));
         const pks = [...new Set(inG.flatMap((x) => x.v))].sort((a, b) => a - b);
@@ -480,6 +515,85 @@
       panel.innerHTML = `<ul class="dd-l1"><li class="dd-has"><a href="${url('ac')}">AC Split <small>${ac.length}</small></a><ul class="dd-sub"><li><a href="${url('ac')}"><b>Semua AC Split</b></a></li>${groupHtml}</ul></li><li><a href="${base}kalkulator-pk.html">Kalkulator PK</a></li><li><a href="${base}produk/ac.html">Halaman AC (dengan paket pasang)</a></li></ul>`;
       document.getElementById('ddAc').classList.add('ready');
     }).catch(() => {});
+  })();
+
+  // Kulkas menu: Kulkas 1 Pintu / Kulkas 2 Pintu > merek, Showcase > 1/2/3 pintu. Same source and look as the AC menu.
+  (function () {
+    const panel = document.getElementById('ddKulkasPanel');
+    if (!panel) return;
+    const url = (q, g) => `${base}cari.html?q=${encodeURIComponent(q)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    fetch('/assets/search-index.json').then((r) => r.json()).then((all) => {
+      const kul = all.filter((x) => x.c === 'kulkas');
+      if (!kul.length) return;
+      const inG = (g) => kul.filter((x) => (x.g || []).includes(g));
+      const brands = (list) => {
+        const m = new Map();
+        for (const x of list) { const b = String(x.t).split(' ')[0]; const k = b.toLowerCase(); m.set(k, { name: (m.get(k) || {}).name || b, n: ((m.get(k) || {}).n || 0) + 1 }); }
+        return [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
+      };
+      const row = (href, label, n) => `<li><a href="${href}">${esc(label)} <small>${n}</small></a></li>`;
+      let html = '';
+      for (const g of ['Kulkas 1 Pintu', 'Kulkas 2 Pintu']) {
+        const list = inG(g);
+        if (!list.length) continue;
+        html += `<li class="dd-has"><a href="${url('kulkas', g)}">${g} <small>${list.length}</small></a><ul class="dd-sub"><li><a href="${url('kulkas', g)}"><b>Semua ${g}</b></a></li>${brands(list).map((b) => row(url(`kulkas ${b.name}`, g), b.name, b.n)).join('')}</ul></li>`;
+      }
+      const sc = kul.filter((x) => (x.g || []).some((v) => /^Showcase/i.test(v)));
+      if (sc.length) {
+        const scG = [...new Set(sc.flatMap((x) => x.g.filter((v) => /^Showcase/i.test(v))))].sort();
+        html += `<li class="dd-has"><a href="${url('kulkas showcase')}">Showcase <small>${sc.length}</small></a><ul class="dd-sub"><li><a href="${url('kulkas showcase')}"><b>Semua Showcase</b></a></li>${scG.map((g) => row(url('kulkas', g), g, inG(g).length)).join('')}</ul></li>`;
+      }
+      panel.innerHTML = `<ul class="dd-l1">${html}<li><a href="${base}produk/kulkas.html">Halaman Kulkas</a></li></ul>`;
+      document.getElementById('ddKulkas').classList.add('ready');
+    }).catch(() => {});
+  })();
+
+  // Hover intent for the nav menus: a menu stays open for a moment after the pointer leaves, so moving
+  // from "AC" down into the panel, or diagonally into a sub-menu, does not close it. A sibling item only
+  // takes over after a short pause, so crossing it on the way to an open sub-menu does not switch menus.
+  (function () {
+    const CLOSE_MS = 350, SWITCH_MS = 180;
+    const attach = (el, siblings) => {
+      let closeT = 0, openT = 0;
+      const open = () => {
+        clearTimeout(closeT);
+        siblings().forEach((x) => { if (x !== el) { x.classList.remove('open'); } });
+        el.classList.add('open');
+      };
+      el.addEventListener('mouseenter', () => {
+        clearTimeout(closeT);
+        clearTimeout(openT);
+        const other = siblings().some((x) => x !== el && x.classList.contains('open'));
+        if (other) openT = setTimeout(open, SWITCH_MS); else open();
+      });
+      el.addEventListener('mouseleave', () => {
+        clearTimeout(openT);
+        closeT = setTimeout(() => el.classList.remove('open'), CLOSE_MS);
+      });
+    };
+    const tops = () => [...document.querySelectorAll('.subnav .nav-dd')];
+    tops().forEach((dd) => attach(dd, tops));
+    const hcat = document.getElementById('hcat'), hbtn = document.getElementById('hcatBtn');
+    if (hcat) {
+      attach(hcat, () => [hcat]);
+      const sync = () => hbtn.setAttribute('aria-expanded', hcat.classList.contains('open') ? 'true' : 'false');
+      new MutationObserver(sync).observe(hcat, { attributes: true, attributeFilter: ['class'] });
+      hbtn.addEventListener('click', () => hcat.classList.toggle('open'));
+      document.addEventListener('click', (e) => { if (!hcat.contains(e.target)) hcat.classList.remove('open'); });
+    }
+    // Sub-menus are filled in later (after the search index loads), so bind them on first hover.
+    document.querySelectorAll('.subnav .dd-panel').forEach((panel) => {
+      panel.addEventListener('mouseover', (e) => {
+        const li = e.target.closest('.dd-has');
+        if (!li || li.__dd) return;
+        li.__dd = true;
+        const sibs = () => [...li.parentElement.children].filter((x) => x.classList.contains('dd-has'));
+        attach(li, sibs);
+        li.dispatchEvent(new Event('mouseenter'));
+      });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.subnav .open, #hcat.open').forEach((x) => x.classList.remove('open')); });
   })();
 
   // Expose

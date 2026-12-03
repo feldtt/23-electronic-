@@ -1070,16 +1070,17 @@ a.cv-chip.on, .cv-chip.on { background: var(--blue-600); color: #fff; border-col
 .nav-dd .dd-caret { font-size: 10px; margin-left: 2px; }
 .nav-dd > a { display: inline-block; }
 .dd-panel { display: none; position: absolute; top: 100%; left: 0; z-index: 70; min-width: 230px; }
-.nav-dd.ready:hover > .dd-panel, .nav-dd.ready:focus-within > .dd-panel { display: block; }
+/* .open is set by partials.js with a short close delay (hover intent); focus keeps keyboard use working. */
+.nav-dd.ready.open > .dd-panel, .nav-dd.ready:focus-within > .dd-panel { display: block; }
 .dd-panel ul { list-style: none; margin: 0; padding: 6px; background: #fff; border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: 0 14px 30px rgba(15, 23, 42, .16); min-width: 210px; }
 .dd-panel li { position: relative; }
 .dd-panel a { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 12px; border: 0; border-radius: 6px; font-size: 13.5px; font-weight: 500; color: var(--text); white-space: nowrap; }
-.dd-panel a:hover, .dd-panel li:hover > a { background: #eff6ff; color: var(--blue-600); }
+.dd-panel a:hover, .dd-panel li.open > a { background: #eff6ff; color: var(--blue-600); }
 .dd-panel small { color: var(--muted); font-size: 11.5px; font-weight: 600; }
 .dd-panel .dd-has > a::after { content: '\203A'; color: var(--muted); margin-left: auto; font-size: 16px; }
 .dd-panel .dd-has > a small { margin-left: 8px; }
 .dd-panel .dd-sub { display: none; position: absolute; top: -7px; left: calc(100% - 4px); }
-.dd-panel .dd-has:hover > .dd-sub, .dd-panel .dd-has:focus-within > .dd-sub { display: block; }
+.dd-panel .dd-has.open > .dd-sub, .dd-panel .dd-has:focus-within > .dd-sub { display: block; }
 @media (max-width: 900px) {
   .dd-panel, .nav-dd .dd-caret { display: none !important; }
 }
@@ -1331,7 +1332,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .subnav a.subnav-cta { display: inline-flex; align-items: center; gap: 4px; }
 @media (max-width: 1080px) { .header-info { display: none; } }
 @media (max-width: 900px) { .header-call { width: 40px; height: 40px; } }
-@media (min-width: 901px) and (max-width: 1180px) { .subnav a { padding-left: 7px; padding-right: 7px; font-size: 12.5px; } }
 
 /* =====================================================================
    Product detail page (2026-12 critique fixes)
@@ -1405,3 +1405,32 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   }
   .pd-section .grid-4 { grid-template-columns: 1fr 1fr; gap: 8px; }
 }
+
+/* =====================================================================
+   All-categories button + panel (left of the search box, desktop only).
+   The sub-nav keeps only the main categories, Jasa Service and Lokasi Toko;
+   everything else is here (and in the phone menu).
+   ===================================================================== */
+.header-inner { grid-template-columns: auto auto 1fr auto; }
+.hcat { position: relative; }
+.hcat-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--blue-50); color: var(--blue-600); cursor: pointer; }
+.hcat-btn:hover, .hcat.open .hcat-btn { background: var(--blue-100); }
+.hcat-btn:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+.hcat-panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 80; width: min(780px, calc(100vw - 32px)); padding: 18px 20px 16px; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 40px rgba(15, 23, 42, .18); }
+/* invisible bridge over the 8px gap so the pointer can travel from the button to the panel */
+.hcat-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.hcat.open > .hcat-panel, .hcat:focus-within > .hcat-panel { display: block; }
+.hcat-h { font-size: 15px; font-weight: 800; color: var(--text); margin: 0 0 10px; }
+.hcat-h + .hcat-cols { margin-bottom: 18px; }
+.hcat-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 18px; }
+.hcat-cols > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hcat-cols a { display: block; padding: 4px 0; font-size: 13.5px; color: var(--text-soft); text-decoration: none; }
+.hcat-cols a:hover { color: var(--blue-600); }
+.hcat-cols a.hcat-t { font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.hcat-cols a.hcat-t:hover { color: var(--blue-600); }
+.hcat-more { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 12px; border-top: 1px solid var(--border); }
+.hcat-more a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; font-size: 13.5px; font-weight: 600; color: var(--text); text-decoration: none; }
+.hcat-more a svg { color: var(--blue-600); }
+.hcat-more a:hover { color: var(--blue-600); }
+@media (min-width: 901px) { .subnav { display: none; } }
+@media (max-width: 900px) { .hcat { display: none; } }
