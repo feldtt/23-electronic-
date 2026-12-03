@@ -1,0 +1,76 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Kulkas 1 Pintu"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Sharp SJ-N183N-HS",
+  "model": "SJ-N183N-HS",
+  "photo": "/assets/uploads/produk-kulkas-sharp-sj-n183n-hs-1.png",
+  "photos": [
+    "/assets/uploads/produk-kulkas-sharp-sj-n183n-hs-1.png"
+  ],
+  "alt": "Kulkas 1 pintu Sharp SJ-N183N-HS",
+  "description": "Kulkas 1 pintu Sharp 166 liter, Kirei III Series warna Dark Silver. Hemat listrik, hanya 33 Watt.\n\nFitur Utama:\n- Large Freezer\n- Rak kaca tempered yang bisa diatur\n- Lampu interior\n- Meat Tray dan Large Vegetable Case\n- Ice Tray\n- Defrost semi otomatis",
+  "specs": [
+    {
+      "label": "Seri",
+      "value": "Kirei III Series"
+    },
+    {
+      "label": "Kapasitas (Gross / Netto)",
+      "value": "166 / 157 Liter"
+    },
+    {
+      "label": "Freezer (Gross / Netto)",
+      "value": "23 / 19 Liter"
+    },
+    {
+      "label": "Kulkas (Gross / Netto)",
+      "value": "143 / 138 Liter"
+    },
+    {
+      "label": "Sistem Pendingin",
+      "value": "Direct Cooling"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R-600a"
+    },
+    {
+      "label": "Defrosting",
+      "value": "Semi otomatis"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "33 Watt"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220-240 V"
+    },
+    {
+      "label": "Dimensi (D x L x T)",
+      "value": "550 x 535 x 1115 mm"
+    },
+    {
+      "label": "Berat (Kotor / Bersih)",
+      "value": "30 / 27 kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Dark Silver"
+    },
+    {
+      "label": "Pintu",
+      "value": "Stainless Steel"
+    }
+  ],
+  "wa_message": "",
+  "order": 906,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

@@ -1,0 +1,48 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Kulkas 1 Pintu"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "AQUA AQR-D185",
+  "model": "AQR-D185",
+  "photo": "/assets/uploads/produk-kulkas-aqua-aqr-d185-1.png",
+  "photos": [
+    "/assets/uploads/produk-kulkas-aqua-aqr-d185-1.png"
+  ],
+  "alt": "Kulkas 1 pintu AQUA AQR-D185",
+  "description": "Kulkas 1 pintu AQUA 145 liter dengan freezer besar (Giant Freezer).\n\nFitur Utama:\n- Giant Freezer: ruang beku lebih besar untuk frozen food\n- Rak kaca tempered\n- Defrost semi otomatis\n- Refrigeran R600a, ramah lingkungan",
+  "specs": [
+    {
+      "label": "Kapasitas",
+      "value": "145 Liter"
+    },
+    {
+      "label": "Dimensi (L x D x T)",
+      "value": "525 x 524 x 1060 mm"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "67 Watt"
+    },
+    {
+      "label": "Defrost",
+      "value": "Semi otomatis"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Garansi",
+      "value": "7 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 903,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

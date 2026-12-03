@@ -1,0 +1,60 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Kulkas 1 Pintu"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Hisense RR198D4IBN",
+  "model": "RR198D4IBN",
+  "photo": "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.png",
+  "photos": [
+    "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.png"
+  ],
+  "alt": "Kulkas 1 pintu Hisense RR198D4IBN",
+  "description": "Kulkas 1 pintu 158 liter dengan pintu melengkung (Curve Door) dan panel Black Steel.\n\nFitur Utama:\n- Chiller Zone: ruang sekitar 0°C untuk daging dan ikan\n- Defrost dengan tombol tekan\n- Lampu LED hemat energi\n- Karet pintu anti bakteri\n- Rak kaca safety yang bisa diatur\n- Balkon pintu XXL\n- Kotak buah dan sayur\n- Proteksi tegangan, tetap stabil saat listrik naik turun",
+  "specs": [
+    {
+      "label": "Kapasitas Total",
+      "value": "Bruto 158 L / Netto 151 L"
+    },
+    {
+      "label": "Kapasitas Kulkas",
+      "value": "Netto 128 L"
+    },
+    {
+      "label": "Kapasitas Freezer",
+      "value": "Netto 23 L"
+    },
+    {
+      "label": "Defrost",
+      "value": "Semi otomatis (tombol defrost)"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Panel",
+      "value": "Black Steel"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220-240 V / 50 Hz"
+    },
+    {
+      "label": "Rating Energi",
+      "value": "3 Bintang"
+    },
+    {
+      "label": "Garansi",
+      "value": "2 Tahun Sparepart + 6 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 904,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

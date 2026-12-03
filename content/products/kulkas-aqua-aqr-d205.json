@@ -1,0 +1,44 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Kulkas 1 Pintu"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "AQUA AQR-D205",
+  "model": "AQR-D205",
+  "photo": "/assets/uploads/produk-kulkas-aqua-aqr-d205-1.png",
+  "photos": [
+    "/assets/uploads/produk-kulkas-aqua-aqr-d205-1.png"
+  ],
+  "alt": "Kulkas 1 pintu AQUA AQR-D205",
+  "description": "Kulkas 1 pintu AQUA 165 liter dengan freezer besar (Giant Freezer).\n\nFitur Utama:\n- Giant Freezer: ruang beku lebih besar untuk frozen food\n- Rak kaca tempered\n- Kotak sayur dan buah lebih besar\n- Defrost semi otomatis\n- Refrigeran R600a, ramah lingkungan dan hemat listrik",
+  "specs": [
+    {
+      "label": "Kapasitas",
+      "value": "165 Liter"
+    },
+    {
+      "label": "Dimensi (L x D x T)",
+      "value": "525 x 524 x 1135 mm"
+    },
+    {
+      "label": "Defrost",
+      "value": "Semi otomatis"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Garansi",
+      "value": "7 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 905,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}
