@@ -1,0 +1,72 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Chest Freezer AB-336-R",
+  "model": "AB-336-R",
+  "photo": "/assets/uploads/produk-freezer-gea-ab-336-r-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-gea-ab-336-r-1.png"
+  ],
+  "alt": "Chest freezer GEA AB-336-R",
+  "description": "Fitur Utama:\n- Teknologi Denmark\n- Lampu LED interior\n- Termometer digital, suhu mudah dipantau\n- Termostat analog\n- Pintu mudah dibuka (anti vacuum) dengan karet pintu\n- Keranjang, kunci dan roda castor\n- Lubang pembuangan air (drain hole)\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 1 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "330 Liter"
+    },
+    {
+      "label": "Suhu",
+      "value": "-15 s/d -26 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "150 Watt (220 V / 1 Phase)"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "25 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "195 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "112,5 x 68,5 x 85,5 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "48 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Analog"
+    },
+    {
+      "label": "Termometer",
+      "value": "Digital"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 3007,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

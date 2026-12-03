@@ -30,7 +30,7 @@ const uploadDirs = [
 mkdirSync(analyticsDir, { recursive: true });
 mkdirSync(productsDir, { recursive: true });
 
-const CATEGORIES = ["ac", "kulkas", "mesin-cuci", "tv"];
+const CATEGORIES = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
 const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "price", "featured", "published"];
 const EVENT_TYPES = new Set(["pageview", "click_whatsapp", "click_call", "click_maps"]);
 
@@ -151,7 +151,7 @@ function addTaxonomy(type, name) {
   writeFileSync(taxonomyFile, JSON.stringify(t, null, 2) + "\n");
   return t;
 }
-const BUILTIN_CATS = ["ac", "kulkas", "mesin-cuci", "tv"];
+const BUILTIN_CATS = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
 const groupList = (p) => [].concat(p.group ?? []).map((x) => String(x).trim()).filter(Boolean);
 const writeTaxonomy = (t) => writeFileSync(taxonomyFile, JSON.stringify(t, null, 2) + "\n");
 // Apply fn to every product file; fn returns the changed product or null to leave it alone.
@@ -256,6 +256,7 @@ const IMPORT_COLS = {
 const CAT_ALIASES = {
   ac: "ac", kulkas: "kulkas", fridge: "kulkas", refrigerator: "kulkas",
   "mesin cuci": "mesin-cuci", "mesin-cuci": "mesin-cuci", "washing machine": "mesin-cuci", washer: "mesin-cuci",
+  freezer: "freezer", "chest freezer": "freezer", "freezer box": "freezer",
   tv: "tv", television: "tv", "tv & electronics": "tv", "tv & elektronik": "tv", "tv and electronics": "tv",
 };
 function pickCols(raw) {

@@ -1,0 +1,48 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-310Q",
+  "model": "CF-310Q",
+  "photo": "/assets/uploads/produk-freezer-rsa-cf-310q-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-rsa-cf-310q-1.png"
+  ],
+  "alt": "Chest freezer RSA CF-310Q",
+  "description": "Fitur Utama:\n- Termometer digital\n- 1 keranjang\n- Roda castor, mudah dipindahkan\n- Handle dan kunci\n- Refrigeran R600a, ramah lingkungan\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 1 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "310 Liter"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "18 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "150 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Termometer",
+      "value": "Digital"
+    }
+  ],
+  "wa_message": "",
+  "order": 3005,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

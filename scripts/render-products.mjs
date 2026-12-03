@@ -19,6 +19,7 @@ const DEFAULT_GROUP = {
   kulkas: "Kulkas",
   "mesin-cuci": "Mesin Cuci yang Tersedia",
   tv: "Televisi yang Tersedia",
+  freezer: "Freezer",
 };
 
 // Built-in categories that have their own listing page in produk/.
@@ -27,6 +28,7 @@ const CATEGORY_PAGES = {
   kulkas: { label: "Kulkas", page: "kulkas.html" },
   "mesin-cuci": { label: "Mesin Cuci", page: "mesin-cuci.html" },
   tv: { label: "TV & Elektronik", page: "tv-dan-elektronik-rumah.html" },
+  freezer: { label: "Freezer", page: "freezer.html" },
 };
 // File names in produk/ that a product id must never take over.
 const RESERVED_IDS = new Set(["index", ...Object.values(CATEGORY_PAGES).map((c) => c.page.replace(/\.html$/, ""))]);
@@ -349,7 +351,7 @@ export function renderCategory(products, category) {
     out += `<h2 style="${style}">${esc(name)}</h2>\n          <div class="grid-3">\n            ${list.map((e) => card(e)).join("\n            ")}\n          </div>\n          `;
     first = false;
   }
-  return ["ac", "mesin-cuci", "kulkas", "tv"].includes(category) ? wrapFilters(out, items, category) : out;
+  return ["ac", "mesin-cuci", "kulkas", "tv", "freezer"].includes(category) ? wrapFilters(out, items, category) : out;
 }
 
 function filterBlock(key, title, opts) {
@@ -364,7 +366,7 @@ function wrapFilters(body, items, category = "ac") {
   const brandName = (b) => (b.length <= 3 ? b.toUpperCase() : b[0].toUpperCase() + b.slice(1));
   const sorted = (m, f) => [...m.keys()].sort(f);
   let blocks = filterBlock("brand", "Merek", sorted(brands).map((b) => [b, `${brandName(b)} (${brands.get(b)})`]));
-  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis TV" }[category];
+  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis TV", freezer: "Tipe Freezer" }[category];
   blocks += filterBlock("tipe", tipeTitle, sorted(tipes).map((t) => [t, `${t} (${tipes.get(t)})`]));
   if (category === "ac" || wash) {
     const pks = cnt((e) => e.members.map(wash ? kgLabel : pkLabel).filter(Boolean));
@@ -378,7 +380,7 @@ function wrapFilters(body, items, category = "ac") {
     blocks += filterBlock("uk", "Ukuran Layar", sorted(uk, (a, b) => a - b).map((u) => [u, `${u} inci (${uk.get(u)})`]));
     blocks += filterBlock("res", "Resolusi", sorted(res, (a, b) => resOrder.indexOf(a) - resOrder.indexOf(b)).map((r) => [r, `${r} (${res.get(r)})`]));
   }
-  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV" }[category];
+  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV", freezer: "freezer" }[category];
   return `<div class="flt-layout">
           <aside class="flt" id="flt">
             <div class="flt-head"><strong>Filter</strong><button type="button" class="flt-reset" id="fltReset">Reset</button></div>
@@ -440,7 +442,7 @@ function wrapFilters(body, items, category = "ac") {
 const FEATURED_MAX = 10;
 export function renderFeatured(products) {
   // AC first, then kulkas, mesin cuci, TV; within a category the usual order.
-  const catRank = (e) => { const i = ["ac", "kulkas", "mesin-cuci", "tv"].indexOf(e.category); return i < 0 ? 99 : i; };
+  const catRank = (e) => { const i = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"].indexOf(e.category); return i < 0 ? 99 : i; };
   const items = buildEntities(products).filter((e) => e.featured).sort((a, b) => catRank(a) - catRank(b) || entityByOrder(a, b)).slice(0, FEATURED_MAX);
   return items.length ? items.map((e) => card(e, "produk/")).join("\n          ") : null;
 }
@@ -459,7 +461,8 @@ function relatedEntities(e, entities) {
     .filter((x) => x.id !== e.id && x.category === e.category && !allSoldOut(x))
     .map((x) => ({ x, shared: x.groups.filter((g) => mine.has(g.toLowerCase())).length }))
     .filter((r) => r.shared > 0)
-    .sort((a, b) => b.shared - a.shared || entityByOrder(a.x, b.x))
+    // Freezers are ordered by litres, so the nearest neighbours are the nearest sizes.
+    .sort((a, b) => b.shared - a.shared || (e.category === "freezer" ? Math.abs(a.x.order - e.order) - Math.abs(b.x.order - e.order) : 0) || entityByOrder(a.x, b.x))
     .slice(0, 4)
     .map((r) => r.x);
 }

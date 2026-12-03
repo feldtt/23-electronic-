@@ -12,7 +12,7 @@
   const telLink = 'tel:+628111523239';
 
   // On a category page (AC, Kulkas, ...) highlight that category, not "Semua Produk"
-  const catMatch = location.pathname.match(/\/produk\/(ac|kulkas|mesin-cuci|tv-dan-elektronik-rumah)(\.html)?\/?$/);
+  const catMatch = location.pathname.match(/\/produk\/(ac|kulkas|freezer|mesin-cuci|tv-dan-elektronik-rumah)(\.html)?\/?$/);
   const cat = catMatch ? catMatch[1] : '';
   const isActive = (k) => (k === 'produk' && cat) ? '' : (page.active === k ? ' active' : '');
   const isCat = (c) => cat === c ? ' class="active"' : '';
@@ -62,6 +62,7 @@
         <a href="${base}produk/index.html" class="${isActive('produk')}">Semua Produk</a>
         <div class="nav-dd" id="ddAc"><a href="${base}produk/ac.html"${isCat('ac')}>AC <span class="dd-caret">&#9662;</span></a><div class="dd-panel" id="ddAcPanel"></div></div>
         <a href="${base}produk/kulkas.html"${isCat('kulkas')}>Kulkas</a>
+        <a href="${base}produk/freezer.html"${isCat('freezer')}>Freezer</a>
         <a href="${base}produk/mesin-cuci.html"${isCat('mesin-cuci')}>Mesin Cuci</a>
         <a href="${base}produk/tv-dan-elektronik-rumah.html"${isCat('tv-dan-elektronik-rumah')}>TV &amp; Elektronik</a>
         <a href="${base}jasa-service/index.html" class="${isActive('jasa')}">Jasa Service</a>
@@ -120,6 +121,7 @@
             <ul>
               <li><a href="${base}produk/ac.html">AC</a></li>
               <li><a href="${base}produk/kulkas.html">Kulkas</a></li>
+              <li><a href="${base}produk/freezer.html">Freezer</a></li>
               <li><a href="${base}produk/mesin-cuci.html">Mesin Cuci</a></li>
               <li><a href="${base}produk/tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a></li>
               <li><a href="${base}produk/index.html">Semua Produk</a></li>
@@ -362,8 +364,8 @@
     let active = -1;
     const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['kulkas', 'kulkas'], ['freezer', 'kulkas'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv']];
-    const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV' };
+    const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['chest freezer', 'freezer'], ['freezer box', 'freezer'], ['box freezer', 'freezer'], ['kulkas', 'kulkas'], ['freezer', 'freezer'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv']];
+    const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV', freezer: 'Freezer' };
     const pkNum = (raw) => {
       const m = String(raw).replace(',', '.').match(/(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/);
       if (!m) return null;

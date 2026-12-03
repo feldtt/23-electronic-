@@ -1,0 +1,40 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-460",
+  "model": "CF-460",
+  "photo": "/assets/uploads/produk-freezer-rsa-cf-460-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-rsa-cf-460-1.png"
+  ],
+  "alt": "Chest freezer RSA CF-460",
+  "description": "Fitur Utama:\n- Chest freezer 1 pintu terbesar dari RSA\n- Refrigeran R600a, ramah lingkungan\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 1 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "420 Liter"
+    },
+    {
+      "label": "Suhu",
+      "value": "-15 s/d -25 °C"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    }
+  ],
+  "wa_message": "",
+  "order": 3010,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

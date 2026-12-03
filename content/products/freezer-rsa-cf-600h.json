@@ -1,0 +1,60 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-600H",
+  "model": "CF-600H",
+  "photo": "/assets/uploads/produk-freezer-rsa-cf-600h-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-rsa-cf-600h-1.png"
+  ],
+  "alt": "Chest freezer RSA CF-600H",
+  "description": "Fitur Utama:\n- 2 pintu, isi mudah dipisah\n- Cepat beku\n- Refrigeran R600a, ramah lingkungan\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 2 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "500 Liter"
+    },
+    {
+      "label": "Suhu",
+      "value": "-15 s/d -25 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "230 Watt (220-240 V)"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "40 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "300 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "164,6 x 68,1 x 84,7 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "62 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 3013,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

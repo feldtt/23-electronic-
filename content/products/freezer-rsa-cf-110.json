@@ -1,0 +1,60 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-110",
+  "model": "CF-110",
+  "photo": "/assets/uploads/produk-freezer-rsa-cf-110-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-rsa-cf-110-1.png"
+  ],
+  "alt": "Chest freezer RSA CF-110",
+  "description": "Fitur Utama:\n- Ukuran ringkas, cocok untuk rumah atau usaha kecil\n- Refrigeran R600a, ramah lingkungan\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 1 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "96 Liter"
+    },
+    {
+      "label": "Suhu",
+      "value": "-15 s/d -26 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "94 Watt"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "8 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "60 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "54,6 x 47,9 x 85,4 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "25 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 3001,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

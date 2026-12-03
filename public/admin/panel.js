@@ -9,6 +9,7 @@
   const CATS = [
     { v: 'ac', l: 'AC' }, { v: 'kulkas', l: 'Fridge' },
     { v: 'mesin-cuci', l: 'Washing Machine' }, { v: 'tv', l: 'TV & Electronics' },
+    { v: 'freezer', l: 'Freezer' },
   ];
   const catLabel = (v) => tax.categories.find((c) => c.v === v)?.l || CATS.find((c) => c.v === v)?.l || String(v).replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
   const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

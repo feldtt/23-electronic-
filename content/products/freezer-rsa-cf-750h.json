@@ -1,0 +1,38 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-750H",
+  "model": "CF-750H",
+  "photo": "",
+  "photos": [],
+  "alt": "Chest freezer RSA CF-750H",
+  "description": "Fitur Utama:\n- 2 pintu\n- Pengatur suhu digital\n- Cepat beku\n- Roda, mudah dipindahkan\n- Handle dan kunci\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 2 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "42 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "320 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Digital"
+    }
+  ],
+  "wa_message": "",
+  "order": 3015,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

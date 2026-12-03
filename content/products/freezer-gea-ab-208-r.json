@@ -1,0 +1,72 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "GEA Chest Freezer AB-208-R",
+  "model": "AB-208-R",
+  "photo": "/assets/uploads/produk-freezer-gea-ab-208-r-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-gea-ab-208-r-1.png"
+  ],
+  "alt": "Chest freezer GEA AB-208-R",
+  "description": "Fitur Utama:\n- Teknologi Denmark\n- Lampu LED interior\n- Termometer digital, suhu mudah dipantau\n- Termostat analog\n- Pintu mudah dibuka (anti vacuum) dengan karet pintu\n- Keranjang, kunci dan roda castor\n- Lubang pembuangan air (drain hole)\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 1 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "210 Liter"
+    },
+    {
+      "label": "Suhu",
+      "value": "-15 s/d -26 °C"
+    },
+    {
+      "label": "Daya Listrik",
+      "value": "125 Watt (220 V / 1 Phase)"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "12 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "105 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "80,2 x 55,9 x 85,4 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "35 Kg"
+    },
+    {
+      "label": "Termostat",
+      "value": "Analog"
+    },
+    {
+      "label": "Termometer",
+      "value": "Digital"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 3004,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

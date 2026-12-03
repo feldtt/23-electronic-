@@ -1,0 +1,52 @@
+{
+  "category": "freezer",
+  "group": [
+    "Chest Freezer"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "RSA Chest Freezer CF-1200H",
+  "model": "CF-1200H",
+  "photo": "/assets/uploads/produk-freezer-rsa-cf-1200h-1.png",
+  "photos": [
+    "/assets/uploads/produk-freezer-rsa-cf-1200h-1.png"
+  ],
+  "alt": "Chest freezer RSA CF-1200H",
+  "description": "Fitur Utama:\n- Kapasitas terbesar dari RSA\n- 2 kompresor, suhu stabil\n- 2 keranjang\n- Termometer digital\n- Refrigeran R290, ramah lingkungan\n- Untuk frozen food, daging, seafood, bakso, nugget dan es krim",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Chest freezer 2 pintu (tutup atas)"
+    },
+    {
+      "label": "Kapasitas",
+      "value": "1.050 Liter"
+    },
+    {
+      "label": "Kapasitas Beku",
+      "value": "67 Kg / 24 jam"
+    },
+    {
+      "label": "Kapasitas Simpan",
+      "value": "520 Kg"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R290"
+    },
+    {
+      "label": "Kompresor",
+      "value": "2 kompresor (double)"
+    },
+    {
+      "label": "Termometer",
+      "value": "Digital"
+    }
+  ],
+  "wa_message": "",
+  "order": 3019,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}
