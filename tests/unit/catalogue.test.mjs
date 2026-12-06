@@ -1,0 +1,84 @@
+// Checks the real product files in content/products/ for mistakes that break pages or filters.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildEntities, loadProducts } from "../../scripts/render-products.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const dir = path.join(root, "content", "products");
+const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+const raw = files.map((f) => ({ id: f.replace(/\.json$/, ""), text: readFileSync(path.join(dir, f), "utf8") }));
+const BUILTIN = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
+const taxonomy = JSON.parse(readFileSync(path.join(root, "content", "taxonomy.json"), "utf8"));
+const knownCats = new Set([...BUILTIN, ...taxonomy.categories.map((c) => c.v)]);
+
+// Collects every problem first, so one run lists them all.
+const check = (fn) => {
+  const problems = [];
+  for (const r of raw) {
+    let p;
+    try { p = JSON.parse(r.text); } catch (e) { problems.push(`${r.id}: not valid JSON (${e.message})`); continue; }
+    for (const msg of fn(p, r)) problems.push(`${r.id}: ${msg}`);
+  }
+  assert.deepEqual(problems, []);
+};
+
+test("every product file is valid JSON with a title and a known category", () => check(function* (p) {
+  if (!String(p.title ?? "").trim()) yield "no title";
+  if (!knownCats.has(p.category)) yield `unknown category "${p.category}"`;
+}));
+
+test("file names are safe ids (they become the page URL)", () => check(function* (_, r) {
+  if (!/^[a-z0-9][a-z0-9\-_.]*$/.test(r.id)) yield "file name has characters that do not belong in a URL";
+}));
+
+test("photos exist in mockup/toko-23/assets/uploads", () => check(function* (p) {
+  for (const src of [].concat(p.photos ?? [], p.photo || [])) {
+    if (!/^\/assets\/uploads\/[\w.\-]+$/.test(src)) yield `odd photo path ${src}`;
+    else if (!existsSync(path.join(root, "mockup", "toko-23", src))) yield `missing photo ${src}`;
+  }
+  if (p.photos?.length && p.photo !== p.photos[0]) yield "photo is not the first of photos";
+}));
+
+test("price and stock are whole numbers (price 0 = ask, stock null = not tracked)", () => check(function* (p) {
+  if (!Number.isInteger(p.price) || p.price < 0) yield `price ${p.price}`;
+  if (p.stock !== null && p.stock !== undefined && (!Number.isInteger(p.stock) || p.stock < 0)) yield `stock ${p.stock}`;
+}));
+
+test("no PK size used as a sub-category (PK belongs in variant/specs)", () => check(function* (p) {
+  for (const g of [].concat(p.group ?? [])) if (/\bPK$/i.test(String(g).trim())) yield `sub-category "${g}"`;
+}));
+
+test("line breaks are plain \\n (no stray \\r that piles up on every save)", () => check(function* (_, r) {
+  if (r.text.includes("\\r")) yield "contains \\r";
+}));
+
+test("spec rows have a label and a value", () => check(function* (p) {
+  for (const s of p.specs ?? []) if (!String(s.label ?? "").trim() || !String(s.value ?? "").trim()) yield `empty spec row ${JSON.stringify(s)}`;
+}));
+
+test("no two shown products share category + title + model", () => {
+  const seen = new Map();
+  const dups = [];
+  for (const r of raw) {
+    const p = JSON.parse(r.text);
+    if (p.published === false) continue;
+    const key = [p.category, p.title, p.model, p.variant].map((x) => String(x ?? "").trim().toLowerCase()).join("|");
+    if (seen.has(key)) dups.push(`${seen.get(key)} = ${r.id}`); else seen.set(key, r.id);
+  }
+  assert.deepEqual(dups, []);
+});
+
+test("every series that is shown as one card has a variant label on each member", () => {
+  const products = loadProducts(root);
+  for (const e of buildEntities(products).filter((x) => x.series)) {
+    for (const m of e.members) assert.ok(String(m.variant).trim(), `${m.id} in series "${e.series}" has no variant label`);
+  }
+});
+
+test("each built-in category has products on the site", () => {
+  const products = loadProducts(root).filter((p) => p.published !== false);
+  for (const c of BUILTIN) assert.ok(products.some((p) => p.category === c), `no products in ${c}`);
+});

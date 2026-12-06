@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSearchIndex, expandProductMarkers, loadProducts, renderDetailPages } from "./render-products.mjs";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// T23_SITE_ROOT: build another copy of the project (the admin tests publish into a temp folder).
+const repoRoot = process.env.T23_SITE_ROOT ? path.resolve(process.env.T23_SITE_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mockupRoot = path.join(repoRoot, "mockup", "toko-23");
 const pagesRoot = path.join(repoRoot, "src", "pages");
 const publicRoot = path.join(repoRoot, "public");
@@ -12,6 +13,8 @@ const products = loadProducts(repoRoot);
 
 // Design artifacts that must NOT be copied into the deployed site.
 const SKIP_ENTRIES = new Set(["screenshots", ".thumbnail"]);
+// Source parts of assets/partials.js; joined into one file below instead of copied.
+const PARTIALS_DIR = path.join("assets", "partials");
 
 if (!existsSync(mockupRoot)) {
   throw new Error(`Mockup folder not found: ${mockupRoot}`);
@@ -120,12 +123,11 @@ for (const { id, html } of renderDetailPages(products)) {
 // except design artifacts (screenshots/, .thumbnail).
 function copyAssets(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_ENTRIES.has(entry.name)) {
-      continue;
-    }
-
     const sourcePath = path.join(dir, entry.name);
     const relativePath = path.relative(mockupRoot, sourcePath);
+    if (SKIP_ENTRIES.has(entry.name) || relativePath === PARTIALS_DIR) {
+      continue;
+    }
     const targetPath = path.join(publicRoot, relativePath);
 
     if (entry.isDirectory()) {
@@ -141,6 +143,20 @@ function copyAssets(dir) {
 }
 
 copyAssets(mockupRoot);
+
+// assets/partials.js (shared header, footer, menus, search, tracking) is built from the parts in
+// assets/partials/, in file-name order, inside one function so they share variables.
+const PARTIALS_HEAD = [
+  "// Shared header / footer / sticky WA for 23 Electronic. GENERATED from mockup/toko-23/assets/partials/*.js",
+  "// Each page sets: window.__page = { active: 'home'|'produk'|'jasa'|'tentang'|'kontak'|'faq'|'review', basePath: '' or '../' }",
+  "",
+  "(function () {",
+].join("\n");
+{
+  const dir = path.join(mockupRoot, PARTIALS_DIR);
+  const parts = readdirSync(dir).filter((f) => f.endsWith(".js")).sort().map((f) => readFileSync(path.join(dir, f), "utf8").replace(/\r/g, "").trimEnd());
+  writeFileSync(path.join(publicRoot, "assets", "partials.js"), `${PARTIALS_HEAD}\n${parts.join("\n\n")}\n})();\n`);
+}
 
 // Header search reads this file (generated, not in mockup/).
 mkdirSync(path.join(publicRoot, "assets"), { recursive: true });

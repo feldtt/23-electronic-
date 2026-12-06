@@ -10,7 +10,10 @@
     "import:mockup": "node scripts/import-mockup.mjs",
     "admin": "node scripts/admin-server.mjs",
     "admin:password": "node scripts/admin-password.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\"",
+    "test:fast": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
+    "check": "npm run import:mockup && npm run build && npm test"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.3",

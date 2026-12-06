@@ -1,0 +1,122 @@
+  // Header search box and the search used by cari.html and the PK calculator.
+  // Search bar: typing prefills WA message + tracks submit
+  const hsInput = document.getElementById('hsInput');
+  const hsBtn = document.getElementById('hsBtn');
+  if (hsInput && hsBtn) {
+    const update = () => {
+      const q = hsInput.value.trim();
+      const msg = q
+        ? `Halo 23 Electronic, saya mau tanya tentang: ${q}`
+        : 'Halo 23 Electronic, saya mau tanya stok/harga.';
+      hsBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    };
+    hsInput.addEventListener('input', update);
+
+    // ---- Product search (also used by cari.html) ----
+    // Understands general queries: category words (ac, kulkas...), PK size ("1 pk", "setengah pk"),
+    // a few synonyms ("standar", "hemat"), and falls back to the closest products.
+    const wrap = hsInput.closest('.header-search');
+    const box = document.createElement('div');
+    box.className = 'hs-results';
+    box.hidden = true;
+    wrap.appendChild(box);
+    let index = null;
+    let loading = null;
+    let res = null;
+    let items = [];
+    let active = -1;
+    const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['chest freezer', 'freezer'], ['freezer box', 'freezer'], ['box freezer', 'freezer'], ['kulkas', 'kulkas'], ['freezer', 'freezer'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv']];
+    const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV', freezer: 'Freezer' };
+    const pkNum = (raw) => {
+      const m = String(raw).replace(',', '.').match(/(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      return m[3] ? parseFloat(m[3]) : Number(m[1]) / Number(m[2]);
+    };
+    const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
+    window.__searchLoad = () => loading || (loading = loadIndex().then((d) => { index = d.map((x) => ({ ...x, h: norm(`${x.t} ${x.k} ${x.c}`) })); }));
+    window.__search = (q, g) => {
+      // Washer type synonyms: "2 tabung / dua tabung / twin tub / double tub" -> twin tube, "1 tabung / buka atas / top load" -> top loading.
+      let washer = false;
+      let s = String(q || '').toLowerCase()
+        .replace(/\b(?:2|dua)\s*tabung\b|\btabung\s*(?:2|dua|ganda|kembar)\b|\btwin\s*-?\s*tub(?:e|ung)?\b|\btwintub(?:e)?\b|\bdouble\s*tub(?:e)?\b|\b(?:2|dua)\s*tub\b/g, () => { washer = true; return ' twin tube '; })
+        .replace(/\b(?:1|satu)\s*tabung\b|\btabung\s*(?:1|satu|tunggal)\b|\btop\s*-?\s*load(?:ing|er)?\b|\bbuka(?:an)?\s*atas\b/g, () => { washer = true; return ' top loading '; })
+        .replace(/satu setengah/g, '1.5').replace(/tiga perempat/g, '3/4').replace(/setengah/g, '1/2')
+        .replace(/\bsatu\b/g, '1').replace(/\bdua\b/g, '2').replace(/\btiga\b/g, '3');
+      let pk = null;
+      s = s.replace(/(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?)\s*pk\b/, (_, n) => { pk = pkNum(n); return ' '; });
+      s = ` ${norm(s)} `;
+      let cat = washer ? 'mesin-cuci' : null;
+      for (const [word, c] of CATS) {
+        if (s.includes(` ${word} `)) { cat = cat || c; s = s.replace(` ${word} `, ' '); }
+      }
+      s = s.replace(/ standar /g, ' standard ').replace(/ (hemat|irit|lowatt) /g, ' low watt ');
+      const tokens = norm(s).split(' ').filter((t) => t && t !== 'pk');
+      const label = [cat && !String(g || '').toLowerCase().startsWith(CAT_LABEL[cat].toLowerCase()) ? CAT_LABEL[cat] : '', g || '', pk !== null ? `${pkText(pk)} PK` : '', ...tokens].filter(Boolean).join(' ') || String(q || '').trim();
+      const out = { exact: [], near: [], label, cat, pk, tokens };
+      if (!cat && pk === null && !tokens.length) return out;
+      const pool = (index || []).filter((x) => (!cat || x.c === cat) && (!g || (x.g || []).includes(g)));
+      const dist = (x) => (pk === null ? 0 : !x.v.length ? 99 : Math.min(...x.v.map((v) => Math.abs(v - pk))));
+      const scored = pool.map((x) => ({ x, n: tokens.filter((t) => x.h.includes(t)).length, d: dist(x) }));
+      out.exact = scored.filter((r) => r.d < 0.01 && r.n === tokens.length).map((r) => r.x);
+      if (!out.exact.length) {
+        out.near = scored
+          .filter((r) => r.n > 0 || (!tokens.length && pk !== null))
+          .sort((a, b) => (b.n - a.n) || (a.d - b.d))
+          .map((r) => r.x);
+      }
+      return out;
+    };
+
+    const card = (x, pk) => {
+      const chips = (x.s || []).map((m) => {
+        const hit = pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01;
+        return { hit, html: `<a class="cv-chip${hit ? ' on' : ''}" href="${esc(`${x.u}#${m.id}`)}" title="Lihat ${esc(m.v)}" data-model="${esc(m.mo || '')}" data-photo="${esc(m.ph || '')}" data-price="${esc(m.p || 'Cek harga via WA')}">${esc(m.l || m.v)}</a>` };
+      });
+      const hit = (x.s || []).find((m) => pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01);
+      const price = hit ? hit.p : x.p;
+      const model = x.s ? ((hit || x.s[0]).mo || '') : (x.m || '');
+      return `<div class="card"><a class="card-img${x.i ? ' has-photo' : ''}" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}" tabindex="-1" aria-hidden="true">${x.i ? `<img src="${esc(x.i)}" alt="" loading="lazy">` : ''}</a><div class="card-body"><h3><a class="card-title" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}">${esc(x.t)}</a></h3>${model ? `<div class="card-model"><span>${esc(model)}</span></div>` : ''}${chips.length ? `<div class="card-variants">${chips.map((c) => c.html).join('')}</div>` : ''}<div class="price">${esc(price || 'Cek harga via WA')}</div></div></div>`;
+    };
+    window.__searchCard = card;
+
+    const waSearch = (q) => window.__waUrl('Halo 23 Electronic, saya cari ' + q + '. Ada stok? Boleh dibantu infonya (merek dan harga).');
+    const searchUrl = () => `${base}cari.html?q=${encodeURIComponent(hsInput.value.trim())}`;
+    const render = () => {
+      const q = hsInput.value.trim();
+      active = -1;
+      if (!q) { box.hidden = true; items = []; res = null; return; }
+      res = window.__search(q);
+      const list = res.exact.length ? res.exact : res.near;
+      items = list.slice(0, 5);
+      let html = '';
+      if (list.length) {
+        html += `<a class="hs-all" href="${esc(searchUrl())}">Lihat semua ${esc(res.label)} <b>(${list.length})</b> &rsaquo;</a>`;
+        if (!res.exact.length) html += '<div class="hs-note">Tidak ada yang persis <b>' + esc(res.label) + '</b>. Mungkin ini yang kamu cari:</div>';
+        html += items.map((x) => `<a class="hs-item" href="${esc(x.u)}">${x.i ? `<img src="${esc(x.i)}" alt="">` : '<span class="hs-noimg"></span>'}<span class="hs-t">${esc(x.t)}${x.m ? `<small>${esc(x.m)}</small>` : ''}</span><span class="hs-p">${esc(x.p || 'Cek harga via WA')}</span></a>`).join('');
+        if (!res.exact.length) html += '<a class="hs-wa-row" href="' + esc(waSearch(q)) + '" target="_blank" rel="noopener">Minta dicarikan via WA &rsaquo;</a>';
+      } else {
+        html = `<div class="hs-empty"><strong>Belum ada di daftar, tapi mungkin kami punya stoknya.</strong><span>Tanya admin untuk <em>${esc(q)}</em>, dibalas cepat.</span><a class="hs-wa" href="${esc(waSearch(q))}" target="_blank" rel="noopener">Tanya stok via WhatsApp</a></div>`;
+      }
+      box.innerHTML = html;
+      box.hidden = false;
+    };
+    const mark = () => box.querySelectorAll('.hs-item').forEach((el, i) => el.classList.toggle('on', i === active));
+    const go = () => {
+      if (!hsInput.value.trim()) return;
+      if (items[active]) location.href = items[active].u;
+      else if (res && res.exact.length === 1) location.href = res.exact[0].u;
+      else if (res && (res.exact.length || res.near.length)) location.href = searchUrl();
+      else window.open(hsBtn.href, '_blank');
+    };
+    hsInput.addEventListener('input', () => { window.__searchLoad().then(render); });
+    hsInput.addEventListener('focus', () => { window.__searchLoad().then(render); });
+    hsInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); window.__searchLoad().then(() => { render(); go(); }); }
+      else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); active = (active + 1) % items.length; mark(); }
+      else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); active = (active - 1 + items.length) % items.length; mark(); }
+      else if (e.key === 'Escape') { box.hidden = true; }
+    });
+    hsBtn.addEventListener('click', (e) => { e.preventDefault(); window.__searchLoad().then(() => { render(); go(); }); });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) box.hidden = true; });
+  }

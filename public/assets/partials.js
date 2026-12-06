@@ -1,7 +1,8 @@
-// Shared header / footer / sticky WA for 23 Electronic
+// Shared header / footer / sticky WA for 23 Electronic. GENERATED from mockup/toko-23/assets/partials/*.js
 // Each page sets: window.__page = { active: 'home'|'produk'|'jasa'|'tentang'|'kontak'|'faq'|'review', basePath: '' or '../' }
 
 (function () {
+  // Settings (WhatsApp number, links), the active-page helpers, and the all-categories panel.
   const page = window.__page || { active: '', basePath: '' };
   const base = page.basePath || '';
   const waNumber = '628111523239'; // real — owner WhatsApp
@@ -58,6 +59,13 @@
             </div>
           </div>`;
 
+  // HTML-escape catalogue text before it goes into innerHTML.
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // The search index (public/assets/search-index.json), fetched once and shared by the search box and the menus.
+  let indexPromise = null;
+  const loadIndex = () => indexPromise || (indexPromise = fetch('/assets/search-index.json').then((r) => r.json()).catch(() => []));
+
+  // Header, sub-nav, CTA strip, footer and sticky WhatsApp markup, injected into the page slots.
   // ===== Main header =====
   const header = `
     <header class="header">
@@ -219,6 +227,7 @@
   slot('cta', cta);
   slot('footer', footer);
 
+  // Product card PK chips, per-button WhatsApp messages, sticky button.
   // Product cards of a series: hovering (or focusing) a PK chip shows that variant's price on the card.
   window.__wireChips = (root = document) => root.querySelectorAll('.cv-chip[data-price]').forEach((chip) => {
     if (chip.dataset.wired) return;
@@ -270,6 +279,7 @@
   stick.innerHTML = sticky.trim();
   document.body.appendChild(stick.firstElementChild);
 
+  // Site-wide JSON-LD and first-party analytics (pageviews and WhatsApp/call/maps clicks).
   // =====================================================================
   // Site-wide JSON-LD: LocalBusiness on every page (canonical entity)
   // =====================================================================
@@ -371,6 +381,7 @@
   track(intent, { page: location.pathname });
   beacon('pageview');
 
+  // Header search box and the search used by cari.html and the PK calculator.
   // Search bar: typing prefills WA message + tracks submit
   const hsInput = document.getElementById('hsInput');
   const hsBtn = document.getElementById('hsBtn');
@@ -398,7 +409,6 @@
     let items = [];
     let active = -1;
     const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['chest freezer', 'freezer'], ['freezer box', 'freezer'], ['box freezer', 'freezer'], ['kulkas', 'kulkas'], ['freezer', 'freezer'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv']];
     const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV', freezer: 'Freezer' };
     const pkNum = (raw) => {
@@ -407,7 +417,7 @@
       return m[3] ? parseFloat(m[3]) : Number(m[1]) / Number(m[2]);
     };
     const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
-    window.__searchLoad = () => loading || (loading = fetch('/assets/search-index.json').then((r) => r.json()).then((d) => { index = d.map((x) => ({ ...x, h: norm(`${x.t} ${x.k} ${x.c}`) })); }).catch(() => { index = []; }));
+    window.__searchLoad = () => loading || (loading = loadIndex().then((d) => { index = d.map((x) => ({ ...x, h: norm(`${x.t} ${x.k} ${x.c}`) })); }));
     window.__search = (q, g) => {
       // Washer type synonyms: "2 tabung / dua tabung / twin tub / double tub" -> twin tube, "1 tabung / buka atas / top load" -> top loading.
       let washer = false;
@@ -494,6 +504,7 @@
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) box.hidden = true; });
   }
 
+  // AC and Kulkas dropdown menus (built from the search index) and hover intent for all nav menus.
   // AC mega menu: AC Split > Standard / Inverter / Low Watt > PK sizes. Built from the search index,
   // so it only lists what the catalog really has. Links go to cari.html (filtered results).
   (function () {
@@ -502,7 +513,7 @@
     const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
     const url = (q, g) => `${base}cari.html?q=${encodeURIComponent(q)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
     const ORDER = ['Standard', 'Low Watt', 'Inverter'];
-    fetch('/assets/search-index.json').then((r) => r.json()).then((all) => {
+    loadIndex().then((all) => {
       const ac = all.filter((x) => x.c === 'ac');
       if (!ac.length) return;
       const groups = [...new Set(ac.flatMap((x) => x.g || []))].filter((g) => !/\bPK$/i.test(g)).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
@@ -510,7 +521,7 @@
         const inG = ac.filter((x) => (x.g || []).includes(g));
         const pks = [...new Set(inG.flatMap((x) => x.v))].sort((a, b) => a - b);
         const pkHtml = pks.map((n) => `<li><a href="${url(`ac ${pkText(n)} pk`, g)}">${pkText(n)} PK <small>${inG.filter((x) => x.v.includes(n)).length}</small></a></li>`).join('');
-        return `<li class="dd-has"><a href="${url('ac', g)}">${g} <small>${inG.length}</small></a><ul class="dd-sub"><li><a href="${url('ac', g)}"><b>Semua ${g}</b></a></li>${pkHtml}</ul></li>`;
+        return `<li class="dd-has"><a href="${url('ac', g)}">${esc(g)} <small>${inG.length}</small></a><ul class="dd-sub"><li><a href="${url('ac', g)}"><b>Semua ${esc(g)}</b></a></li>${pkHtml}</ul></li>`;
       }).join('');
       panel.innerHTML = `<ul class="dd-l1"><li class="dd-has"><a href="${url('ac')}">AC Split <small>${ac.length}</small></a><ul class="dd-sub"><li><a href="${url('ac')}"><b>Semua AC Split</b></a></li>${groupHtml}</ul></li><li><a href="${base}kalkulator-pk.html">Kalkulator PK</a></li><li><a href="${base}produk/ac.html">Halaman AC (dengan paket pasang)</a></li></ul>`;
       document.getElementById('ddAc').classList.add('ready');
@@ -522,8 +533,7 @@
     const panel = document.getElementById('ddKulkasPanel');
     if (!panel) return;
     const url = (q, g) => `${base}cari.html?q=${encodeURIComponent(q)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
-    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    fetch('/assets/search-index.json').then((r) => r.json()).then((all) => {
+    loadIndex().then((all) => {
       const kul = all.filter((x) => x.c === 'kulkas');
       if (!kul.length) return;
       const inG = (g) => kul.filter((x) => (x.g || []).includes(g));
@@ -596,6 +606,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.subnav .open, #hcat.open').forEach((x) => x.classList.remove('open')); });
   })();
 
+  // Values other page scripts read.
   // Expose
   window.__waLink = waLink;
   window.__mapsLink = mapsLink;
