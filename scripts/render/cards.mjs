@@ -78,7 +78,9 @@ export function buildSearchIndex(products) {
       }).filter((n) => n !== null))],
       s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
       p: !lo ? "" : lo === hi ? formatPrice(lo) : `${formatPrice(lo)} - ${formatPrice(hi).replace(/^Rp /, "")}`,
-      k: [...new Set(e.members.flatMap((m) => [m.title, m.model, m.variant, m.id.replace(/-/g, " ")]))].filter(Boolean).join(" "),
+      // series: often the old model-style name ("Sharp SJ-236"), so it stays searchable.
+      // "split" so "ac split" still finds AC now that titles are "AC Daikin 1 PK Inverter".
+      k: [...new Set(e.members.flatMap((m) => [m.title, m.model, m.variant, m.series, m.id.replace(/-/g, " ")]).concat(e.category === "ac" ? ["split"] : []))].filter(Boolean).join(" "),
     };
   });
 }

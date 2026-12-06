@@ -1,12 +1,12 @@
   // AC and Kulkas dropdown menus (built from the search index) and hover intent for all nav menus.
-  // AC mega menu: AC Split > Standard / Inverter / Low Watt > PK sizes. Built from the search index,
+  // AC mega menu: AC Split > Standard / Inverter > PK sizes. Built from the search index,
   // so it only lists what the catalog really has. Links go to cari.html (filtered results).
   (function () {
     const panel = document.getElementById('ddAcPanel');
     if (!panel) return;
     const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
     const url = (q, g) => `${base}cari.html?q=${encodeURIComponent(q)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
-    const ORDER = ['Standard', 'Low Watt', 'Inverter'];
+    const ORDER = ['Standard', 'Inverter'];
     loadIndex().then((all) => {
       const ac = all.filter((x) => x.c === 'ac');
       if (!ac.length) return;
@@ -33,7 +33,8 @@
       const inG = (g) => kul.filter((x) => (x.g || []).includes(g));
       const brands = (list) => {
         const m = new Map();
-        for (const x of list) { const b = String(x.t).split(' ')[0]; const k = b.toLowerCase(); m.set(k, { name: (m.get(k) || {}).name || b, n: ((m.get(k) || {}).n || 0) + 1 }); }
+        // brand = first word after the type word ("Kulkas Sharp 2 Pintu 205L" -> Sharp)
+        for (const x of list) { const b = String(x.t).replace(/^(kulkas|showcase|freezer)\s+/i, '').split(' ')[0]; const k = b.toLowerCase(); m.set(k, { name: (m.get(k) || {}).name || b, n: ((m.get(k) || {}).n || 0) + 1 }); }
         return [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
       };
       const row = (href, label, n) => `<li><a href="${href}">${esc(label)} <small>${n}</small></a></li>`;

@@ -66,7 +66,7 @@ export async function renderSeries() {
         <div class="fld"><label for="sn">Series name (internal)</label><input type="text" id="sn" value="${esc(editing.name)}" placeholder="e.g. Daikin Alpha Inverter FTKH"><small>Only used to group the products, customers never see it. Change the customer-facing title in the field below.</small></div>
         <div class="fld"><label for="sc">Category</label><select id="sc">${catOpts}</select></div>
       </div>
-      <div class="fld"><label for="st">Title shown to customers (optional)</label><input type="text" id="st" value="${esc(editing.members[0]?.title || '')}" placeholder="e.g. DAIKIN AC SPLIT ALPHA INVERTER"><small>Applied to every product in this series, so the card and page show one title. Leave empty to keep each product's own title.</small></div>
+      <div class="fld"><label for="st">Title shown to customers (optional)</label><input type="text" id="st" value="${esc(editing.members[0]?.title || '')}" placeholder="e.g. AC Daikin 1/2 PK Inverter"><small>Applied to every product in this series, so the card and page show one title. Leave empty to keep each product's own title.</small></div>
       <div class="fld"><label for="sq">Choose products</label><input type="text" id="sq" placeholder="Search by title or model…"></div>
       <div id="sList" style="max-height:340px;overflow:auto;border:1px solid var(--line,#e2e8f0);border-radius:10px"></div>
       <div style="display:flex;gap:8px;align-items:center"><button class="btn btn-primary btn-sm" id="sSave">Save series</button><button class="btn btn-ghost btn-sm" id="sCancel">Cancel</button><span id="sMsg" style="${note}"></span></div>

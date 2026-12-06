@@ -50,7 +50,7 @@
       for (const [word, c] of CATS) {
         if (s.includes(` ${word} `)) { cat = cat || c; s = s.replace(` ${word} `, ' '); }
       }
-      s = s.replace(/ standar /g, ' standard ').replace(/ (hemat|irit|lowatt) /g, ' low watt ');
+      s = s.replace(/ standar /g, ' standard ');
       const tokens = norm(s).split(' ').filter((t) => t && t !== 'pk');
       const label = [cat && !String(g || '').toLowerCase().startsWith(CAT_LABEL[cat].toLowerCase()) ? CAT_LABEL[cat] : '', g || '', pk !== null ? `${pkText(pk)} PK` : '', ...tokens].filter(Boolean).join(' ') || String(q || '').trim();
       const out = { exact: [], near: [], label, cat, pk, tokens };

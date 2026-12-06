@@ -123,8 +123,8 @@ test("bulk: hide, show, add a sub-category", { skip }, async () => {
   await until(async () => (await product(id)).published === false, "hidden");
   await page.eval("document.querySelector('#bulk button[data-a=publish]').click()");
   await until(async () => (await product(id)).published === true, "shown");
-  await page.eval("(() => { const s = document.getElementById('bk_add'); s.value = 'Low Watt'; s.dispatchEvent(new Event('change')); })()");
-  await until(async () => (await product(id)).group.includes("Low Watt"), "sub-category added");
+  await page.eval("(() => { const s = document.getElementById('bk_add'); s.value = 'Inverter'; s.dispatchEvent(new Event('change')); })()");
+  await until(async () => (await product(id)).group.includes("Inverter"), "sub-category added");
   await page.eval("document.querySelector('#bulk button[data-a=clear]').click()");
   await noErrors("bulk");
 });

@@ -42,7 +42,20 @@ export function buildEntities(products) {
 // A washer series that spans several capacities (LG Twin Tub 12 / 14 / 17 kg) shows the range: "LG 12 - 17 Kg Twin Tube".
 export function entityTitle(e) {
   const t = requireTitle(e.lead);
-  if (e.category !== "mesin-cuci" || !e.series) return t;
+  if (!e.series) return t;
+  // Series card title: a size range when the members differ (fridges in litres, washers in kg).
+  if (e.category === "kulkas") {
+    const ls = e.members.map((m) => Number((String(m.title).match(/(\d+)L$/) || [])[1])).filter((n) => n > 0);
+    const lo = Math.min(...ls), hi = Math.max(...ls);
+    return ls.length && lo !== hi ? t.replace(/\d+L$/, `${lo} - ${hi}L`) : t;
+  }
+  // AC: members are sorted by PK, so "AC Daikin 1/2 PK Inverter" becomes "AC Daikin 1/2 - 2,5 PK Inverter".
+  if (e.category === "ac") {
+    const pk = (m) => String(m.variant ?? "").trim().replace(/\s*PK$/i, "");
+    const lo = pk(e.members[0]), hi = pk(e.members[e.members.length - 1]);
+    return lo && hi && lo !== hi ? t.replace(new RegExp(`(^| )${lo.replace(/[/]/g, "\\/")} PK `), `$1${lo} - ${hi} PK `) : t;
+  }
+  if (e.category !== "mesin-cuci") return t;
   const kgs = e.members.map((m) => parseFloat(kgLabel(m).replace(",", "."))).filter((n) => n > 0);
   const lo = Math.min(...kgs), hi = Math.max(...kgs);
   if (!kgs.length || lo === hi) return t;
@@ -60,4 +73,5 @@ export const maxPrice = (e) => {
   return prices.length ? Math.max(...prices) : null;
 };
 
-export const brandOf = (t) => { const b = String(t).trim().split(/\s+/)[0].toLowerCase(); return b === "mitsubishi" ? "mhi" : b; };
+// Brand = first word of the title, skipping a leading type word ("Kulkas Sharp 2 Pintu 205L" -> "sharp").
+export const brandOf = (t) => { const b = String(t).trim().replace(/^(kulkas|showcase|freezer|ac)\s+/i, "").split(/\s+/)[0].toLowerCase(); return b === "mitsubishi" ? "mhi" : b; };

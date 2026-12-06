@@ -82,3 +82,21 @@ test("each built-in category has products on the site", () => {
   const products = loadProducts(root).filter((p) => p.published !== false);
   for (const c of BUILTIN) assert.ok(products.some((p) => p.category === c), `no products in ${c}`);
 });
+
+test('kulkas titles follow "Kulkas|Showcase <brand> <n> Pintu <gross>L" and match the sub-category', () => check(function* (p) {
+  if (p.category !== "kulkas") return;
+  const m = String(p.title).match(/^(Kulkas|Showcase) (\S+) (\d) Pintu (\d+)L$/);
+  if (!m) { yield `title "${p.title}" is not "Kulkas <brand> <n> Pintu <liter>L"`; return; }
+  const group = [].concat(p.group ?? []).find((g) => /\d Pintu$/.test(g)) || "";
+  const want = `${m[1]} ${m[3]} Pintu`;
+  if (group !== want) yield `title says "${want}" but sub-category is "${group}"`;
+}));
+
+test('AC titles follow "AC <brand> <PK> <Standard|Inverter>" and match the PK and sub-category', () => check(function* (p) {
+  if (p.category !== "ac") return;
+  const m = String(p.title).match(/^AC (\S+) (\d+(?:[,/]\d+)? PK) (Standard|Inverter)$/);
+  if (!m) { yield `title "${p.title}" is not "AC <brand> <PK> <Standard|Inverter>"`; return; }
+  if (m[2] !== String(p.variant ?? "").trim()) yield `title says ${m[2]} but variant is "${p.variant}"`;
+  const type = [].concat(p.group ?? []).find((g) => ["Standard", "Inverter"].includes(g));
+  if (type && type !== m[3]) yield `title says ${m[3]} but sub-category is ${type}`;
+}));

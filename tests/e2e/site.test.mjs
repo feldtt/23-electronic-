@@ -110,6 +110,9 @@ test("AC and Kulkas menus: sub-categories only, no PK sizes as sub-categories", 
   await page.waitFor("document.getElementById('ddKulkas').classList.contains('ready')");
   const kul = await page.eval("[...document.querySelectorAll('#ddKulkasPanel .dd-l1 > li.dd-has > a')].map((a) => a.firstChild.textContent.trim())");
   assert.deepEqual(kul.filter((x) => /Kulkas 1 Pintu|Showcase/.test(x)).length, 2, JSON.stringify(kul));
+  const brands = await page.eval("[...document.querySelectorAll('#ddKulkasPanel .dd-sub a')].map((a) => a.firstChild.textContent.trim())");
+  assert.ok(brands.includes("Sharp") && brands.includes("AQUA"), JSON.stringify(brands));
+  assert.ok(!brands.includes("Kulkas") && !brands.includes("Showcase"), "brand list uses the brand, not the type word");
 });
 
 test("phone: grid button hidden, ☰ opens the full menu", { skip }, async () => {

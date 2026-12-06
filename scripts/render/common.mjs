@@ -89,7 +89,11 @@ const byOrder = (a, b) => (a.order ?? 1000) - (b.order ?? 1000) || String(a.titl
 export const isShown = (p) => p.published !== false && !RESERVED_IDS.has(p.id);
 // stock null = never filled in (shows nothing); 0 = sold out; >0 = available.
 export const soldOut = (p) => p.stock === 0;
-const fullName = (p) => [p.title, p.variant, p.model].map((x) => String(x ?? "").trim()).filter(Boolean).join(" ");
+// Title + variant + model for WhatsApp texts; a part the title already says ("AC Daikin 1 PK Inverter" + "1 PK") is not repeated.
+const fullName = (p) => {
+  const [title, ...rest] = [p.title, p.variant, p.model].map((x) => String(x ?? "").trim());
+  return [...new Set([title, ...rest.filter((x) => !` ${title} `.toLowerCase().includes(` ${x.toLowerCase()} `))].filter(Boolean))].join(" ");
+};
 export const defaultMessage = (p) => p.wa_message?.trim() || `Halo 23 Electronic, mau tanya stok & harga ${fullName(p)}.`;
 
 export function requireTitle(p) {

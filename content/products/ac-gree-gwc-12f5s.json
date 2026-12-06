@@ -5,8 +5,8 @@
   ],
   "series": "Gree Inverter GWC F5S",
   "variant": "1,5 PK",
-  "title": "GREE AC SPLIT INVERTER",
-  "model": "GWC-12F5S / 12F5A",
+  "title": "AC Gree 1,5 PK Inverter",
+  "model": "GWC-12F5S",
   "photo": "/assets/uploads/produk-ac-gree-gwc-12f5s.png",
   "photos": [
     "/assets/uploads/produk-ac-gree-gwc-12f5s.png"
@@ -16,7 +16,7 @@
   "specs": [
     {
       "label": "Produk SKU",
-      "value": "GWC-12F5S-12F5A"
+      "value": "GWC-12F5S"
     },
     {
       "label": "Type",

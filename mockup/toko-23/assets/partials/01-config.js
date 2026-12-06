@@ -25,7 +25,7 @@
   // Everything that left the sub-nav lives here, so the bar itself only shows the main categories.
   const q = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
   const CAT_COLS = [
-    ['AC', `${base}produk/ac.html`, [['AC Standard', q('ac', 'Standard')], ['AC Low Watt', q('ac', 'Low Watt')], ['AC Inverter', q('ac', 'Inverter')], ['Kalkulator PK', `${base}kalkulator-pk.html`]]],
+    ['AC', `${base}produk/ac.html`, [['AC Standard', q('ac', 'Standard')], ['AC Inverter', q('ac', 'Inverter')], ['Kalkulator PK', `${base}kalkulator-pk.html`]]],
     ['Kulkas', `${base}produk/kulkas.html`, [['Kulkas 1 Pintu', q('kulkas', 'Kulkas 1 Pintu')], ['Kulkas 2 Pintu', q('kulkas', 'Kulkas 2 Pintu')], ['Showcase', q('kulkas showcase')]]],
     ['Freezer', `${base}produk/freezer.html`, [['Chest Freezer 1 Pintu', q('freezer', 'Chest Freezer 1 Pintu')], ['Chest Freezer 2 Pintu', q('freezer', 'Chest Freezer 2 Pintu')]]],
     ['Mesin Cuci', `${base}produk/mesin-cuci.html`, [['1 Tabung (Top Loading)', q('mesin cuci', 'Top Loading')], ['2 Tabung (Twin Tube)', q('mesin cuci', 'Twin Tube')]]],

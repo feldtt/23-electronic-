@@ -1,11 +1,11 @@
 {
   "category": "ac",
   "group": [
-    "Low Watt"
+    "Standard"
   ],
   "series": "TCL Elite Series",
   "variant": "1 PK",
-  "title": "TCL AC Split Elite Series",
+  "title": "AC TCL 1 PK Standard",
   "model": "TAC-09CSD/XB/XS/XSS",
   "photo": "/assets/uploads/produk-ac-tcl-tac-09csd-xb-xs-xss.png",
   "photos": [
@@ -20,7 +20,7 @@
     },
     {
       "label": "Type",
-      "value": "AC Low Watt"
+      "value": "AC Standard (non-inverter)"
     },
     {
       "label": "Warna",
