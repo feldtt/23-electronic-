@@ -16,11 +16,11 @@
     "check": "npm run import:mockup && npm run build && npm test"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.3",
-    "astro": "5.18.2"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.9",
+    "@astrojs/check": "^0.9.12",
     "typescript": "latest"
   }
 }

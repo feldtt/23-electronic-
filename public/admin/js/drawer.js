@@ -1,7 +1,7 @@
 // Product editor drawer (create / edit / delete one product, photo upload).
 import { $, api, catFieldHtml, esc, groupFieldHtml, groupsOf, products, setProducts, tax, toast, wireCat, wireGroups } from "./core.js";
 import { setPending } from "./main.js";
-import { drawList, fmtNum, parsePriceInput, selected, seriesNames, tab } from "./products.js";
+import { drawList, fmtNum, parsePriceInput, seriesNames, tab } from "./products.js";
 import { guessVariant } from "./series.js";
 import { photosOf, specsText } from "./import.js";
 

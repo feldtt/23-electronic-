@@ -1,7 +1,7 @@
 // Import / export products as Excel or CSV.
 import { $, api, catLabel, esc, groupsOf, products, toast } from "./core.js";
 import { setPending } from "./main.js";
-import { drawList, reloadAll, selected, tab } from "./products.js";
+import { drawList, reloadAll, selected } from "./products.js";
 import { closeDrawer, drawer, ensureDrawer, scrim } from "./drawer.js";
 
 // =====================================================================

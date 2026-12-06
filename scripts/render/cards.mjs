@@ -3,7 +3,6 @@ import { FRIDGE_ICON, defaultMessage, esc, formatPrice, pkValue } from "./common
 import { allSoldOut, brandOf, buildEntities, entityByOrder, entityTitle, maxPrice, minPrice } from "./entities.mjs";
 import { isSizeGroup, kgLabel, literBand, literOf, pkLabel, shortLabels, tvRes, tvSize } from "./labels.mjs";
 
-const COLLAPSE_AT = 4;
 
 // `prefix` is the path from the page to produk/, '' on produk/*.html and 'produk/' on the home page.
 export function card(e, prefix = "") {

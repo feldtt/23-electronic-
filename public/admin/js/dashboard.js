@@ -1,5 +1,5 @@
 // Dashboard page: traffic, WhatsApp clicks, top pages and products.
-import { $, api, checkServer, esc, nf, offlineBanner, products, view } from "./core.js";
+import { $, api, checkServer, esc, nf, offlineBanner, view } from "./core.js";
 
 // =====================================================================
 // DASHBOARD

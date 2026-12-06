@@ -185,7 +185,7 @@
         var qq = $('pickQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), b = $('pickBrand').value, p = $('pickPkF').value;
         var list = options.filter(function (o) { return (!b || o.brand === b) && (!p || o.pk === p) && qq.every(function (t) { return o.h.indexOf(t) > -1; }); });
         $('pickCount').textContent = list.length + ' AC';
-        $('pickList').innerHTML = list.length ? list.slice(0, 80).map(function (o, i) {
+        $('pickList').innerHTML = list.length ? list.slice(0, 80).map(function (o) {
           return '<li><button type="button" class="ins-opt" data-i="' + options.indexOf(o) + '">' + (o.img ? '<img src="' + o.img + '" alt="">' : '<span class="ins-opt-noimg"></span>') + '<span class="ins-opt-t">' + o.name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span><span class="ins-opt-pk">' + (o.pk || '') + '</span></button></li>';
         }).join('') : '<li class="ins-opt-empty">Tidak ada AC yang cocok.' + ($('pickQ').value.trim() ? ' <button type="button" id="pickOwn">Pakai "' + $('pickQ').value.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '') + '"</button>' : '') + '</li>';
       }

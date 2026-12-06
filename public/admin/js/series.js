@@ -1,7 +1,7 @@
 // Series page: group products into one card / page with variant buttons.
 import { $, allCats, api, catLabel, checkServer, esc, offlineBanner, products, toast, view } from "./core.js";
 import { setPending } from "./main.js";
-import { filtered, q, reloadAll, selected } from "./products.js";
+import { reloadAll } from "./products.js";
 
 // =====================================================================
 // SERIES (products with the same series name become ONE card / ONE page with PK buttons)

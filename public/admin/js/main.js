@@ -1,5 +1,5 @@
 // Seller Center entry point (loaded by index.html): hash router, "Publish to website", start-up.
-import { $, api, checkServer, products, showLogin, toast } from "./core.js";
+import { $, api, checkServer, toast } from "./core.js";
 import { renderDashboard } from "./dashboard.js";
 import { renderProducts } from "./products.js";
 import { renderTaxonomy } from "./taxonomy.js";

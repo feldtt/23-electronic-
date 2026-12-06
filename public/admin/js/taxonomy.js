@@ -1,7 +1,7 @@
 // Categories page: rename / delete categories and sub-categories.
-import { $, CATS, allCats, api, catLabel, checkServer, esc, groupsOf, offlineBanner, products, setTax, tax, toast, view } from "./core.js";
+import { CATS, allCats, api, catLabel, checkServer, esc, groupsOf, offlineBanner, products, setTax, tax, toast, view } from "./core.js";
 import { setPending } from "./main.js";
-import { bulk, reloadAll, selected } from "./products.js";
+import { reloadAll } from "./products.js";
 
 // =====================================================================
 // CATEGORIES (rename / delete categories and sub-categories)
