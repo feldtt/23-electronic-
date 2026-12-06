@@ -14,7 +14,8 @@ const skip = !existsSync(path.join(dist, "index.html")) ? "dist/ missing: run np
 let site, page;
 before(async () => {
   if (skip) return;
-  site = await serveDir(dist);
+  // TEST_SITE_URL=http://localhost:4321 runs the same checks against a running dev server instead of dist/.
+  site = process.env.TEST_SITE_URL ? { url: process.env.TEST_SITE_URL.replace(/\/$/, ""), close: async () => {} } : await serveDir(dist);
   page = await launch();
   // Never send test traffic to a real admin/analytics server on :8082.
   await page.send("Network.enable");

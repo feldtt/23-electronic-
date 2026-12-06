@@ -29,7 +29,7 @@ npm run check           # import:mockup + build + test: run before every commit
 
 - `tests/unit/`: rendering + escaping (`render.test.mjs`), the real catalogue (`catalogue.test.mjs`: valid JSON, known category, photos exist, no PK sub-categories, no ``, no duplicates), login (`admin-auth.test.mjs`).
 - `tests/integration/admin-api.test.mjs`: the admin server over HTTP against a temp copy of `content/` (`ADMIN_ROOT`), with a test password. Never touches the real `.admin/` or catalogue.
-- `tests/e2e/`: `site.test.mjs` (every page loads without script errors, nav panel/menus, phone menu, search, filters, product/series pages) , `admin.test.mjs` (login, XSS attempts, every admin page) and `admin-actions.test.mjs` (every Seller Center button: add/edit/delete with photo upload, inline price, bulk, CSV import, series editor, Publish to website; publish builds into the temp copy via `T23_SITE_ROOT`). Requests to :8082 are blocked or rerouted to the test server, so no test traffic reaches the real analytics.
+- `tests/e2e/`: `site.test.mjs` (`TEST_SITE_URL=http://localhost:4321` runs it against the running dev server; every page loads without script errors, nav panel/menus, phone menu, search, filters, product/series pages) , `admin.test.mjs` (login, XSS attempts, every admin page) and `admin-actions.test.mjs` (every Seller Center button: add/edit/delete with photo upload, inline price, bulk, CSV import, series editor, Publish to website; publish builds into the temp copy via `T23_SITE_ROOT`). Requests to :8082 are blocked or rerouted to the test server, so no test traffic reaches the real analytics.
 - When a bug is found, add a failing test first, then fix it.
 
 ## Architecture: the mockup is the source of truth
