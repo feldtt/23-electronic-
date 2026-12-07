@@ -27,13 +27,15 @@ export function renderCategory(products, category) {
   }
 
   let first = true;
+  let shown = 0; // the first 3 cards are above the fold: their photos load first
   let out = "";
   for (const [name, list] of groups) {
     const style = first ? "margin-bottom:16px;" : "margin-top:40px;margin-bottom:16px;";
-    out += `<h2 style="${style}">${esc(name)}</h2>\n          <div class="grid-3">\n            ${list.map((e) => card(e)).join("\n            ")}\n          </div>\n          `;
+    out += `<h2 style="${style}">${esc(name)}</h2>\n          <div class="grid-3">\n            ${list.map((e) => card(e, "", shown++ < 3)).join("\n            ")}\n          </div>\n          `;
     first = false;
   }
-  return ["ac", "mesin-cuci", "kulkas", "tv", "freezer"].includes(category) ? wrapFilters(out, items, category) : out;
+  // Every listing gets the filter (also categories added later): a sidebar on wide screens, a bottom sheet on phones.
+  return wrapFilters(out, items, category);
 }
 
 function filterBlock(key, title, opts) {
@@ -48,7 +50,7 @@ function wrapFilters(body, items, category = "ac") {
   const brandName = (b) => (b.length <= 3 ? b.toUpperCase() : b[0].toUpperCase() + b.slice(1));
   const sorted = (m, f) => [...m.keys()].sort(f);
   let blocks = filterBlock("brand", "Merek", sorted(brands).map((b) => [b, `${brandName(b)} (${brands.get(b)})`]));
-  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis TV", freezer: "Tipe Freezer" }[category];
+  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis TV", freezer: "Tipe Freezer" }[category] || "Tipe";
   blocks += filterBlock("tipe", tipeTitle, sorted(tipes).map((t) => [t, `${t} (${tipes.get(t)})`]));
   if (category === "ac" || wash) {
     const pks = cnt((e) => e.members.map(wash ? kgLabel : pkLabel).filter(Boolean));
@@ -67,14 +69,19 @@ function wrapFilters(body, items, category = "ac") {
     blocks += filterBlock("uk", "Ukuran Layar", sorted(uk, (a, b) => a - b).map((u) => [u, `${u} inci (${uk.get(u)})`]));
     blocks += filterBlock("res", "Resolusi", sorted(res, (a, b) => resOrder.indexOf(a) - resOrder.indexOf(b)).map((r) => [r, `${r} (${res.get(r)})`]));
   }
-  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV", freezer: "freezer" }[category];
+  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV", freezer: "freezer" }[category] || "produk";
   return `<div class="flt-layout">
-          <aside class="flt" id="flt">
-            <div class="flt-head"><strong>Filter</strong><button type="button" class="flt-reset" id="fltReset">Reset</button></div>
-            ${blocks}
+          <div class="flt-bg" id="fltBg" hidden></div>
+          <aside class="flt" id="flt" aria-labelledby="fltTitle">
+            <div class="flt-head"><strong id="fltTitle">Filter</strong><button type="button" class="flt-reset" id="fltReset">Reset</button><button type="button" class="flt-x" id="fltX" aria-label="Tutup filter">&times;</button></div>
+            <div class="flt-body">${blocks}</div>
+            <div class="flt-foot"><button type="button" class="flt-reset2" id="fltReset2">Reset</button><button type="button" class="flt-apply" id="fltApply">Lihat <span id="fltN">${items.length}</span> produk</button></div>
           </aside>
           <div class="flt-main">
-            <button type="button" class="flt-toggle" id="fltToggle">Filter</button>
+            <div class="flt-bar" id="fltBar">
+            <button type="button" class="flt-toggle" id="fltToggle" aria-controls="flt" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fltBadge" hidden></b></button>
+            <div class="flt-active" id="fltActive"></div>
+            </div>
             <div id="fltCount" class="flt-count"></div>
             ${body}
             <p id="fltEmpty" class="flt-empty" hidden>Tidak ada ${noun} yang cocok. Coba kurangi filter atau tanya admin via WhatsApp.</p>
@@ -104,21 +111,70 @@ function wrapFilters(body, items, category = "ac") {
               if (g.previousElementSibling) g.previousElementSibling.style.display = any ? '' : 'none';
             });
             document.getElementById('fltEmpty').hidden = shown > 0;
-            var active = boxes.some(function (b) { return b.checked; });
-            document.getElementById('fltCount').textContent = active ? shown + ' produk ditemukan' : '';
+            var on = boxes.filter(function (b) { return b.checked; }).length;
+            document.getElementById('fltCount').textContent = on ? shown + ' produk ditemukan' : '';
+            document.getElementById('fltN').textContent = shown;
+            var badge = document.getElementById('fltBadge');
+            badge.hidden = !on; badge.textContent = on;
+            // Active filters as chips next to the Filter button (× removes one); with any filter on, the bar
+            // sticks to the top on phones (under the header while it shows).
+            var act = document.getElementById('fltActive');
+            act.textContent = '';
+            boxes.forEach(function (b) {
+              if (!b.checked) return;
+              var chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'flt-chip';
+              var name = (b.nextElementSibling ? b.nextElementSibling.textContent : b.value).replace(/\\s*\\(\\d+\\)\\s*$/, '');
+              chip.textContent = name;
+              chip.setAttribute('aria-label', 'Hapus filter ' + name);
+              chip.addEventListener('click', function () { b.checked = false; update(); });
+              act.appendChild(chip);
+            });
+            document.getElementById('fltBar').classList.toggle('on', on > 0);
           }
           // The result list gets shorter than the page was, so the browser would clamp the scroll and the
           // sticky filter panel would jump. Keep the panel where it is: bring the top of the layout to the
           // sticky offset, so the results start next to the panel.
           var layout = root.closest('.flt-layout');
+          // Phones: the filter is a sheet that slides up from the bottom; the list behind updates live
+          // and "Lihat N produk" closes it and goes to the top of the results.
+          var sheetMq = window.matchMedia('(max-width: 720px)');
+          var bg = document.getElementById('fltBg'), toggle = document.getElementById('fltToggle');
+          function setOpen(on) {
+            root.classList.toggle('open', on);
+            bg.hidden = !on;
+            toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+            document.documentElement.classList.toggle('flt-lock', on);
+            if (on) { root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); document.getElementById('fltX').focus({ preventScroll: true }); }
+            else { root.removeAttribute('role'); root.removeAttribute('aria-modal'); }
+            // the phone back gesture closes the sheet (history entry from partials.js)
+            var ov = window.__overlay;
+            if (ov) { if (on) ov.open('flt', function () { setOpen(false); }); else ov.closed('flt'); }
+          }
+          function toResults() {
+            // phones: scrolling up brings the sticky header back, so leave room for it
+            var hdr = document.getElementById('header');
+            var off = sheetMq.matches && hdr ? hdr.offsetHeight + 8 : 90;
+            var top = layout.getBoundingClientRect().top;
+            if (top < off) window.scrollTo(0, window.scrollY + top - off);
+          }
           function update() {
             apply();
-            var top = layout.getBoundingClientRect().top;
-            if (top < 90) window.scrollTo(0, window.scrollY + top - 90);
+            if (!root.classList.contains('open')) toResults();
           }
+          function reset() { boxes.forEach(function (b) { b.checked = false; }); update(); }
           boxes.forEach(function (b) { b.addEventListener('change', update); });
-          document.getElementById('fltReset').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
-          document.getElementById('fltToggle').addEventListener('click', function () { root.classList.toggle('open'); });
+          document.getElementById('fltReset').addEventListener('click', reset);
+          document.getElementById('fltReset2').addEventListener('click', reset);
+          toggle.addEventListener('click', function () { setOpen(!root.classList.contains('open')); });
+          document.getElementById('fltX').addEventListener('click', function () { setOpen(false); toggle.focus(); });
+          bg.addEventListener('click', function () { setOpen(false); });
+          document.getElementById('fltApply').addEventListener('click', function () { setOpen(false); toResults(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+          sheetMq.addEventListener('change', function () { if (!sheetMq.matches) setOpen(false); });
+          window.addEventListener('pageshow', function () { setOpen(false); });
+          apply();
         })();
         </script>`;
 }

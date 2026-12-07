@@ -74,6 +74,9 @@ body.v2 .banner-main h1 { color: #fff; margin-top: 12px; font-size: clamp(24px, 
 body.v2 .banner-main h1 span { display: block; color: #ffd84d; }
 body.v2 .banner-main p { margin-top: 12px; color: rgba(255,255,255,0.88); font-size: 15px; max-width: 40ch; }
 body.v2 .bm-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+/* Phones get a 640 px copy of the photo (it is only a faint background there); the wrapper must not affect layout. */
+body.v2 .banner-main picture { display: contents; }
+body.v2 .banner-main picture source { display: none; }
 body.v2 .bm-photo {
   width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);

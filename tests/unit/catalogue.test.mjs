@@ -100,3 +100,15 @@ test('AC titles follow "AC <brand> <PK> <Standard|Inverter>" and match the PK an
   const type = [].concat(p.group ?? []).find((g) => ["Standard", "Inverter"].includes(g));
   if (type && type !== m[3]) yield `title says ${m[3]} but sub-category is ${type}`;
 }));
+
+test("pricing rule: price = cost + Rp 600.000, discount at most Rp 300.000 and only with a price", () => check(function* (p) {
+  const cost = p.cost ?? 0, discount = p.discount ?? 0;
+  if (!Number.isInteger(cost) || cost < 0) yield `cost ${cost}`;
+  if (!Number.isInteger(discount) || discount < 0 || discount > 300000) yield `discount ${discount} (max 300000)`;
+  if (cost > 0 && p.price !== cost + 600000) yield `price ${p.price} is not cost ${cost} + 600000`;
+  if (discount > 0 && !(p.price > discount)) yield `discount ${discount} without a price above it`;
+}));
+
+test("product photos are WebP (run npm run photos:webp to convert PNG/JPG)", () => check(function* (p) {
+  for (const src of [].concat(p.photos ?? [], p.photo || [])) if (!/\.webp$/.test(src)) yield `photo ${src} is not WebP`;
+}));

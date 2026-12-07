@@ -2,6 +2,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, readdirSync, write
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSearchIndex, expandProductMarkers, loadProducts, renderDetailPages } from "./render-products.mjs";
+import { readPopularSearches } from "./render/popular.mjs";
 
 // T23_SITE_ROOT: build another copy of the project (the admin tests publish into a temp folder).
 const repoRoot = process.env.T23_SITE_ROOT ? path.resolve(process.env.T23_SITE_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -161,3 +162,5 @@ const PARTIALS_HEAD = [
 // Header search reads this file (generated, not in mockup/).
 mkdirSync(path.join(publicRoot, "assets"), { recursive: true });
 writeFileSync(path.join(publicRoot, "assets", "search-index.json"), JSON.stringify(buildSearchIndex(products)));
+// "Pencarian populer" chips: real visitor searches (empty until enough visitors searched; the site then shows the categories).
+writeFileSync(path.join(publicRoot, "assets", "search-popular.json"), JSON.stringify(readPopularSearches(path.join(repoRoot, "content", "analytics", "events.jsonl"))));

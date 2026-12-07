@@ -7,9 +7,9 @@
   "variant": "",
   "title": "Kulkas Hisense 1 Pintu 95L",
   "model": "RR125D4IBN",
-  "photo": "/assets/uploads/produk-kulkas-hisense-rr125d4ibn-1.png",
+  "photo": "/assets/uploads/produk-kulkas-hisense-rr125d4ibn-1.webp",
   "photos": [
-    "/assets/uploads/produk-kulkas-hisense-rr125d4ibn-1.png"
+    "/assets/uploads/produk-kulkas-hisense-rr125d4ibn-1.webp"
   ],
   "alt": "Kulkas 1 pintu Hisense RR125D4IBN",
   "description": "Kulkas 1 pintu 95 liter tanpa freezer, panel Black Steel. Pas untuk kamar kos, kamar tidur atau dapur kecil.\n\nFitur Utama:\n- Fresh Zone: ruang terpisah sekitar 0°C untuk menjaga makanan tetap segar\n- Lampu LED hemat energi\n- Karet pintu anti bakteri\n- Rak kaca safety, kuat dan mudah dibersihkan\n- Balkon pintu XXL dan tempat botol\n- Kotak buah dan sayur\n- Pintu bisa dibalik (reversible door)",
@@ -57,8 +57,10 @@
   ],
   "wa_message": "",
   "order": 901,
-  "stock": null,
-  "price": 0,
+  "stock": 1,
+  "cost": 1550000,
+  "price": 2150000,
+  "discount": 0,
   "featured": false,
   "published": true
 }

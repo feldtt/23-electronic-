@@ -1,0 +1,84 @@
+{
+  "category": "ac",
+  "group": [
+    "Inverter"
+  ],
+  "series": "Daikin Beta Inverter FTKE",
+  "variant": "2 PK",
+  "title": "AC Daikin 2 PK Inverter",
+  "model": "FTKE50YV14",
+  "photo": "/assets/uploads/produk-ac-daikin-ftke50yv14.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-daikin-ftke50yv14.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n- Fast Cooling\n- Inverter\n- Auto Restart\n- Self Diagnosis\n- Weekly Timer Operation\n- Wide Angle Louvre\n- Blue Fin Coating\n- Grey Hairpin\n- Super PCB\n- Filter Gin-Ion",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "FTKE50YV14"
+    },
+    {
+      "label": "Type",
+      "value": "AC Inverter"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1520 (410 - 1560) Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "77 x 29 x 25 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "10 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Sparepart + 5 Tahun Kompresor + 3 Tahun Jasa"
+    },
+    {
+      "label": "Daya PK",
+      "value": "2 PK"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "18000 (5600 - 18500) BTU/h"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀1/2"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "85 x 60 x 30 cm"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "35 Kg"
+    },
+    {
+      "label": "Made In",
+      "value": "Indonesia"
+    },
+    {
+      "label": "CSPF Rating",
+      "value": "5.49"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

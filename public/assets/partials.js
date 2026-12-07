@@ -35,6 +35,17 @@
     ['Mesin Cuci', `${base}produk/mesin-cuci.html`, [['1 Tabung (Top Loading)', q('mesin cuci', 'Top Loading')], ['2 Tabung (Twin Tube)', q('mesin cuci', 'Twin Tube')]]],
     ['TV & Elektronik', `${base}produk/tv-dan-elektronik-rumah.html`, [['Smart TV', q('tv', 'Smart TV')], ['Google TV', q('tv', 'Google TV')], ['Digital TV', q('tv', 'Digital TV')]]],
   ];
+  // Category codes (same order as CAT_COLS) and the colour icons of the phone category sheet rail.
+  const CAT_KEYS = ['ac', 'kulkas', 'freezer', 'mesin-cuci', 'tv'];
+  const bigIco = (d) => `<svg class="msr-ic" width="38" height="38" viewBox="0 0 40 40" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const CAT_ICONS = {
+    ac: bigIco('<rect x="4" y="9" width="32" height="13" rx="3.5" fill="#e3effa" stroke="#1d5fa8"/><path d="M8 18h24" stroke="#1d5fa8"/><circle cx="31" cy="13.5" r="1.3" fill="#d63d1e" stroke="none"/><path d="M13 27c-1 2 1 3 0 5M20 27c-1 2 1 3 0 5M27 27c-1 2 1 3 0 5" stroke="#5aa7e6"/>'),
+    kulkas: bigIco('<rect x="11" y="4" width="18" height="32" rx="3" fill="#e3effa" stroke="#1d5fa8"/><path d="M11 15h18" stroke="#1d5fa8"/><path d="M15 8v4M15 19v6" stroke="#1d5fa8"/><circle cx="25" cy="8.5" r="1.3" fill="#d63d1e" stroke="none"/>'),
+    freezer: bigIco('<rect x="4" y="15" width="32" height="18" rx="3" fill="#e3effa" stroke="#1d5fa8"/><path d="M4 20h32" stroke="#1d5fa8"/><path d="M16 17.5h8" stroke="#1d5fa8"/><path d="M20 5v7M17 6.5l6 4M23 6.5l-6 4" stroke="#5aa7e6"/>'),
+    'mesin-cuci': bigIco('<rect x="7" y="4" width="26" height="32" rx="3.5" fill="#e3effa" stroke="#1d5fa8"/><path d="M7 11h26" stroke="#1d5fa8"/><circle cx="20" cy="23" r="7.5" fill="#fff" stroke="#1d5fa8"/><path d="M15.5 24.5c2-1.5 3.5 1.5 5.5 0s3-1 3.5-.5" stroke="#5aa7e6"/><circle cx="12" cy="7.5" r="1.3" fill="#d63d1e" stroke="none"/>'),
+    tv: bigIco('<rect x="3" y="7" width="34" height="22" rx="3" fill="#e3effa" stroke="#1d5fa8"/><rect x="7" y="11" width="26" height="14" rx="1.5" fill="#fff" stroke="#5aa7e6"/><path d="M14 34h12M20 29v5" stroke="#1d5fa8"/>'),
+    more: bigIco('<rect x="6" y="6" width="12" height="12" rx="3" fill="#e3effa" stroke="#1d5fa8"/><rect x="22" y="6" width="12" height="12" rx="3" fill="#fde7e1" stroke="#d63d1e"/><rect x="6" y="22" width="12" height="12" rx="3" fill="#fde7e1" stroke="#d63d1e"/><rect x="22" y="22" width="12" height="12" rx="3" fill="#e3effa" stroke="#1d5fa8"/>'),
+  };
   const ico = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const MORE = [
     ['Semua Produk', `${base}produk/index.html`, ico('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')],
@@ -65,17 +76,51 @@
   let indexPromise = null;
   const loadIndex = () => indexPromise || (indexPromise = fetch('/assets/search-index.json').then((r) => r.json()).catch(() => []));
 
+  // Phone overlays (search panel, Kategori sheet, filter sheet) get a history entry, so the phone's back
+  // gesture closes the overlay instead of leaving the page. open(id, close) when it opens, closed(id) when the
+  // page closes it itself (removes the entry again). One entry at most; the scroll position is left alone.
+  const overlay = (() => {
+    let cur = null;
+    let backing = false;
+    const back = () => { if (backing) return; backing = true; history.back(); };
+    window.addEventListener('popstate', () => {
+      backing = false;
+      try { history.scrollRestoration = 'auto'; } catch (e) { /* ignore */ }
+      if (cur && !(history.state && history.state.ov)) { const c = cur; cur = null; c.close(); }
+    });
+    // Back on a page left from inside an overlay lands on its (now dead) entry: step over it.
+    window.addEventListener('pageshow', () => { if (!cur && history.state && history.state.ov) back(); });
+    return {
+      open(id, close) {
+        if (cur) { cur = { id, close }; return; }
+        try {
+          history.scrollRestoration = 'manual'; // going back to the page entry must not move the page
+          history.pushState({ ov: id }, '');
+        } catch (e) { return; }
+        cur = { id, close };
+      },
+      closed(id) {
+        if (!cur || cur.id !== id) return;
+        cur = null;
+        if (history.state && history.state.ov) back();
+      },
+    };
+  })();
+  window.__overlay = overlay;
+
   // Header, sub-nav, CTA strip, footer and sticky WhatsApp markup, injected into the page slots.
   // ===== Main header =====
   const header = `
     <header class="header">
       <div class="container header-inner">
+        ${page.active === 'home' ? '' : '<button type="button" class="hback" id="hback" aria-label="Kembali"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'}
         <a href="${base}index.html" class="logo" aria-label="23 Electronic">
-          <img src="/assets/uploads/logo-23-electronic.png" alt="23 Electronic" class="logo-img" width="180" height="56" />
+          <img src="/assets/uploads/logo-23-electronic.webp" alt="23 Electronic" class="logo-img" width="180" height="56" />
         </a>
         ${catPanel}
         <div class="header-search">
-          <input class="hs-input" type="text" placeholder="Cari produk: AC, Kulkas, Mesin Cuci..." aria-label="Cari produk" id="hsInput" />
+          <svg class="hs-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          <input class="hs-input" type="text" enterkeyhint="search" placeholder="Cari produk: AC, Kulkas, Mesin Cuci..." aria-label="Cari produk" id="hsInput" />
           <a class="hs-btn" href="${waLink}" target="_blank" rel="noopener" id="hsBtn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
             Cari
@@ -91,7 +136,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
             <span class="nav-cta-text">Chat Admin</span>
           </a>
-          <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('mainSubnav').classList.toggle('open')">☰</button>
         </div>
       </div>
     </header>
@@ -141,7 +185,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a href="${base}index.html" class="footer-logo" aria-label="23 Electronic"><img src="/assets/uploads/logo-23-electronic.png" alt="23 Electronic" width="120" height="44"></a>
+            <a href="${base}index.html" class="footer-logo" aria-label="23 Electronic"><img src="/assets/uploads/logo-23-electronic.webp" alt="23 Electronic" width="120" height="44"></a>
             <a href="${mapsLink}" target="_blank" rel="noopener" class="footer-map">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
               Lihat lokasi di Google Maps
@@ -216,6 +260,26 @@
     </a>
   `;
 
+  // ===== Phone bottom bar (Beranda, Kategori) and the category sheet the Kategori tab opens =====
+  // Replaces the old ☰ menu on phones; wired up in 06-menus.js. Product pages hide it (they have their own bar).
+  const navIco = (d) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  const bottomNav = `
+    <nav class="mnav" id="mnav" aria-label="Navigasi utama">
+      <a href="${base}index.html" class="mnav-tab${page.active === 'home' ? ' on' : ''}"${page.active === 'home' ? ' aria-current="page"' : ''}>${navIco('<path d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/>')}<span>Beranda</span></a>
+      <button type="button" class="mnav-tab" id="mnavCat" aria-expanded="false" aria-controls="msheet">${navIco('<rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/>')}<span>Kategori</span></button>
+    </nav>
+    <div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-labelledby="msheetT">
+      <div class="msheet-h"><b id="msheetT">Kategori</b><button type="button" class="msheet-x" id="msheetX" aria-label="Tutup kategori">×</button></div>
+      <div class="msheet-b">
+        <div class="msr" id="msr">${CAT_COLS.map(([t], i) => `<button type="button" class="msr-i${i ? '' : ' on'}" data-sec="ms-${CAT_KEYS[i]}">${CAT_ICONS[CAT_KEYS[i]]}<span>${t.replace('&', '&amp;')}</span></button>`).join('')}<button type="button" class="msr-i" data-sec="ms-more">${CAT_ICONS.more}<span>Lainnya</span></button></div>
+        <div class="msp" id="msp">
+          ${CAT_COLS.map(([t, u, subs], i) => `<section class="msp-sec" id="ms-${CAT_KEYS[i]}"><div class="msp-h"><h3>${t.replace('&', '&amp;')}</h3><a href="${u}">Lihat semua</a></div><div class="msp-tiles" data-cat="${CAT_KEYS[i]}">${subs.map(([l, h]) => `<a class="msp-tile" href="${h}"><span class="msp-img"></span><span>${l}</span></a>`).join('')}</div><div class="msp-extra" data-cat="${CAT_KEYS[i]}"></div></section>`).join('')}
+          <section class="msp-sec" id="ms-more"><div class="msp-h"><h3>Lainnya</h3></div><div class="msp-more">${MORE.map(([l, h, ic]) => `<a href="${h}">${ic}<span>${l}</span></a>`).join('')}</div></section>
+        </div>
+      </div>
+    </div>
+  `;
+
   // Inject
   const slot = (id, html) => {
     const el = document.getElementById(id);
@@ -227,6 +291,25 @@
   slot('cta', cta);
   slot('footer', footer);
 
+  // Photo skeleton (styles.css "Loading skeletons"): a photo frame shimmers until its photo has loaded, then the
+  // photo fades in. Frames added later (search results) are picked up by the observer.
+  (function () {
+    const BOX = '.card-img.has-photo, .hot-img, .cat-thumb, .pd-main';
+    const watch = (box) => {
+      if (box.__ph) return;
+      box.__ph = true;
+      const img = box.querySelector('img');
+      const done = () => box.classList.add('ph-done');
+      if (!img || img.complete) return done(); // complete = loaded, or failed (then the frame stops shimmering too)
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    };
+    const scan = (root) => { if (root.matches && root.matches(BOX)) watch(root); root.querySelectorAll(BOX).forEach(watch); };
+    scan(document);
+    document.documentElement.classList.add('ph-js');
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
+  })();
+
   // Product card PK chips, per-button WhatsApp messages, sticky button.
   // Product cards of a series: hovering (or focusing) a PK chip shows that variant's price on the card.
   window.__wireChips = (root = document) => root.querySelectorAll('.cv-chip[data-price]').forEach((chip) => {
@@ -235,13 +318,24 @@
     const priceEl = chip.closest('.card-body')?.querySelector('.price');
     if (!priceEl) return;
     const base = priceEl.textContent;
+    // Discounted variants: the struck-through normal price above the price (empty line kept for the others).
+    const oldEl = chip.closest('.card-body')?.querySelector('.price-old');
+    const baseOld = oldEl ? oldEl.textContent : '';
+    const setOld = (t) => { if (oldEl) { oldEl.textContent = t; oldEl.hidden = !t; } };
     const modelEl = chip.closest('.card-body')?.querySelector('.card-model span');
     const baseModel = modelEl ? modelEl.textContent : '';
     const imgEl = chip.closest('.card')?.querySelector('.card-img img');
     const basePhoto = imgEl ? imgEl.getAttribute('src') : '';
     // Preload the variant photo and swap only once it is decoded, so the card never goes blank (flicker).
+    // Preloading starts when the pointer or a finger reaches the card, not on page load: a category page has
+    // dozens of variant photos and fetching them all up front slowed the photos the visitor actually sees.
     let pre = null;
-    if (imgEl && chip.dataset.photo) { pre = new Image(); pre.src = chip.dataset.photo; }
+    const preload = () => { if (!pre && imgEl && chip.dataset.photo) { pre = new Image(); pre.src = chip.dataset.photo; } };
+    const cardEl = chip.closest('.card');
+    if (cardEl) {
+      cardEl.addEventListener('pointerenter', preload, { once: true });
+      cardEl.addEventListener('touchstart', preload, { once: true, passive: true });
+    }
     const setPhoto = (src) => {
       if (!imgEl || !src || imgEl.getAttribute('src') === src) return;
       const next = src === chip.dataset.photo && pre ? pre : new Image();
@@ -250,18 +344,36 @@
       const apply = () => { if (imgEl._tok !== tok) return; imgEl.removeAttribute('loading'); imgEl.src = src; };
       (next.decode ? next.decode() : Promise.resolve()).then(apply, apply);
     };
-    const show = () => { setPhoto(chip.dataset.photo); priceEl.textContent = chip.dataset.price; if (modelEl && chip.dataset.model) modelEl.textContent = chip.dataset.model; };
-    const reset = () => { setPhoto(basePhoto); priceEl.textContent = base; if (modelEl) modelEl.textContent = baseModel; };
+    const show = () => { preload(); setPhoto(chip.dataset.photo); priceEl.textContent = chip.dataset.price; setOld(chip.dataset.old || ''); if (modelEl && chip.dataset.model) modelEl.textContent = chip.dataset.model; };
+    const reset = () => { setPhoto(basePhoto); priceEl.textContent = base; setOld(baseOld); if (modelEl) modelEl.textContent = baseModel; };
     chip.addEventListener('mouseenter', show);
     chip.addEventListener('focus', show);
-    chip.addEventListener('mouseleave', reset);
-    chip.addEventListener('blur', reset);
-    // Touch screens have no hover: first tap on a chip previews it (photo, price, model), second tap opens the page.
+    // A chip picked by tapping stays shown until another one is picked (tapping elsewhere does not undo it).
+    const leave = () => { if (chip.dataset.preview !== '1') reset(); };
+    chip.addEventListener('mouseleave', leave);
+    chip.addEventListener('blur', leave);
+    // Touch screens have no hover: first tap on a chip picks it (photo, price, model, and the card's links and
+    // WhatsApp message follow it), the second tap on the same chip opens the page.
+    const touch = window.matchMedia('(hover: none)');
+    const body = chip.closest('.card-body');
+    if (touch.matches && body && !body.querySelector('.cv-hint') && body.querySelectorAll('.cv-chip[data-price]').length > 1) {
+      priceEl.insertAdjacentHTML('afterend', '<div class="cv-hint">Ketuk ukuran untuk harga</div>');
+    }
     chip.addEventListener('click', (ev) => {
-      if (!window.matchMedia('(hover: none)').matches || chip.dataset.preview === '1') return;
+      if (!touch.matches || chip.dataset.preview === '1') return;
       ev.preventDefault();
       chip.closest('.card-variants')?.querySelectorAll('.cv-chip').forEach((c) => { c.dataset.preview = ''; c.classList.remove('on'); });
       chip.dataset.preview = '1'; chip.classList.add('on'); show();
+      const hint = body && body.querySelector('.cv-hint');
+      if (hint) hint.hidden = true;
+      if (cardEl) {
+        cardEl.querySelectorAll('a.card-title, a.card-img').forEach((a) => { a.href = chip.href; });
+        const wa = cardEl.querySelector('.wa-link[data-msg]');
+        if (wa && window.__waUrl) {
+          const model = chip.dataset.model ? ` (${chip.dataset.model})` : '';
+          wa.href = window.__waUrl(`${wa.dataset.msg.replace(/\.\s*$/, '')}, ukuran ${chip.textContent.trim()}${model}.`);
+        }
+      }
     });
   });
   window.__wireChips();
@@ -386,6 +498,11 @@
   const hsInput = document.getElementById('hsInput');
   const hsBtn = document.getElementById('hsBtn');
   if (hsInput && hsBtn) {
+    // Phones get the short hint (the search bar is a full-width pill there).
+    const phoneMq = window.matchMedia('(max-width: 900px)');
+    const hint = () => { hsInput.placeholder = phoneMq.matches ? 'Cari produk di 23 Electronic' : 'Cari produk: AC, Kulkas, Mesin Cuci...'; };
+    hint();
+    phoneMq.addEventListener('change', hint);
     const update = () => {
       const q = hsInput.value.trim();
       const msg = q
@@ -465,10 +582,55 @@
 
     const waSearch = (q) => window.__waUrl('Halo 23 Electronic, saya cari ' + q + '. Ada stok? Boleh dibantu infonya (merek dan harga).');
     const searchUrl = () => `${base}cari.html?q=${encodeURIComponent(hsInput.value.trim())}`;
+
+    // Empty search box focused: "Pencarian populer" (real searches from search-popular.json, built from the
+    // analytics; the categories while there is no data yet) and "Produk pilihan" photo cards (featured products,
+    // topped up with one product per category).
+    let popular = [];
+    let popularLoad = null;
+    const loadPopular = () => popularLoad || (popularLoad = fetch('/assets/search-popular.json').then((r) => (r.ok ? r.json() : [])).then((d) => { popular = Array.isArray(d) ? d : []; }).catch(() => {}));
+    const digits = (s) => Number(String(s || '').replace(/\D/g, '')) || 0;
+    const fmtRp = (n) => 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const pickCard = (x) => {
+      const model = x.s ? (x.s[0].mo || '') : (x.m || '');
+      const from = x.s && x.p && x.p.includes(' - ');
+      const price = !x.p ? 'Cek harga via WA' : from ? x.p.split(' - ')[0] : x.p;
+      const save = x.o ? digits(x.o) - digits(x.p) : 0;
+      return `<a class="hs-pick" href="${esc(x.u)}"><span class="hs-pick-img"><img src="${esc(x.i)}" alt="" loading="lazy">${save > 0 ? `<span class="hs-pick-badge">Hemat ${esc(fmtRp(save))}</span>` : ''}</span><span class="hs-pick-t">${esc(x.t)}</span>${model ? `<span class="hs-pick-m">${esc(model)}</span>` : ''}<span class="hs-pick-p">${from ? '<small>Mulai dari</small>' : ''}${esc(price)}</span>${save > 0 ? `<s class="hs-pick-o">${esc(x.o)}</s>` : ''}</a>`;
+    };
+    const suggest = () => {
+      const chips = popular.slice(0, 8).map((q) => [q, `${base}cari.html?q=${encodeURIComponent(q)}`]);
+      if (chips.length < 5) CAT_COLS.forEach(([t, u]) => { if (!chips.some(([c]) => c.toLowerCase().includes(t.split(' ')[0].toLowerCase()))) chips.push([t, u]); });
+      const all = index || [];
+      const picks = all.filter((x) => x.f && x.i).slice(0, 8);
+      for (const c of ['ac', 'kulkas', 'freezer', 'mesin-cuci', 'tv']) {
+        if (picks.length >= 6) break;
+        const x = all.find((y) => y.c === c && y.i && y.p && !picks.includes(y));
+        if (x) picks.push(x);
+      }
+      if (picks.length % 2) picks.pop(); // full rows in the 2-column phone grid
+      box.innerHTML = `<div class="hs-sugg-h"><span>Pencarian populer</span><button type="button" class="hs-close" aria-label="Tutup pencarian">&times;</button></div><div class="hs-chips">${chips.map(([t, u]) => `<a class="hs-chip" href="${esc(u)}">${esc(t)}</a>`).join('')}</div>${picks.length ? `<div class="hs-sugg-h"><span>Produk pilihan</span></div><div class="hs-picks">${picks.map(pickCard).join('')}</div>` : ''}`;
+      box.classList.add('hs-sugg');
+      const header = hsInput.closest('.header');
+      if (header) box.style.setProperty('--hs-top', `${Math.round(header.getBoundingClientRect().bottom)}px`);
+      box.hidden = false;
+      document.documentElement.classList.add('hs-open');
+      if (phoneMq.matches) overlay.open('search', () => { hide(); hsInput.blur(); }); // phone back gesture closes it
+    };
+    const hide = () => { box.hidden = true; document.documentElement.classList.remove('hs-open'); overlay.closed('search'); };
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('.hs-close')) { hide(); hsInput.blur(); return; }
+      // Typed searches are counted (dashboard "Top searches" and, with enough visitors, "Pencarian populer").
+      const q = hsInput.value.trim();
+      if (q && e.target.closest('a')) beacon('search', { label: q.slice(0, 80) });
+    });
+
     const render = () => {
       const q = hsInput.value.trim();
       active = -1;
-      if (!q) { box.hidden = true; items = []; res = null; return; }
+      if (!q) { items = []; res = null; if (document.activeElement === hsInput) suggest(); else hide(); return; }
+      box.classList.remove('hs-sugg');
+      document.documentElement.classList.remove('hs-open');
       res = window.__search(q);
       const list = res.exact.length ? res.exact : res.near;
       items = list.slice(0, 5);
@@ -487,21 +649,25 @@
     const mark = () => box.querySelectorAll('.hs-item').forEach((el, i) => el.classList.toggle('on', i === active));
     const go = () => {
       if (!hsInput.value.trim()) return;
+      beacon('search', { label: hsInput.value.trim().slice(0, 80) });
       if (items[active]) location.href = items[active].u;
       else if (res && res.exact.length === 1) location.href = res.exact[0].u;
       else if (res && (res.exact.length || res.near.length)) location.href = searchUrl();
       else window.open(hsBtn.href, '_blank');
     };
-    hsInput.addEventListener('input', () => { window.__searchLoad().then(render); });
-    hsInput.addEventListener('focus', () => { window.__searchLoad().then(render); });
+    const load = () => Promise.all([window.__searchLoad(), loadPopular()]);
+    hsInput.addEventListener('input', () => { load().then(render); });
+    hsInput.addEventListener('focus', () => { load().then(render); });
+    // Already focused (e.g. the panel was closed with X): a tap opens it again.
+    hsInput.addEventListener('click', () => { if (box.hidden) load().then(render); });
     hsInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); window.__searchLoad().then(() => { render(); go(); }); }
       else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); active = (active + 1) % items.length; mark(); }
       else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); active = (active - 1 + items.length) % items.length; mark(); }
-      else if (e.key === 'Escape') { box.hidden = true; }
+      else if (e.key === 'Escape') { hide(); }
     });
     hsBtn.addEventListener('click', (e) => { e.preventDefault(); window.__searchLoad().then(() => { render(); go(); }); });
-    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) box.hidden = true; });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) hide(); });
   }
 
   // AC and Kulkas dropdown menus (built from the search index) and hover intent for all nav menus.
@@ -558,6 +724,123 @@
       panel.innerHTML = `<ul class="dd-l1">${html}<li><a href="${base}produk/kulkas.html">Halaman Kulkas</a></li></ul>`;
       document.getElementById('ddKulkas').classList.add('ready');
     }).catch(() => {});
+  })();
+
+  // Phone back button (every page except Beranda): back in the history when the visitor came from this site,
+  // otherwise up one level (the last breadcrumb link, else Beranda), so it never leaves the site.
+  (function () {
+    const btn = document.getElementById('hback');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      let fromHere = false;
+      try { fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* ignore */ }
+      if (fromHere && history.length > 1) { history.back(); return; }
+      const crumbs = [...document.querySelectorAll('.crumbs a, .pd-crumbs a')];
+      location.href = crumbs.length ? crumbs[crumbs.length - 1].href : `${base}index.html`;
+    });
+  })();
+
+  // Phone header: stays at the top, slides away while scrolling down and comes back as soon as the visitor
+  // scrolls up. --hdr-off = how much of the top it covers right now (sticky bars below it use it).
+  (function () {
+    const slot = document.getElementById('header');
+    if (!slot) return;
+    const mq = window.matchMedia('(max-width: 900px)');
+    const root = document.documentElement;
+    let lastY = window.scrollY, hidden = false, ticking = false;
+    const setOff = () => root.style.setProperty('--hdr-off', hidden ? '0px' : `${slot.offsetHeight}px`);
+    const setHidden = (h) => { if (h === hidden) return; hidden = h; slot.classList.toggle('hdr-hide', h); setOff(); };
+    // Never hide while something in or from the header is open (search panel, sheets).
+    const busy = () => /(hs-open|msheet-lock|flt-lock)/.test(root.className) || document.activeElement === document.getElementById('hsInput');
+    const onScroll = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      if (!mq.matches || busy() || y < slot.offsetHeight) { setHidden(false); lastY = y; return; }
+      if (Math.abs(y - lastY) < 8) return; // ignore jitter
+      setHidden(y > lastY);
+      lastY = y;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    mq.addEventListener('change', onScroll);
+    setOff();
+  })();
+
+  // Phone bottom bar: Kategori opens the category sheet (X, Escape or the tab again close it).
+  (function () {
+    const holder = document.createElement('div');
+    holder.innerHTML = bottomNav.trim();
+    document.body.append(...holder.children);
+    const tab = document.getElementById('mnavCat'), sheet = document.getElementById('msheet');
+    const set = (on) => {
+      sheet.classList.toggle('open', on);
+      tab.setAttribute('aria-expanded', on ? 'true' : 'false');
+      tab.classList.toggle('on', on);
+      document.documentElement.classList.toggle('msheet-lock', on); // page behind does not scroll
+      if (on) document.getElementById('msheetX').focus({ preventScroll: true });
+      if (on) overlay.open('cat', () => set(false)); else overlay.closed('cat'); // phone back gesture closes it
+    };
+    tab.addEventListener('click', () => { const on = !sheet.classList.contains('open'); set(on); if (on) fill(); });
+
+    // Rail (left) scrolls the pane (right) to a category; scrolling the pane marks the category in the rail.
+    const rail = document.getElementById('msr'), pane = document.getElementById('msp');
+    const railItems = [...rail.querySelectorAll('.msr-i')];
+    let jumping = 0;
+    const mark = (id) => railItems.forEach((b) => {
+      const on = b.dataset.sec === id;
+      b.classList.toggle('on', on);
+      if (on) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); } else b.removeAttribute('aria-current');
+    });
+    railItems.forEach((b) => b.addEventListener('click', () => {
+      const sec = document.getElementById(b.dataset.sec);
+      mark(b.dataset.sec);
+      clearTimeout(jumping);
+      jumping = setTimeout(() => { jumping = 0; }, 600); // the smooth scroll must not re-mark the rail on its way
+      pane.scrollTo({ top: sec.offsetTop - pane.offsetTop - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    pane.addEventListener('scroll', () => {
+      if (jumping) return;
+      const secs = [...pane.querySelectorAll('.msp-sec')];
+      const atEnd = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+      const cur = atEnd ? secs[secs.length - 1] : secs.filter((s) => s.offsetTop - pane.offsetTop - 40 <= pane.scrollTop).pop() || secs[0];
+      mark(cur.id);
+    }, { passive: true });
+
+    // Once the search index is loaded: sub-category tiles get a product photo (only sub-categories that really
+    // have products), plus size and brand chips. Until then the plain links from CAT_COLS stay.
+    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv' };
+    const LABEL = { 'ac:Standard': 'AC Standard', 'ac:Inverter': 'AC Inverter', 'kulkas:Inverter': 'Kulkas Inverter', 'mesin-cuci:Top Loading': '1 Tabung (Top Loading)', 'mesin-cuci:Twin Tube': '2 Tabung (Twin Tube)', 'mesin-cuci:Inverter': 'Mesin Cuci Inverter' };
+    const href = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
+    const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
+    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv)\s+/i, '').split(' ')[0];
+    const tile = (label, link, photo) => `<a class="msp-tile" href="${esc(link)}"><span class="msp-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ''}</span><span>${esc(label)}</span></a>`;
+    const chips = (title, list) => (list.length ? `<div class="msp-ct">${title}</div><div class="msp-chips">${list.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>` : '');
+    let filled = null;
+    const fill = () => filled || (filled = loadIndex().then((all) => {
+      for (const c of CAT_KEYS) {
+        const list = all.filter((x) => x.c === c);
+        const tiles = pane.querySelector(`.msp-tiles[data-cat="${c}"]`), extra = pane.querySelector(`.msp-extra[data-cat="${c}"]`);
+        if (!list.length || !tiles) continue;
+        const count = new Map();
+        list.forEach((x) => (x.g || []).forEach((g) => count.set(g, (count.get(g) || 0) + 1)));
+        const sizeGroup = (g) => /\bPK$|"$/.test(g);
+        const groups = [...count].filter(([g, n]) => !sizeGroup(g) && n >= 2).map(([g]) => g);
+        const photo = (g) => { const inG = list.filter((x) => x.i && (x.g || []).includes(g)); return ((inG.find((x) => x.f) || inG[0]) || {}).i; };
+        let html = groups.map((g) => tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), photo(g))).join('');
+        if (c === 'ac') html += `<a class="msp-tile" href="${base}kalkulator-pk.html"><span class="msp-img msp-calc">${CAT_ICONS.ac}</span><span>Kalkulator PK</span></a>`;
+        tiles.innerHTML = html;
+        const sizes = c === 'ac'
+          ? [...new Set(list.flatMap((x) => x.v))].sort((a, b) => a - b).map((n) => [`${pkText(n)} PK`, href(`ac ${pkText(n)} pk`)])
+          : [...count.keys()].filter((g) => /"$/.test(g)).sort((a, b) => parseFloat(a) - parseFloat(b)).map((g) => [g.replace('"', ' inch'), href(WORD[c], g)]);
+        const brands = new Map();
+        list.forEach((x) => { const b = brandOf(x); const k = b.toLowerCase(); brands.set(k, { b: (brands.get(k) || {}).b || b, n: ((brands.get(k) || {}).n || 0) + 1 }); });
+        const brandList = [...brands.values()].sort((a, b) => b.n - a.n || a.b.localeCompare(b.b)).map(({ b }) => [b, href(`${WORD[c]} ${b}`)]);
+        extra.innerHTML = chips(c === 'ac' ? 'Ukuran PK' : 'Ukuran layar', sizes) + chips('Merek', brandList);
+      }
+    }).catch(() => {}));
+    document.getElementById('msheetX').addEventListener('click', () => { set(false); tab.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) { set(false); tab.focus(); } });
+    // A link inside the sheet that stays on this page (or the back button returning here) leaves it closed.
+    window.addEventListener('pageshow', () => set(false));
   })();
 
   // Hover intent for the nav menus: a menu stays open for a moment after the pointer leaves, so moving

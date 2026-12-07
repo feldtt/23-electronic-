@@ -5,15 +5,20 @@ import { isSizeGroup, kgLabel, literBand, literOf, pkLabel, shortLabels, tvRes, 
 
 
 // `prefix` is the path from the page to produk/, '' on produk/*.html and 'produk/' on the home page.
-export function card(e, prefix = "") {
+// `first`: one of the first cards on screen, so its photo loads right away instead of lazily (normal priority:
+// fetchpriority=high made the page text show later on slow connections, measured).
+export function card(e, prefix = "", first = false) {
   const p = e.lead;
   const isSeries = !!e.series;
   const title = entityTitle(e);
   const href = `${prefix}${e.id}.html`;
   const photo = p.photos[0];
-  const badge = allSoldOut(e) ? '<span class="card-badge gray">Stok habis</span>' : "";
+  const anyOff = e.members.some((m) => m.discount > 0);
+  const badge = allSoldOut(e) ? '<span class="card-badge gray">Stok habis</span>'
+    : !isSeries && p.discount > 0 ? `<span class="card-badge red">Hemat ${esc(formatPrice(p.discount))}</span>`
+    : anyOff ? '<span class="card-badge red">Ada diskon</span>' : "";
   const img = photo
-    ? `<a class="card-img has-photo" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}<img src="${esc(photo)}" alt="${esc(p.alt || title)}" loading="lazy"></a>`
+    ? `<a class="card-img has-photo" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}<img src="${esc(photo)}" alt="${esc(p.alt || title)}" ${first ? "" : 'loading="lazy"'}></a>`
     : `<a class="card-img" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}${FRIDGE_ICON}</a>`;
   let priceText;
   let meta;
@@ -28,7 +33,7 @@ export function card(e, prefix = "") {
     const leadModel = modelOf(e.members[0]);
     // Model (type) line first, PK chips below it. Hovering a chip swaps the model, price shows that PK too.
     const short = shortLabels(e.members);
-    metaHtml = `${leadModel ? `<div class="card-model"><span>${esc(leadModel)}</span></div>` : ""}<div class="card-variants">${e.members.map((m, mi) => `<a class="cv-chip" href="${esc(`${href}#${m.id}`)}" title="Lihat ${esc(String(m.variant).trim())}" data-model="${esc(modelOf(m))}" data-photo="${esc(m.photos[0] ?? "")}" data-price="${esc(formatPrice(m.price) ?? "Cek harga via WA")}">${esc(short ? short[mi] : String(m.variant).trim())}</a>`).join("")}</div>`;
+    metaHtml = `${leadModel ? `<div class="card-model"><span>${esc(leadModel)}</span></div>` : ""}<div class="card-variants">${e.members.map((m, mi) => `<a class="cv-chip" href="${esc(`${href}#${m.id}`)}" title="Lihat ${esc(String(m.variant).trim())}" data-model="${esc(modelOf(m))}" data-photo="${esc(m.photos[0] ?? "")}" data-price="${esc(formatPrice(m.price) ?? "Cek harga via WA")}" data-old="${esc(formatPrice(m.listPrice) ?? "")}">${esc(short ? short[mi] : String(m.variant).trim())}</a>`).join("")}</div>`;
     msg = `Halo 23 Electronic, mau tanya stok & harga ${title}.`;
   } else {
     priceText = formatPrice(p.price) ?? "Cek harga via WA";
@@ -50,6 +55,7 @@ export function card(e, prefix = "") {
               <div class="card-body">
                 <h3><a class="card-title" href="${esc(href)}">${esc(title)}</a></h3>
                 ${metaHtml ?? `<div class="card-meta">${esc(meta)}</div>`}
+                ${anyOff ? `<s class="price-old"${!isSeries ? "" : " hidden"}>${esc(isSeries ? "" : formatPrice(p.listPrice))}</s>` : ""}
                 <div class="price${/\d/.test(priceText) ? "" : " is-ask"}">${esc(priceText)}</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="${esc(msg)}" aria-label="Tanya stok ${esc(title)} di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg>Tanya stok</a>
@@ -78,6 +84,9 @@ export function buildSearchIndex(products) {
       }).filter((n) => n !== null))],
       s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
       p: !lo ? "" : lo === hi ? formatPrice(lo) : `${formatPrice(lo)} - ${formatPrice(hi).replace(/^Rp /, "")}`,
+      // o = normal price before the discount (single products only), f = "Produk pilihan" in the search panel.
+      o: !e.series && e.lead.listPrice ? formatPrice(e.lead.listPrice) : undefined,
+      f: e.featured ? 1 : undefined,
       // series: often the old model-style name ("Sharp SJ-236"), so it stays searchable.
       // "split" so "ac split" still finds AC now that titles are "AC Daikin 1 PK Inverter".
       k: [...new Set(e.members.flatMap((m) => [m.title, m.model, m.variant, m.series, m.id.replace(/-/g, " ")]).concat(e.category === "ac" ? ["split"] : []))].filter(Boolean).join(" "),

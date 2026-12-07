@@ -1,0 +1,84 @@
+{
+  "category": "ac",
+  "group": [
+    "Standard"
+  ],
+  "series": "Panasonic Standard YN AKJ",
+  "variant": "2 PK",
+  "title": "AC Panasonic 2 PK Standard",
+  "model": "CS-YN18AKJ",
+  "photo": "/assets/uploads/produk-ac-panasonic-yn-18akj.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-panasonic-yn-18akj.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n\n\n- R32: refrigerant ramah lingkungan\n\n\n- Intelligent Auto Mode: cepat dingin dengan aliran udara nyaman\n\n\n- Ecotough: unit outdoor dari material SuperDyma yang tahan karat",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "YN18AKJ"
+    },
+    {
+      "label": "Type",
+      "value": "AC Standard"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1660 Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "30 x 110 x 24 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "12 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Sparepart + 5 Tahun Kompresor + 5 Tahun Jasa"
+    },
+    {
+      "label": "Daya PK",
+      "value": "2 PK"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "18000 BTU/h"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "62 x 82 x 30 cm"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "36 Kg"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀1/2"
+    },
+    {
+      "label": "Made In",
+      "value": "Indonesia"
+    },
+    {
+      "label": "Bahan Evaporator & Kondensor",
+      "value": "Tembaga"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

@@ -4,7 +4,7 @@ import path from "node:path";
 import { fail } from "./http.mjs";
 import { productsDir } from "./paths.mjs";
 
-export const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "price", "featured", "published"];
+export const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "cost", "price", "discount", "featured", "published"];
 export const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 export const groupList = (p) => [].concat(p.group ?? []).map((x) => String(x).trim()).filter(Boolean);
 export const safeId = (id) => typeof id === "string" && /^[a-z0-9][a-z0-9\-_.]*$/i.test(id) && !id.includes("..");
@@ -33,6 +33,15 @@ export function parseStock(v) {
   if (v === null || v === undefined || String(v).trim() === "") return null;
   const n = Number(v);
   return Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : null;
+}
+// Pricing rule (owner, 2026-12): selling price = cost + Rp 600.000 profit; a discount may bring the profit down
+// to Rp 300.000 at the least, so at most Rp 300.000 off. The cost stays in the product file and admin only
+// (scripts/render/common.mjs drops it before anything is rendered).
+export const PRICING = { markup: 600_000, maxDiscount: 300_000 };
+const rp = (n) => `Rp ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+export function checkDiscount(discount, price) {
+  if (discount > PRICING.maxDiscount) throw fail(400, `Discount can be at most ${rp(PRICING.maxDiscount)} (profit stays at least ${rp(PRICING.markup - PRICING.maxDiscount)})`);
+  if (discount > 0 && !(price > discount)) throw fail(400, "A discount needs a price: fill in the cost first");
 }
 export const PHOTO_RE = /^\/assets\/uploads\/[\w.\-]+$/;
 // Spec table rows: [{ label, value }]. Accepts that array, or text with one "Label: value" per line.
@@ -66,10 +75,15 @@ export function cleanProduct(input) {
     wa_message: lines(input.wa_message),
     order: Number.isFinite(Number(input.order)) ? Math.trunc(Number(input.order)) : 1000,
     stock: parseStock(input.stock),
+    cost: parsePrice(input.cost),
     price: parsePrice(input.price),
+    discount: parsePrice(input.discount),
     featured: input.featured === true,
     published: input.published !== false,
   };
+  // With a cost the price always follows it; without one (older products) the typed price stays.
+  if (p.cost > 0) p.price = p.cost + PRICING.markup;
+  checkDiscount(p.discount, p.price);
   p.category = slugify(p.category);
   if (!p.category) throw fail(400, "Invalid category");
   if (!p.title) throw fail(400, "Product name is required");
@@ -91,7 +105,8 @@ export function rewriteProducts(fn) {
 }
 export function bulkProducts({ ids, action, value }) {
   if (!Array.isArray(ids) || !ids.length) throw fail(400, "Select products first");
-  let n = 0;
+  if (action === "discount") checkDiscount(parsePrice(value), Infinity);
+  let n = 0, skipped = 0;
   for (const id of ids) {
     if (!safeId(id)) continue;
     const file = productFile(id);
@@ -103,6 +118,11 @@ export function bulkProducts({ ids, action, value }) {
     else if (action === "category") p.category = value;
     else if (action === "stock") p.stock = value;
     else if (action === "price") p.price = value;
+    else if (action === "discount") {
+      // Products without a price yet are left alone (a discount needs a price).
+      if (parsePrice(value) > 0 && !(cleanProduct(p).price > parsePrice(value))) { skipped++; continue; }
+      p.discount = parsePrice(value);
+    }
     else if (action === "addGroup") p.group = [...new Set([...groupList(p), String(value).trim()])];
     else if (action === "clearGroup") p.group = [];
     else if (action === "series") {
@@ -118,5 +138,5 @@ export function bulkProducts({ ids, action, value }) {
     else throw fail(400, "Unknown action");
     writeProduct(id, cleanProduct(p)); n++;
   }
-  return { ok: true, changed: n };
+  return { ok: true, changed: n, skipped };
 }

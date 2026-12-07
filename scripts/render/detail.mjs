@@ -28,12 +28,14 @@ function view(p, isSeries = false) {
   const description = String(p.description ?? "").replace(/\r+\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
   const gallery = p.photos.length
-    ? `<div class="pd-main"><img id="pdMain" src="${esc(p.photos[0])}" alt="${esc(p.alt || title)}"></div>
+    ? `<div class="pd-main"><img id="pdMain" fetchpriority="high" src="${esc(p.photos[0])}" alt="${esc(p.alt || title)}"></div>
           ${p.photos.length > 1 ? `<div class="pd-thumbs">${p.photos.map((src, i) => `<button type="button" class="pd-thumb${i === 0 ? " on" : ""}" data-src="${esc(src)}" aria-label="Foto ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`
     : `<div class="pd-main pd-noimg">${FRIDGE_ICON}</div>`;
 
   // No price yet: same wording as the cards, set as plain text (not link-styled).
-  const priceBlock = price
+  const priceBlock = price && p.listPrice
+    ? `<div class="pd-price"><s class="pd-price-old">${formatPrice(p.listPrice)}</s> ${price} <span class="pd-save">Hemat ${formatPrice(p.discount)}</span></div>`
+    : price
     ? `<div class="pd-price">${price}</div>`
     : `<div class="pd-price pd-price-ask">Cek harga via WA</div>`;
   const warrantyRow = p.specs.find((x) => /garansi/i.test(String(x.label)));

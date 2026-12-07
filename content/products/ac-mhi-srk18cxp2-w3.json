@@ -1,0 +1,80 @@
+{
+  "category": "ac",
+  "group": [
+    "Standard"
+  ],
+  "series": "MHI Standard SRK CXP2",
+  "variant": "2 PK",
+  "title": "AC MHI 2 PK Standard",
+  "model": "SRK18CXP2-W3",
+  "photo": "/assets/uploads/produk-ac-mhi-srk18cxp2-w3.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-mhi-srk18cxp2-w3.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n- Dry Mode: menurunkan kelembapan ruangan\n- Economy Mode: hemat energi dengan pendinginan tetap nyaman\n- Self Clean: pembersihan otomatis setelah unit berhenti",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "SRK18CXP2-W3"
+    },
+    {
+      "label": "Type",
+      "value": "AC Standard"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1520 Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "96 x 21 x 30 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "11 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + 3 Tahun Kompresor"
+    },
+    {
+      "label": "Daya PK",
+      "value": "2 PK"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "18000 BTU/h"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀1/2"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "34 Kg"
+    },
+    {
+      "label": "Made In",
+      "value": "China"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "77 x 30 x 56 cm"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

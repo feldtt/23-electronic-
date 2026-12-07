@@ -6,7 +6,7 @@ backend:
   proxy_url: http://localhost:8081/api/v1
   branch: main
 
-logo_url: /assets/uploads/logo-23-electronic.png
+logo_url: /assets/uploads/logo-23-electronic.webp
 
 # Uploaded photos land in the mockup (source of truth); import:mockup copies them to public/.
 media_folder: mockup/toko-23/assets/uploads

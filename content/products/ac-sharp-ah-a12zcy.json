@@ -1,0 +1,88 @@
+{
+  "category": "ac",
+  "group": [
+    "Standard"
+  ],
+  "series": "Sharp Standard AH-A ZCY",
+  "variant": "1,5 PK",
+  "title": "AC Sharp 1,5 PK Standard",
+  "model": "AH-A12ZCY",
+  "photo": "/assets/uploads/produk-ac-sharp-ah-a12zcy.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-sharp-ah-a12zcy.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n- Turbo Cooling\n- Self Diagnosis\n- Auto swing louver naik turun otomatis\n- Evaporator anti karat\n- X-Fan Function\n- Remote control mudah dengan timer sleep 12 jam",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "AH-A12ZCY-A12ZCY2"
+    },
+    {
+      "label": "Type",
+      "value": "AC Standard"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1035 Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "85 x 29 x 21 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "11 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + 10 Tahun Kompresor"
+    },
+    {
+      "label": "Daya PK",
+      "value": "1,5 PK"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀3/8"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "85 x 54 x 32 cm"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "30 Kg"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "11500 BTU/h"
+    },
+    {
+      "label": "Made In",
+      "value": "China"
+    },
+    {
+      "label": "Bahan Evaporator & Kondensor",
+      "value": "Alumunium"
+    },
+    {
+      "label": "CSPF Rating",
+      "value": "3.43"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

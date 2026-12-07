@@ -9,7 +9,8 @@ let srv, cookie;
 before(async () => { srv = await startAdmin(); cookie = await srv.login(); });
 after(async () => { await srv?.stop(); });
 
-const PNG = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+// A real 1x1 PNG (uploads are converted to WebP, so it must be a readable image).
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 const productCount = () => readdirSync(path.join(srv.root, "content", "products")).filter((f) => f.endsWith(".json")).length;
 
 test("admin routes refuse requests without the X-Admin header", async () => {
@@ -58,6 +59,34 @@ test("create, edit and delete a product; line breaks are stored as \\n", async (
   assert.ok(!existsSync(path.join(srv.root, "content", "products", "ac-test-ac.json")));
 });
 
+test("pricing: cost + Rp 600.000 = price; discount at most Rp 300.000 and needs a price", async () => {
+  const c = await srv.request("POST", "/api/products", { cookie, body: { category: "ac", title: "Price AC", cost: "Rp 4.000.000", price: 1, discount: "250.000" } });
+  assert.equal(c.status, 201);
+  assert.equal(c.body.cost, 4000000);
+  assert.equal(c.body.price, 4600000, "price follows the cost, a typed price is ignored");
+  assert.equal(c.body.discount, 250000);
+  const id = c.body.id;
+  let u = await srv.request("PUT", `/api/products/${id}`, { cookie, body: { cost: 5000000 } });
+  assert.equal(u.body.price, 5600000, "changing the cost moves the price");
+  assert.equal(u.body.discount, 250000, "discount kept");
+  u = await srv.request("PUT", `/api/products/${id}`, { cookie, body: { discount: 300001 } });
+  assert.equal(u.status, 400, "more than Rp 300.000 off is refused");
+  assert.match(u.body.error, /at most Rp 300\.000 \(profit stays at least Rp 300\.000\)/);
+  u = await srv.request("PUT", `/api/products/${id}`, { cookie, body: { discount: 300000 } });
+  assert.equal(u.status, 200);
+  const noPrice = await srv.request("POST", "/api/products", { cookie, body: { category: "ac", title: "No Price AC", discount: 100000 } });
+  assert.equal(noPrice.status, 400, "a discount without a price is refused");
+  // Bulk discount: products without a price are skipped, the rest get it; over the limit is refused.
+  const b = await srv.request("POST", "/api/products/bulk", { cookie, body: { ids: [id, "ac-aqua-aqa-kcr12fqal3"], action: "discount", value: 200000 } });
+  assert.equal(b.status, 200);
+  assert.equal(b.body.changed, 1);
+  assert.equal(b.body.skipped, 1);
+  assert.equal((await srv.request("POST", "/api/products/bulk", { cookie, body: { ids: [id], action: "discount", value: 400000 } })).status, 400);
+  const list = (await srv.request("GET", "/api/products", { cookie })).body;
+  assert.equal(list.find((p) => p.id === id).discount, 200000);
+  await srv.request("DELETE", `/api/products/${id}`, { cookie });
+});
+
 test("product ids cannot reach outside content/products", async () => {
   for (const id of ["..%2F..%2Fpackage", "..%2Fpackage", "%2E%2E%2Fpackage", "%E0%A4%A", "a%00b"]) {
     const r = await srv.request("DELETE", `/api/products/${id}`, { cookie });
@@ -73,15 +102,21 @@ test("invalid product data is refused", async () => {
   assert.equal((await srv.request("POST", "/api/products", { cookie, body: "{not json" })).status, 400);
 });
 
-test("uploads: only real JPG/PNG/WebP images, saved under a clean name", async () => {
+test("uploads: only real JPG/PNG/WebP images, saved under a clean name as WebP", async () => {
   const fake = await srv.request("POST", "/api/upload?name=evil.png", { cookie, body: "<script>alert(1)</script>", headers: { "Content-Type": "application/octet-stream" } });
   assert.equal(fake.status, 400);
   const html = await srv.request("POST", "/api/upload?name=page.html", { cookie, body: PNG, headers: { "Content-Type": "application/octet-stream" } });
   assert.equal(html.status, 400);
   const ok = await srv.request("POST", `/api/upload?name=${encodeURIComponent("../../My Photo!.PNG")}`, { cookie, body: PNG, headers: { "Content-Type": "application/octet-stream" } });
   assert.equal(ok.status, 201);
-  assert.equal(ok.body.path, "/assets/uploads/my-photo.png");
-  for (const d of ["mockup/toko-23/assets/uploads", "public/assets/uploads"]) assert.ok(existsSync(path.join(srv.root, d, "my-photo.png")));
+  assert.equal(ok.body.path, "/assets/uploads/my-photo.webp");
+  for (const d of ["mockup/toko-23/assets/uploads", "public/assets/uploads"]) {
+    const b = readFileSync(path.join(srv.root, d, "my-photo.webp"));
+    assert.equal(b.subarray(8, 12).toString("latin1"), "WEBP", "converted, not just renamed");
+  }
+  // A PNG with a broken body is refused, not saved.
+  const broken = await srv.request("POST", "/api/upload?name=broken.png", { cookie, body: Buffer.concat([PNG.subarray(0, 8), Buffer.from("junk")]), headers: { "Content-Type": "application/octet-stream" } });
+  assert.equal(broken.status, 400);
 });
 
 test("bodies over the size limit get 413", async () => {
@@ -95,9 +130,11 @@ test("tracker: valid events are stored, junk is dropped, and it is rate limited"
   const send = (e, ua = "Mozilla/5.0") => srv.request("POST", "/api/track", { admin: false, body: e, headers: { "User-Agent": ua } });
   assert.equal((await send({ type: "pageview", path: "/", vid: "v1" })).status, 204);
   assert.equal(lines(), 1);
+  assert.equal((await send({ type: "search", path: "/", vid: "v1", label: "ac 1 pk" })).status, 204, "searches are counted");
+  assert.equal(lines(), 2);
   await send({ type: "rm -rf", path: "/" });
   await send({ type: "pageview", path: "/" }, "Googlebot");
-  assert.equal(lines(), 1, "unknown type and bots are not stored");
+  assert.equal(lines(), 2, "unknown type and bots are not stored");
   const big = await send({ type: "pageview", path: "x".repeat(5000) });
   assert.equal(big.status, 413);
   for (let i = 0; i < 70; i++) await send({ type: "click_whatsapp", path: "/", vid: "v1" });

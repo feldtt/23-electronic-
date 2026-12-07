@@ -24,7 +24,7 @@ node tools/foto-produk/foto-produk.cjs <id-produk> <foto-mentah> <left,top,width
 - `left,top,width,height` = kotak potongan TV di foto mentah (piksel)
 - opsional argumen ke-4: kotak watermark yang dikaburkan
 
-Hasil: `produk-<id>-1.png` ditulis ke `mockup/toko-23/assets/uploads/` dan `public/assets/uploads/`,
+Hasil: `produk-<id>-1.webp` ditulis ke `mockup/toko-23/assets/uploads/` dan `public/assets/uploads/`,
 `photo`/`photos` di JSON produk diisi otomatis, preview di `tools/foto-produk/preview/`.
-Logo dipilih dari kata pertama judul produk (mis. "TCL 50S5K" -> `tcl`). Setelah itu jalankan
+Logo dipilih dari merek di judul produk (mis. "AC Daikin 1 PK Inverter" -> `daikin`, "TCL 50S5K" -> `tcl`). Setelah itu jalankan
 `node scripts/import-mockup.mjs` lalu `npm run build`.

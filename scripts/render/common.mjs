@@ -64,11 +64,20 @@ export function loadProducts(repoRoot) {
         .map((x) => ({ label: String(x?.label ?? "").trim(), value: String(x?.value ?? "").trim() }))
         .filter((x) => x.label && x.value);
       const cat = taxonomy.categories?.find((c) => c.v === raw.category);
+      // Pricing: the cost (modal) is admin-only and never reaches a page; a discount turns the price into the
+      // price after discount, with the normal price kept as listPrice for the struck-through text.
+      const { cost: _cost, ...pub } = raw;
+      const normal = Math.round(Number(raw.price)) || 0;
+      const discount = Math.round(Number(raw.discount)) || 0;
+      const off = discount > 0 && discount < normal ? discount : 0;
       const stock = raw.stock === null || raw.stock === undefined || raw.stock === "" ? null : Number(raw.stock);
       return {
         file: f,
-        ...raw,
+        ...pub,
         id,
+        price: normal - off,
+        listPrice: off ? normal : 0,
+        discount: off,
         photos,
         specs,
         stock: Number.isFinite(stock) ? stock : null,

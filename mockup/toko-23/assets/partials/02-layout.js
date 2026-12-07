@@ -3,12 +3,14 @@
   const header = `
     <header class="header">
       <div class="container header-inner">
+        ${page.active === 'home' ? '' : '<button type="button" class="hback" id="hback" aria-label="Kembali"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'}
         <a href="${base}index.html" class="logo" aria-label="23 Electronic">
-          <img src="/assets/uploads/logo-23-electronic.png" alt="23 Electronic" class="logo-img" width="180" height="56" />
+          <img src="/assets/uploads/logo-23-electronic.webp" alt="23 Electronic" class="logo-img" width="180" height="56" />
         </a>
         ${catPanel}
         <div class="header-search">
-          <input class="hs-input" type="text" placeholder="Cari produk: AC, Kulkas, Mesin Cuci..." aria-label="Cari produk" id="hsInput" />
+          <svg class="hs-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          <input class="hs-input" type="text" enterkeyhint="search" placeholder="Cari produk: AC, Kulkas, Mesin Cuci..." aria-label="Cari produk" id="hsInput" />
           <a class="hs-btn" href="${waLink}" target="_blank" rel="noopener" id="hsBtn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
             Cari
@@ -24,7 +26,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
             <span class="nav-cta-text">Chat Admin</span>
           </a>
-          <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('mainSubnav').classList.toggle('open')">☰</button>
         </div>
       </div>
     </header>
@@ -74,7 +75,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a href="${base}index.html" class="footer-logo" aria-label="23 Electronic"><img src="/assets/uploads/logo-23-electronic.png" alt="23 Electronic" width="120" height="44"></a>
+            <a href="${base}index.html" class="footer-logo" aria-label="23 Electronic"><img src="/assets/uploads/logo-23-electronic.webp" alt="23 Electronic" width="120" height="44"></a>
             <a href="${mapsLink}" target="_blank" rel="noopener" class="footer-map">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
               Lihat lokasi di Google Maps
@@ -147,6 +148,26 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
       Chat Admin
     </a>
+  `;
+
+  // ===== Phone bottom bar (Beranda, Kategori) and the category sheet the Kategori tab opens =====
+  // Replaces the old ☰ menu on phones; wired up in 06-menus.js. Product pages hide it (they have their own bar).
+  const navIco = (d) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  const bottomNav = `
+    <nav class="mnav" id="mnav" aria-label="Navigasi utama">
+      <a href="${base}index.html" class="mnav-tab${page.active === 'home' ? ' on' : ''}"${page.active === 'home' ? ' aria-current="page"' : ''}>${navIco('<path d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/>')}<span>Beranda</span></a>
+      <button type="button" class="mnav-tab" id="mnavCat" aria-expanded="false" aria-controls="msheet">${navIco('<rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/>')}<span>Kategori</span></button>
+    </nav>
+    <div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-labelledby="msheetT">
+      <div class="msheet-h"><b id="msheetT">Kategori</b><button type="button" class="msheet-x" id="msheetX" aria-label="Tutup kategori">×</button></div>
+      <div class="msheet-b">
+        <div class="msr" id="msr">${CAT_COLS.map(([t], i) => `<button type="button" class="msr-i${i ? '' : ' on'}" data-sec="ms-${CAT_KEYS[i]}">${CAT_ICONS[CAT_KEYS[i]]}<span>${t.replace('&', '&amp;')}</span></button>`).join('')}<button type="button" class="msr-i" data-sec="ms-more">${CAT_ICONS.more}<span>Lainnya</span></button></div>
+        <div class="msp" id="msp">
+          ${CAT_COLS.map(([t, u, subs], i) => `<section class="msp-sec" id="ms-${CAT_KEYS[i]}"><div class="msp-h"><h3>${t.replace('&', '&amp;')}</h3><a href="${u}">Lihat semua</a></div><div class="msp-tiles" data-cat="${CAT_KEYS[i]}">${subs.map(([l, h]) => `<a class="msp-tile" href="${h}"><span class="msp-img"></span><span>${l}</span></a>`).join('')}</div><div class="msp-extra" data-cat="${CAT_KEYS[i]}"></div></section>`).join('')}
+          <section class="msp-sec" id="ms-more"><div class="msp-h"><h3>Lainnya</h3></div><div class="msp-more">${MORE.map(([l, h, ic]) => `<a href="${h}">${ic}<span>${l}</span></a>`).join('')}</div></section>
+        </div>
+      </div>
+    </div>
   `;
 
   // Inject

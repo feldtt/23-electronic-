@@ -217,6 +217,9 @@ div[style*="display:flex"] > .dd { flex: 1; }
 .prw input::placeholder { color: var(--muted); font-weight: 400; }
 .prw input:disabled { opacity: .6; }
 .bulkbar .prw input { padding: 6px 0; }
+.psub { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.psum { margin: -6px 0 14px; padding: 9px 12px; border-radius: 8px; background: var(--blue-s, #eef4ff); font-size: 13px; }
+.psum.bad { background: #fdecea; color: #b42318; }
 .fld .prw { display: flex; width: 100%; padding: 0 11px; } .fld .prw input { padding: 9px 0; border: 0; } .fld .prw input:focus { box-shadow: none; }
 
 /* multiple photos in the product drawer */

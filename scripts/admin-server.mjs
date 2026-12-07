@@ -115,7 +115,7 @@ async function handle(req, res) {
   }
   if (route === "/api/upload" && method === "POST") {
     const body = await readBody(req, MAX_UPLOAD);
-    return json(res, 201, { path: saveUpload(url.searchParams.get("name"), body) });
+    return json(res, 201, { path: await saveUpload(url.searchParams.get("name"), body) });
   }
   if (route === "/api/rebuild" && method === "POST") return json(res, 200, await rebuild());
   return json(res, 404, { error: "Not found" });

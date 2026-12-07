@@ -1,0 +1,80 @@
+{
+  "category": "ac",
+  "group": [
+    "Standard"
+  ],
+  "series": "Gree Deluxe Standard GWC N1A",
+  "variant": "2 PK",
+  "title": "AC Gree 2 PK Standard",
+  "model": "GWC-18N1A",
+  "photo": "/assets/uploads/produk-ac-gree-gwc-18n1a.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-gree-gwc-18n1a.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n- Outdoor I-Cool: tetap bekerja normal di cuaca sangat panas\n- Smart Cleaner System: bagian dalam AC dibersihkan otomatis\n- Indoor Goldfin, Outdoor Blackfin",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "GWC-18N1-18N1A"
+    },
+    {
+      "label": "Type",
+      "value": "AC Standard"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1450 Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "95 x 34 x 25 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "13 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Sparepart + 10 Tahun Kompresor"
+    },
+    {
+      "label": "Daya PK",
+      "value": "2 PK"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "18000 BTU/h"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀1/2"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "80 x 56 x 35 cm"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "34 Kg"
+    },
+    {
+      "label": "Made In",
+      "value": "China"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

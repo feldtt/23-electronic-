@@ -1,5 +1,5 @@
 // Seller Center buttons, clicked in a headless browser against a test admin server (temp catalogue and site copy):
-// add / edit / delete a product, photo upload, inline price, bulk actions, CSV import, series editor, Publish to website.
+// add / edit / delete a product, photo upload, inline cost, pricing rule, bulk actions, CSV import, series editor, Publish to website.
 // Each step checks the result through the API, and that no error toast or script error appeared.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -80,18 +80,22 @@ test("add a product with a photo from the editor", { skip }, async () => {
     document.getElementById('f_title').value = 'Test Editor AC';
     document.getElementById('f_model').value = 'TE-1';
     document.getElementById('f_desc').value = 'Baris 1\\nBaris 2';
-    document.getElementById('f_price').value = '1.500.000';
+    document.getElementById('f_cost').value = '900.000';
+    document.getElementById('f_disc').value = '250.000';
+    document.getElementById('f_cost').dispatchEvent(new Event('input'));
     document.getElementById('f_specs').value = 'Daya: 400 Watt';
   })()`);
   await page.setFiles("#file", [path.join(files, "Foto Test.png")]);
   await page.waitFor("/photo added/.test(document.getElementById('drop').textContent)", 8000);
   await page.eval("document.getElementById('pf').requestSubmit()");
   const p = await until(() => byTitle("Test Editor AC"), "product created");
-  assert.equal(p.price, 1500000);
+  assert.equal(p.cost, 900000);
+  assert.equal(p.price, 1500000, "price = cost + 600.000");
+  assert.equal(p.discount, 250000);
   assert.equal(p.description, "Baris 1\nBaris 2");
   assert.deepEqual(p.specs, [{ label: "Daya", value: "400 Watt" }]);
-  assert.equal(p.photos[0], "/assets/uploads/foto-test.png");
-  assert.ok(existsSync(path.join(srv.root, "mockup", "toko-23", "assets", "uploads", "foto-test.png")));
+  assert.equal(p.photos[0], "/assets/uploads/foto-test.webp");
+  assert.ok(existsSync(path.join(srv.root, "mockup", "toko-23", "assets", "uploads", "foto-test.webp")));
   await noErrors("add product");
 });
 
@@ -100,18 +104,40 @@ test("edit a product in the editor", { skip }, async () => {
   await productsPage("Test Editor");
   await page.eval(`document.querySelector(${JSON.stringify(`${row(id)} .ed`)}).click()`);
   await page.waitFor("document.querySelector('.drawer.on #f_title') || null");
+  assert.equal(await page.eval("document.getElementById('f_cost').value"), "900,000", "cost shown with commas");
+  // typing formats the cost with commas as you go
+  assert.equal(await page.eval("(() => { const x = document.getElementById('f_cost'); x.value = '1234567'; x.dispatchEvent(new Event('input')); const v = x.value; x.value = '900,000'; x.dispatchEvent(new Event('input')); return v; })()"), "1,234,567");
   await page.eval("document.getElementById('f_title').value = 'Test Editor AC v2'; document.getElementById('pf').requestSubmit()");
   await until(async () => (await product(id))?.title === "Test Editor AC v2", "title saved");
   assert.equal((await product(id)).price, 1500000, "other fields kept");
   await noErrors("edit product");
 });
 
-test("change a price in the table", { skip }, async () => {
+test("change the cost in the table; the price follows and the row shows it", { skip }, async () => {
   const { id } = await byTitle("Test Editor AC v2");
   await productsPage("Test Editor");
-  await page.eval(`(() => { const pr = document.querySelector(${JSON.stringify(`${row(id)} .pr`)}); pr.value = '2.750.000'; pr.dispatchEvent(new Event('change')); })()`);
-  await until(async () => (await product(id)).price === 2750000, "price saved");
-  await noErrors("inline price");
+  await page.eval(`(() => { const pr = document.querySelector(${JSON.stringify(`${row(id)} .pr`)}); pr.value = '2,750,000'; pr.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).price === 3350000, "price = new cost + 600.000");
+  await page.waitFor(`document.querySelector(${JSON.stringify(`${row(id)} .pr`)}).value === '2,750,000' || null`);
+  await page.waitFor(`/Sells Rp 3\\.100\\.000/.test(document.querySelector(${JSON.stringify(`${row(id)} .psub`)}).textContent) || null`);
+  await noErrors("inline cost");
+});
+
+test("editor refuses a discount over Rp 300.000", { skip }, async () => {
+  const { id } = await byTitle("Test Editor AC v2");
+  await productsPage("Test Editor");
+  await page.eval(`document.querySelector(${JSON.stringify(`${row(id)} .ed`)}).click()`);
+  await page.waitFor("document.querySelector('.drawer.on #f_disc') || null");
+  await page.eval("const x = document.getElementById('f_disc'); x.value = '350.000'; x.dispatchEvent(new Event('input'))");
+  assert.ok(await page.eval("document.getElementById('psum').classList.contains('bad')"), "summary warns");
+  await page.eval("document.getElementById('pf').requestSubmit()");
+  await page.waitFor("window.__toasts.some((t) => t.err) || null");
+  const errs = await page.eval("window.__toasts.filter((t) => t.err).map((t) => t.text)");
+  assert.ok(errs.some((t) => t.includes("at most Rp 300.000")), `error toast: ${errs}`);
+  await page.eval("window.__toasts = window.__toasts.filter((t) => !t.err)"); // expected error, not a failure of later steps
+  assert.equal((await product(id)).discount, 250000, "not saved");
+  await page.eval("document.getElementById('cancel').click()");
+  await noErrors("discount limit");
 });
 
 test("bulk: hide, show, add a sub-category", { skip }, async () => {

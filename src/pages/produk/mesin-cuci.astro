@@ -32,30 +32,37 @@
       <div class="two-col">
         <div>
           <div class="flt-layout">
-          <aside class="flt" id="flt">
-            <div class="flt-head"><strong>Filter</strong><button type="button" class="flt-reset" id="fltReset">Reset</button></div>
-            <div class="flt-group"><div class="flt-t">Merek</div><label class="flt-o"><input type="checkbox" data-k="brand" value="aqua"> <span>Aqua (2)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="electrolux"> <span>Electrolux (1)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="lg"> <span>LG (2)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="samsung"> <span>Samsung (1)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="sanken"> <span>Sanken (4)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="sharp"> <span>Sharp (5)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="toshiba"> <span>Toshiba (4)</span></label></div><div class="flt-group"><div class="flt-t">Tipe Mesin Cuci</div><label class="flt-o"><input type="checkbox" data-k="tipe" value="Inverter"> <span>Inverter (1)</span></label><label class="flt-o"><input type="checkbox" data-k="tipe" value="Top Loading"> <span>Top Loading (9)</span></label><label class="flt-o"><input type="checkbox" data-k="tipe" value="Twin Tube"> <span>Twin Tube (10)</span></label></div><div class="flt-group"><div class="flt-t">Kapasitas</div><label class="flt-o"><input type="checkbox" data-k="kg" value="6,5 kg"> <span>6,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="7 kg"> <span>7 kg (5)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="7,5 kg"> <span>7,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="8 kg"> <span>8 kg (6)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="8,5 kg"> <span>8,5 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="10 kg"> <span>10 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="10,5 kg"> <span>10,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="12 kg"> <span>12 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="14 kg"> <span>14 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="17 kg"> <span>17 kg (1)</span></label></div>
+          <div class="flt-bg" id="fltBg" hidden></div>
+          <aside class="flt" id="flt" aria-labelledby="fltTitle">
+            <div class="flt-head"><strong id="fltTitle">Filter</strong><button type="button" class="flt-reset" id="fltReset">Reset</button><button type="button" class="flt-x" id="fltX" aria-label="Tutup filter">&times;</button></div>
+            <div class="flt-body"><div class="flt-group"><div class="flt-t">Merek</div><label class="flt-o"><input type="checkbox" data-k="brand" value="aqua"> <span>Aqua (2)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="electrolux"> <span>Electrolux (1)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="lg"> <span>LG (2)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="samsung"> <span>Samsung (1)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="sanken"> <span>Sanken (4)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="sharp"> <span>Sharp (5)</span></label><label class="flt-o"><input type="checkbox" data-k="brand" value="toshiba"> <span>Toshiba (4)</span></label></div><div class="flt-group"><div class="flt-t">Tipe Mesin Cuci</div><label class="flt-o"><input type="checkbox" data-k="tipe" value="Inverter"> <span>Inverter (1)</span></label><label class="flt-o"><input type="checkbox" data-k="tipe" value="Top Loading"> <span>Top Loading (9)</span></label><label class="flt-o"><input type="checkbox" data-k="tipe" value="Twin Tube"> <span>Twin Tube (10)</span></label></div><div class="flt-group"><div class="flt-t">Kapasitas</div><label class="flt-o"><input type="checkbox" data-k="kg" value="6,5 kg"> <span>6,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="7 kg"> <span>7 kg (5)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="7,5 kg"> <span>7,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="8 kg"> <span>8 kg (6)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="8,5 kg"> <span>8,5 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="10 kg"> <span>10 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="10,5 kg"> <span>10,5 kg (2)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="12 kg"> <span>12 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="14 kg"> <span>14 kg (1)</span></label><label class="flt-o"><input type="checkbox" data-k="kg" value="17 kg"> <span>17 kg (1)</span></label></div></div>
+            <div class="flt-foot"><button type="button" class="flt-reset2" id="fltReset2">Reset</button><button type="button" class="flt-apply" id="fltApply">Lihat <span id="fltN">19</span> produk</button></div>
           </aside>
           <div class="flt-main">
-            <button type="button" class="flt-toggle" id="fltToggle">Filter</button>
+            <div class="flt-bar" id="fltBar">
+            <button type="button" class="flt-toggle" id="fltToggle" aria-controls="flt" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fltBadge" hidden></b></button>
+            <div class="flt-active" id="fltActive"></div>
+            </div>
             <div id="fltCount" class="flt-count"></div>
             <h2 style="margin-bottom:16px;">6,5 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="sharp-6-5kg-puremagic-series" data-uk="" data-res="" data-brand="sharp" data-tipe="Twin Tube" data-pk="" data-kg="6,5 kg" data-lt="">
-              <a class="card-img has-photo" href="sharp-6-5kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-2-1.png" alt="Sharp 6.5KG Puremagic Series ES-T70MW-HK warna Abu-abu" loading="lazy"></a>
+              <a class="card-img has-photo" href="sharp-6-5kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-2-1.webp" alt="Sharp 6.5KG Puremagic Series ES-T70MW-HK warna Abu-abu" ></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sharp-6-5kg-puremagic-series.html">Sharp 6,5 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>ES-T70MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T70MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-2-1.png" data-price="Cek harga via WA">Abu-abu</a><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T70MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-3-1.png" data-price="Cek harga via WA">Biru</a><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series" title="Lihat Pink" data-model="ES-T70MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-1.png" data-price="Cek harga via WA">Pink</a></div>
+                <div class="card-model"><span>ES-T70MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T70MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-2-1.webp" data-price="Cek harga via WA" data-old="">Abu-abu</a><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T70MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-3-1.webp" data-price="Cek harga via WA" data-old="">Biru</a><a class="cv-chip" href="sharp-6-5kg-puremagic-series.html#mesin-cuci-sharp-6-5kg-puremagic-series" title="Lihat Pink" data-model="ES-T70MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-6-5kg-puremagic-series-1.webp" data-price="Cek harga via WA" data-old="">Pink</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sharp 6,5 Kg Twin Tube." aria-label="Tanya stok Sharp 6,5 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="toshiba-75mn" data-uk="" data-res="" data-brand="toshiba" data-tipe="Twin Tube" data-pk="" data-kg="6,5 kg" data-lt="">
-              <a class="card-img has-photo" href="toshiba-75mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-75mn-2-1.png" alt="Toshiba 75MN VH-H75MN-WB warna Biru" loading="lazy"></a>
+              <a class="card-img has-photo" href="toshiba-75mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-75mn-2-1.webp" alt="Toshiba 75MN VH-H75MN-WB warna Biru" ></a>
               <div class="card-body">
                 <h3><a class="card-title" href="toshiba-75mn.html">Toshiba 6,5 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>VH-H75MN-WB</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-75mn.html#mesin-cuci-toshiba-75mn-2" title="Lihat Biru" data-model="VH-H75MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-75mn-2-1.png" data-price="Cek harga via WA">Biru</a><a class="cv-chip" href="toshiba-75mn.html#mesin-cuci-toshiba-75mn" title="Lihat Pink" data-model="VH-H75MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-75mn-1.png" data-price="Cek harga via WA">Pink</a></div>
+                <div class="card-model"><span>VH-H75MN-WB</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-75mn.html#mesin-cuci-toshiba-75mn-2" title="Lihat Biru" data-model="VH-H75MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-75mn-2-1.webp" data-price="Cek harga via WA" data-old="">Biru</a><a class="cv-chip" href="toshiba-75mn.html#mesin-cuci-toshiba-75mn" title="Lihat Pink" data-model="VH-H75MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-75mn-1.webp" data-price="Cek harga via WA" data-old="">Pink</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Toshiba 6,5 Kg Twin Tube." aria-label="Tanya stok Toshiba 6,5 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -65,50 +72,55 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">7 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="mesin-cuci-aqua-aqw-77d-h" data-uk="" data-res="" data-brand="aqua" data-tipe="Top Loading" data-pk="" data-kg="7 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-aqua-aqw-77d-h.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-aqua-aqw-77d-h-1.png" alt="AQUA AQW-77D-H AQW-77D-H" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-aqua-aqw-77d-h.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-aqua-aqw-77d-h-1.webp" alt="AQUA AQW-77D-H AQW-77D-H" ></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-aqua-aqw-77d-h.html">AQUA 7 Kg Top Loading</a></h3>
                 <div class="card-model"><span>AQW-77D-H</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga AQUA 7 Kg Top Loading AQW-77D-H." aria-label="Tanya stok AQUA 7 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-sanken-tw-8600" data-uk="" data-res="" data-brand="sanken" data-tipe="Twin Tube" data-pk="" data-kg="7 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-sanken-tw-8600.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-tw-8600-1.png" alt="Sanken TW-8600 TW-8600-RL" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-sanken-tw-8600.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-tw-8600-1.webp" alt="Sanken TW-8600 TW-8600-RL" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-sanken-tw-8600.html">Sanken 7 Kg Twin Tube</a></h3>
                 <div class="card-model"><span>TW-8600-RL</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sanken 7 Kg Twin Tube TW-8600-RL." aria-label="Tanya stok Sanken 7 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="sharp-7kg-puremagic-series" data-uk="" data-res="" data-brand="sharp" data-tipe="Twin Tube" data-pk="" data-kg="7 kg" data-lt="">
-              <a class="card-img has-photo" href="sharp-7kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-2-1.png" alt="Sharp 7KG Puremagic Series ES-T80MW-HK warna Abu-abu" loading="lazy"></a>
+              <a class="card-img has-photo" href="sharp-7kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-2-1.webp" alt="Sharp 7KG Puremagic Series ES-T80MW-HK warna Abu-abu" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sharp-7kg-puremagic-series.html">Sharp 7 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>ES-T80MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T80MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-2-1.png" data-price="Cek harga via WA">Abu-abu</a><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T80MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-3-1.png" data-price="Cek harga via WA">Biru</a><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series" title="Lihat Pink" data-model="ES-T80MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-1.png" data-price="Cek harga via WA">Pink</a></div>
+                <div class="card-model"><span>ES-T80MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T80MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-2-1.webp" data-price="Cek harga via WA" data-old="">Abu-abu</a><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T80MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-3-1.webp" data-price="Cek harga via WA" data-old="">Biru</a><a class="cv-chip" href="sharp-7kg-puremagic-series.html#mesin-cuci-sharp-7kg-puremagic-series" title="Lihat Pink" data-model="ES-T80MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-7kg-puremagic-series-1.webp" data-price="Cek harga via WA" data-old="">Pink</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sharp 7 Kg Twin Tube." aria-label="Tanya stok Sharp 7 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-toshiba-aw-m801an" data-uk="" data-res="" data-brand="toshiba" data-tipe="Top Loading" data-pk="" data-kg="7 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-toshiba-aw-m801an.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-aw-m801an-1.png" alt="Toshiba AW-M801AN AW-M801AN-WW" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-toshiba-aw-m801an.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-aw-m801an-1.webp" alt="Toshiba AW-M801AN AW-M801AN-WW" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-toshiba-aw-m801an.html">Toshiba 7 Kg Top Loading</a></h3>
                 <div class="card-model"><span>AW-M801AN-WW</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Toshiba 7 Kg Top Loading AW-M801AN-WW." aria-label="Tanya stok Toshiba 7 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="sharp-megamouth" data-uk="" data-res="" data-brand="sharp" data-tipe="Top Loading" data-pk="7 PK|8 PK" data-kg="7 kg|8 kg" data-lt="">
-              <a class="card-img has-photo" href="sharp-megamouth.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-1.png" alt="Sharp Megamouth Series ES-M7000P-GG" loading="lazy"></a>
+              <a class="card-img has-photo" href="sharp-megamouth.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-1.webp" alt="Sharp Megamouth Series ES-M7000P-GG" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sharp-megamouth.html">Sharp 7 - 8 Kg Top Loading</a></h3>
-                <div class="card-model"><span>ES-M7000P-GG</span></div><div class="card-variants"><a class="cv-chip" href="sharp-megamouth.html#mesin-cuci-sharp-megamouth-series" title="Lihat 7 kg" data-model="ES-M7000P-GG" data-photo="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-1.png" data-price="Cek harga via WA">7 kg</a><a class="cv-chip" href="sharp-megamouth.html#mesin-cuci-sharp-megamouth-series-2" title="Lihat 8 kg" data-model="ES-M8000P-GG" data-photo="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-2-1.png" data-price="Cek harga via WA">8 kg</a></div>
+                <div class="card-model"><span>ES-M7000P-GG</span></div><div class="card-variants"><a class="cv-chip" href="sharp-megamouth.html#mesin-cuci-sharp-megamouth-series" title="Lihat 7 kg" data-model="ES-M7000P-GG" data-photo="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-1.webp" data-price="Cek harga via WA" data-old="">7 kg</a><a class="cv-chip" href="sharp-megamouth.html#mesin-cuci-sharp-megamouth-series-2" title="Lihat 8 kg" data-model="ES-M8000P-GG" data-photo="/assets/uploads/produk-mesin-cuci-sharp-megamouth-series-2-1.webp" data-price="Cek harga via WA" data-old="">8 kg</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sharp 7 - 8 Kg Top Loading." aria-label="Tanya stok Sharp 7 - 8 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -118,20 +130,22 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">7,5 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="sanken-tw-9110" data-uk="" data-res="" data-brand="sanken" data-tipe="Twin Tube" data-pk="" data-kg="7,5 kg" data-lt="">
-              <a class="card-img has-photo" href="sanken-tw-9110.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-2-1.png" alt="Sanken TW-9110 TW-9110-PK" loading="lazy"></a>
+              <a class="card-img has-photo" href="sanken-tw-9110.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-2-1.webp" alt="Sanken TW-9110 TW-9110-PK" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sanken-tw-9110.html">Sanken 7,5 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>TW-9110-PK</span></div><div class="card-variants"><a class="cv-chip" href="sanken-tw-9110.html#mesin-cuci-sanken-tw-9110-2" title="Lihat Pink" data-model="TW-9110-PK" data-photo="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-2-1.png" data-price="Cek harga via WA">Pink</a><a class="cv-chip" href="sanken-tw-9110.html#mesin-cuci-sanken-tw-9110" title="Lihat Biru" data-model="TW-9110-BU" data-photo="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-1.png" data-price="Cek harga via WA">Biru</a></div>
+                <div class="card-model"><span>TW-9110-PK</span></div><div class="card-variants"><a class="cv-chip" href="sanken-tw-9110.html#mesin-cuci-sanken-tw-9110-2" title="Lihat Pink" data-model="TW-9110-PK" data-photo="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-2-1.webp" data-price="Cek harga via WA" data-old="">Pink</a><a class="cv-chip" href="sanken-tw-9110.html#mesin-cuci-sanken-tw-9110" title="Lihat Biru" data-model="TW-9110-BU" data-photo="/assets/uploads/produk-mesin-cuci-sanken-tw-9110-1.webp" data-price="Cek harga via WA" data-old="">Biru</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sanken 7,5 Kg Twin Tube." aria-label="Tanya stok Sanken 7,5 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="toshiba-85mn" data-uk="" data-res="" data-brand="toshiba" data-tipe="Twin Tube" data-pk="" data-kg="7,5 kg" data-lt="">
-              <a class="card-img has-photo" href="toshiba-85mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-85mn-2-1.png" alt="Toshiba 85MN VH-H85MN-WB warna Biru" loading="lazy"></a>
+              <a class="card-img has-photo" href="toshiba-85mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-85mn-2-1.webp" alt="Toshiba 85MN VH-H85MN-WB warna Biru" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="toshiba-85mn.html">Toshiba 7,5 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>VH-H85MN-WB</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-85mn.html#mesin-cuci-toshiba-85mn-2" title="Lihat Biru" data-model="VH-H85MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-85mn-2-1.png" data-price="Cek harga via WA">Biru</a><a class="cv-chip" href="toshiba-85mn.html#mesin-cuci-toshiba-85mn" title="Lihat Pink" data-model="VH-H85MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-85mn-1.png" data-price="Cek harga via WA">Pink</a></div>
+                <div class="card-model"><span>VH-H85MN-WB</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-85mn.html#mesin-cuci-toshiba-85mn-2" title="Lihat Biru" data-model="VH-H85MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-85mn-2-1.webp" data-price="Cek harga via WA" data-old="">Biru</a><a class="cv-chip" href="toshiba-85mn.html#mesin-cuci-toshiba-85mn" title="Lihat Pink" data-model="VH-H85MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-85mn-1.webp" data-price="Cek harga via WA" data-old="">Pink</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Toshiba 7,5 Kg Twin Tube." aria-label="Tanya stok Toshiba 7,5 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -141,50 +155,55 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">8 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="mesin-cuci-aqua-aqw-88d-h" data-uk="" data-res="" data-brand="aqua" data-tipe="Top Loading" data-pk="" data-kg="8 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-aqua-aqw-88d-h.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-aqua-aqw-88d-h-1.png" alt="AQUA AQW-88D-H AQW-88D-H" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-aqua-aqw-88d-h.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-aqua-aqw-88d-h-1.webp" alt="AQUA AQW-88D-H AQW-88D-H" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-aqua-aqw-88d-h.html">AQUA 8 Kg Top Loading</a></h3>
                 <div class="card-model"><span>AQW-88D-H</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga AQUA 8 Kg Top Loading AQW-88D-H." aria-label="Tanya stok AQUA 8 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-electrolux-ewt8078k6wa" data-uk="" data-res="" data-brand="electrolux" data-tipe="Top Loading" data-pk="" data-kg="8 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-electrolux-ewt8078k6wa.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-electrolux-ewt8078k6wa-1.png" alt="Electrolux EWT8078K6WA EWT8078K6WA" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-electrolux-ewt8078k6wa.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-electrolux-ewt8078k6wa-1.webp" alt="Electrolux EWT8078K6WA EWT8078K6WA" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-electrolux-ewt8078k6wa.html">Electrolux 8 Kg Top Loading</a></h3>
                 <div class="card-model"><span>EWT8078K6WA</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Electrolux 8 Kg Top Loading EWT8078K6WA." aria-label="Tanya stok Electrolux 8 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-lg-t2108nbtm" data-uk="" data-res="" data-brand="lg" data-tipe="Top Loading" data-pk="" data-kg="8 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-lg-t2108nbtm.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-lg-t2108nbtm-1.png" alt="LG T2108NBTM T2108NBTM" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-lg-t2108nbtm.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-lg-t2108nbtm-1.webp" alt="LG T2108NBTM T2108NBTM" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-lg-t2108nbtm.html">LG 8 Kg Top Loading</a></h3>
                 <div class="card-model"><span>T2108NBTM</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga LG 8 Kg Top Loading T2108NBTM." aria-label="Tanya stok LG 8 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-samsung-80h4000sw" data-uk="" data-res="" data-brand="samsung" data-tipe="Top Loading" data-pk="" data-kg="8 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-samsung-80h4000sw.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-samsung-80h4000sw-1.png" alt="Samsung 80H4000SW 80H4000SW" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-samsung-80h4000sw.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-samsung-80h4000sw-1.webp" alt="Samsung 80H4000SW 80H4000SW" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-samsung-80h4000sw.html">Samsung 8 Kg Top Loading</a></h3>
                 <div class="card-model"><span>80H4000SW</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Samsung 8 Kg Top Loading 80H4000SW." aria-label="Tanya stok Samsung 8 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="sharp-8kg-puremagic-series" data-uk="" data-res="" data-brand="sharp" data-tipe="Twin Tube" data-pk="" data-kg="8 kg" data-lt="">
-              <a class="card-img has-photo" href="sharp-8kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-2-1.png" alt="Sharp 8KG Puremagic Series ES-T90MW-HK warna Abu-abu" loading="lazy"></a>
+              <a class="card-img has-photo" href="sharp-8kg-puremagic-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-2-1.webp" alt="Sharp 8KG Puremagic Series ES-T90MW-HK warna Abu-abu" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sharp-8kg-puremagic-series.html">Sharp 8 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>ES-T90MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T90MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-2-1.png" data-price="Cek harga via WA">Abu-abu</a><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T90MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-3-1.png" data-price="Cek harga via WA">Biru</a><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series" title="Lihat Pink" data-model="ES-T90MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-1.png" data-price="Cek harga via WA">Pink</a></div>
+                <div class="card-model"><span>ES-T90MW-HK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series-2" title="Lihat Abu-abu" data-model="ES-T90MW-HK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-2-1.webp" data-price="Cek harga via WA" data-old="">Abu-abu</a><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series-3" title="Lihat Biru" data-model="ES-T90MW-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-3-1.webp" data-price="Cek harga via WA" data-old="">Biru</a><a class="cv-chip" href="sharp-8kg-puremagic-series.html#mesin-cuci-sharp-8kg-puremagic-series" title="Lihat Pink" data-model="ES-T90MW-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-8kg-puremagic-series-1.webp" data-price="Cek harga via WA" data-old="">Pink</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sharp 8 Kg Twin Tube." aria-label="Tanya stok Sharp 8 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -194,10 +213,11 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">8,5 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="toshiba-95mn" data-uk="" data-res="" data-brand="toshiba" data-tipe="Twin Tube" data-pk="" data-kg="8,5 kg" data-lt="">
-              <a class="card-img has-photo" href="toshiba-95mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-95mn-2-1.png" alt="Toshiba 95MN VH-H95MN-WR warna Pink" loading="lazy"></a>
+              <a class="card-img has-photo" href="toshiba-95mn.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-toshiba-95mn-2-1.webp" alt="Toshiba 95MN VH-H95MN-WR warna Pink" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="toshiba-95mn.html">Toshiba 8,5 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>VH-H95MN-WR</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-95mn.html#mesin-cuci-toshiba-95mn-2" title="Lihat Pink" data-model="VH-H95MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-95mn-2-1.png" data-price="Cek harga via WA">Pink</a><a class="cv-chip" href="toshiba-95mn.html#mesin-cuci-toshiba-95mn" title="Lihat Biru" data-model="VH-H95MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-95mn-1.png" data-price="Cek harga via WA">Biru</a></div>
+                <div class="card-model"><span>VH-H95MN-WR</span></div><div class="card-variants"><a class="cv-chip" href="toshiba-95mn.html#mesin-cuci-toshiba-95mn-2" title="Lihat Pink" data-model="VH-H95MN-WR" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-95mn-2-1.webp" data-price="Cek harga via WA" data-old="">Pink</a><a class="cv-chip" href="toshiba-95mn.html#mesin-cuci-toshiba-95mn" title="Lihat Biru" data-model="VH-H95MN-WB" data-photo="/assets/uploads/produk-mesin-cuci-toshiba-95mn-1.webp" data-price="Cek harga via WA" data-old="">Biru</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Toshiba 8,5 Kg Twin Tube." aria-label="Tanya stok Toshiba 8,5 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -207,10 +227,11 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">10 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="sharp-10kg-twin-tub-dolphinwave-series" data-uk="" data-res="" data-brand="sharp" data-tipe="Twin Tube" data-pk="" data-kg="10 kg" data-lt="">
-              <a class="card-img has-photo" href="sharp-10kg-twin-tub-dolphinwave-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2-1.png" alt="Sharp 10KG Twin Tub Dolphinwave Series ES-T1090-VK warna Ungu" loading="lazy"></a>
+              <a class="card-img has-photo" href="sharp-10kg-twin-tub-dolphinwave-series.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2-1.webp" alt="Sharp 10KG Twin Tub Dolphinwave Series ES-T1090-VK warna Ungu" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="sharp-10kg-twin-tub-dolphinwave-series.html">Sharp 10 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>ES-T1090-VK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2" title="Lihat Ungu" data-model="ES-T1090-VK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2-1.png" data-price="Cek harga via WA">Ungu</a><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-3" title="Lihat Pink" data-model="ES-T1090-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-3-1.png" data-price="Cek harga via WA">Pink</a><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series" title="Lihat Biru" data-model="ES-T1090-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-1.png" data-price="Cek harga via WA">Biru</a></div>
+                <div class="card-model"><span>ES-T1090-VK</span></div><div class="card-variants"><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2" title="Lihat Ungu" data-model="ES-T1090-VK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-2-1.webp" data-price="Cek harga via WA" data-old="">Ungu</a><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-3" title="Lihat Pink" data-model="ES-T1090-PK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-3-1.webp" data-price="Cek harga via WA" data-old="">Pink</a><a class="cv-chip" href="sharp-10kg-twin-tub-dolphinwave-series.html#mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series" title="Lihat Biru" data-model="ES-T1090-BK" data-photo="/assets/uploads/produk-mesin-cuci-sharp-10kg-twin-tub-dolphinwave-series-1.webp" data-price="Cek harga via WA" data-old="">Biru</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sharp 10 Kg Twin Tube." aria-label="Tanya stok Sharp 10 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -220,20 +241,22 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">10,5 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="mesin-cuci-sanken-qw-s102gs" data-uk="" data-res="" data-brand="sanken" data-tipe="Top Loading" data-pk="" data-kg="10,5 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-sanken-qw-s102gs.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-qw-s102gs-1.png" alt="Sanken QW-S102GS QW-S102GS" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-sanken-qw-s102gs.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-qw-s102gs-1.webp" alt="Sanken QW-S102GS QW-S102GS" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-sanken-qw-s102gs.html">Sanken 10,5 Kg Top Loading</a></h3>
                 <div class="card-model"><span>QW-S102GS</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sanken 10,5 Kg Top Loading QW-S102GS." aria-label="Tanya stok Sanken 10,5 Kg Top Loading di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
               </div>
             </div>
             <div class="card" data-id="mesin-cuci-sanken-qw-s105ddsl" data-uk="" data-res="" data-brand="sanken" data-tipe="Top Loading|Inverter" data-pk="" data-kg="10,5 kg" data-lt="">
-              <a class="card-img has-photo" href="mesin-cuci-sanken-qw-s105ddsl.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-qw-s105ddsl-1.png" alt="Sanken QW-S105DDSL QW-S105DDSL" loading="lazy"></a>
+              <a class="card-img has-photo" href="mesin-cuci-sanken-qw-s105ddsl.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-sanken-qw-s105ddsl-1.webp" alt="Sanken QW-S105DDSL QW-S105DDSL" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="mesin-cuci-sanken-qw-s105ddsl.html">Sanken 10,5 Kg Top Loading Inverter</a></h3>
                 <div class="card-model"><span>QW-S105DDSL</span></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga Sanken 10,5 Kg Top Loading Inverter QW-S105DDSL." aria-label="Tanya stok Sanken 10,5 Kg Top Loading Inverter di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -243,10 +266,11 @@
           <h2 style="margin-top:40px;margin-bottom:16px;">12 kg</h2>
           <div class="grid-3">
             <div class="card" data-id="lg-twin-tub" data-uk="" data-res="" data-brand="lg" data-tipe="Twin Tube" data-pk="12 PK|14 PK|17 PK" data-kg="12 kg|14 kg|17 kg" data-lt="">
-              <a class="card-img has-photo" href="lg-twin-tub.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-lg-twin-tub-12-kg-1.png" alt="LG Twin Tub 12 Kg P1200RT" loading="lazy"></a>
+              <a class="card-img has-photo" href="lg-twin-tub.html" tabindex="-1" aria-hidden="true"><img src="/assets/uploads/produk-mesin-cuci-lg-twin-tub-12-kg-1.webp" alt="LG Twin Tub 12 Kg P1200RT" loading="lazy"></a>
               <div class="card-body">
                 <h3><a class="card-title" href="lg-twin-tub.html">LG 12 - 17 Kg Twin Tube</a></h3>
-                <div class="card-model"><span>P1200RT</span></div><div class="card-variants"><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-12-kg" title="Lihat 12 kg" data-model="P1200RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-12-kg-1.png" data-price="Cek harga via WA">12 kg</a><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-14-kg" title="Lihat 14 kg" data-model="P1400RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-14-kg-1.png" data-price="Cek harga via WA">14 kg</a><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-17-kg" title="Lihat 17 kg" data-model="P1700RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-17-kg-1.png" data-price="Cek harga via WA">17 kg</a></div>
+                <div class="card-model"><span>P1200RT</span></div><div class="card-variants"><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-12-kg" title="Lihat 12 kg" data-model="P1200RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-12-kg-1.webp" data-price="Cek harga via WA" data-old="">12 kg</a><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-14-kg" title="Lihat 14 kg" data-model="P1400RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-14-kg-1.webp" data-price="Cek harga via WA" data-old="">14 kg</a><a class="cv-chip" href="lg-twin-tub.html#mesin-cuci-lg-twin-tub-17-kg" title="Lihat 17 kg" data-model="P1700RT" data-photo="/assets/uploads/produk-mesin-cuci-lg-twin-tub-17-kg-1.webp" data-price="Cek harga via WA" data-old="">17 kg</a></div>
+                
                 <div class="price is-ask">Cek harga via WA</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
                 <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="Halo 23 Electronic, mau tanya stok &amp; harga LG 12 - 17 Kg Twin Tube." aria-label="Tanya stok LG 12 - 17 Kg Twin Tube di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Tanya stok</a>
@@ -281,21 +305,70 @@
               if (g.previousElementSibling) g.previousElementSibling.style.display = any ? '' : 'none';
             });
             document.getElementById('fltEmpty').hidden = shown > 0;
-            var active = boxes.some(function (b) { return b.checked; });
-            document.getElementById('fltCount').textContent = active ? shown + ' produk ditemukan' : '';
+            var on = boxes.filter(function (b) { return b.checked; }).length;
+            document.getElementById('fltCount').textContent = on ? shown + ' produk ditemukan' : '';
+            document.getElementById('fltN').textContent = shown;
+            var badge = document.getElementById('fltBadge');
+            badge.hidden = !on; badge.textContent = on;
+            // Active filters as chips next to the Filter button (× removes one); with any filter on, the bar
+            // sticks to the top on phones (under the header while it shows).
+            var act = document.getElementById('fltActive');
+            act.textContent = '';
+            boxes.forEach(function (b) {
+              if (!b.checked) return;
+              var chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'flt-chip';
+              var name = (b.nextElementSibling ? b.nextElementSibling.textContent : b.value).replace(/\s*\(\d+\)\s*$/, '');
+              chip.textContent = name;
+              chip.setAttribute('aria-label', 'Hapus filter ' + name);
+              chip.addEventListener('click', function () { b.checked = false; update(); });
+              act.appendChild(chip);
+            });
+            document.getElementById('fltBar').classList.toggle('on', on > 0);
           }
           // The result list gets shorter than the page was, so the browser would clamp the scroll and the
           // sticky filter panel would jump. Keep the panel where it is: bring the top of the layout to the
           // sticky offset, so the results start next to the panel.
           var layout = root.closest('.flt-layout');
+          // Phones: the filter is a sheet that slides up from the bottom; the list behind updates live
+          // and "Lihat N produk" closes it and goes to the top of the results.
+          var sheetMq = window.matchMedia('(max-width: 720px)');
+          var bg = document.getElementById('fltBg'), toggle = document.getElementById('fltToggle');
+          function setOpen(on) {
+            root.classList.toggle('open', on);
+            bg.hidden = !on;
+            toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+            document.documentElement.classList.toggle('flt-lock', on);
+            if (on) { root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); document.getElementById('fltX').focus({ preventScroll: true }); }
+            else { root.removeAttribute('role'); root.removeAttribute('aria-modal'); }
+            // the phone back gesture closes the sheet (history entry from partials.js)
+            var ov = window.__overlay;
+            if (ov) { if (on) ov.open('flt', function () { setOpen(false); }); else ov.closed('flt'); }
+          }
+          function toResults() {
+            // phones: scrolling up brings the sticky header back, so leave room for it
+            var hdr = document.getElementById('header');
+            var off = sheetMq.matches && hdr ? hdr.offsetHeight + 8 : 90;
+            var top = layout.getBoundingClientRect().top;
+            if (top < off) window.scrollTo(0, window.scrollY + top - off);
+          }
           function update() {
             apply();
-            var top = layout.getBoundingClientRect().top;
-            if (top < 90) window.scrollTo(0, window.scrollY + top - 90);
+            if (!root.classList.contains('open')) toResults();
           }
+          function reset() { boxes.forEach(function (b) { b.checked = false; }); update(); }
           boxes.forEach(function (b) { b.addEventListener('change', update); });
-          document.getElementById('fltReset').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
-          document.getElementById('fltToggle').addEventListener('click', function () { root.classList.toggle('open'); });
+          document.getElementById('fltReset').addEventListener('click', reset);
+          document.getElementById('fltReset2').addEventListener('click', reset);
+          toggle.addEventListener('click', function () { setOpen(!root.classList.contains('open')); });
+          document.getElementById('fltX').addEventListener('click', function () { setOpen(false); toggle.focus(); });
+          bg.addEventListener('click', function () { setOpen(false); });
+          document.getElementById('fltApply').addEventListener('click', function () { setOpen(false); toResults(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+          sheetMq.addEventListener('change', function () { if (!sheetMq.matches) setOpen(false); });
+          window.addEventListener('pageshow', function () { setOpen(false); });
+          apply();
         })();
         </script>
 

@@ -2,7 +2,7 @@
 import { appendFileSync, existsSync, readFileSync, statSync } from "node:fs";
 import { eventsFile } from "./paths.mjs";
 
-const EVENT_TYPES = new Set(["pageview", "click_whatsapp", "click_call", "click_maps"]);
+const EVENT_TYPES = new Set(["pageview", "click_whatsapp", "click_call", "click_maps", "search"]);
 // The tracker endpoint is open to the whole LAN, so it is capped: per device per minute, and in total file size.
 const PER_MINUTE = 60;
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
@@ -100,6 +100,7 @@ export function stats(days) {
     topPages: topBy(views, (e) => e.path, 8).map(([p, n]) => ({ path: p, views: n, waClicks: waByPath.get(p) || 0 })),
     topProducts: topBy(waEv.filter((e) => e.product), (e) => e.product, 8).map(([name, n]) => ({ name, clicks: n })),
     topButtons: topBy(waEv, (e) => e.label || "(tanpa label)", 6).map(([name, n]) => ({ name, clicks: n })),
+    topSearches: topBy(cur.filter((e) => e.type === "search"), (e) => String(e.label || "").toLowerCase().replace(/\s+/g, " ").trim(), 8).map(([name, n]) => ({ name, searches: n })),
     referrers: topBy(views, (e) => e.ref || "Direct", 6).map(([name, n]) => ({ name, visits: n })),
     devices: {
       mobile: views.filter((e) => e.dev === "mobile").length,

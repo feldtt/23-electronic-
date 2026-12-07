@@ -1,5 +1,5 @@
-// Products page: table, search, tabs, bulk actions, inline price edit.
-import { $, allCats, api, catLabel, checkServer, esc, groupsOf, offlineBanner, products, setProducts, setTax, tax, toast, view } from "./core.js";
+// Products page: table, search, tabs, bulk actions, inline cost edit.
+import { $, PRICING, allCats, api, catLabel, checkServer, esc, groupsOf, offlineBanner, products, setProducts, setTax, tax, toast, view } from "./core.js";
 import { setPending } from "./main.js";
 import { openImport, photosOf } from "./import.js";
 import { openDrawer } from "./drawer.js";
@@ -24,6 +24,22 @@ export async function renderProducts() {
 }
 
 export const fmtNum = (n) => Number(n).toLocaleString('id-ID');
+// The cost (modal) box uses commas, as the owner asked: 2,750,000.
+export const fmtCost = (n) => Number(n).toLocaleString('en-US');
+// Formats a cost box with commas while typing, keeping the caret after the same digit.
+export function commaInput(inp) {
+  inp.addEventListener('input', () => {
+    const digitsBefore = inp.value.slice(0, inp.selectionStart ?? inp.value.length).replace(/\D/g, '').length;
+    const n = parsePriceInput(inp.value);
+    inp.value = n ? fmtCost(n) : '';
+    let pos = 0;
+    for (let seen = 0; pos < inp.value.length && seen < digitsBefore; pos++) if (/\d/.test(inp.value[pos])) seen++;
+    if (document.activeElement === inp) inp.setSelectionRange(pos, pos);
+  });
+}
+// Under the cost box in the table: what the website shows.
+const priceNote = (p) => !(p.price > 0) ? 'No price'
+  : `Sells Rp ${fmtNum(p.price - (p.discount || 0))}${p.discount > 0 ? ` <s>Rp ${fmtNum(p.price)}</s>` : ''}${p.cost > 0 ? '' : ' (no cost)'}`;
 export const parsePriceInput = (v) => { const d = String(v ?? '').replace(/[^\d]/g, ''); return d ? Number(d) : 0; };
 
 // Data completeness: what a visitor would find missing on the product card
@@ -104,7 +120,7 @@ function drawBulk() {
     <button class="btn btn-ghost btn-sm" data-a="hide">Hide</button>
     <select id="bk_cat"><option value="">Move to category…</option>${allCats().map((c) => `<option value="${esc(c.v)}">${esc(c.l)}</option>`).join('')}</select>
     <span class="inl"><input type="number" id="bk_stock" min="0" placeholder="Stock"><button class="btn btn-ghost btn-sm" data-a="stock">Set</button></span>
-    <span class="inl"><span class="prw"><input type="text" inputmode="numeric" id="bk_price" placeholder="Price"></span><button class="btn btn-ghost btn-sm" data-a="price">Set</button></span>
+    <span class="inl"><span class="prw"><input type="text" inputmode="numeric" id="bk_disc" placeholder="Discount"></span><button class="btn btn-ghost btn-sm" data-a="discount">Set</button></span>
     <select id="bk_add"><option value="">Add sub-category…</option>${groups.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select>
     <select id="bk_rm"><option value="">Remove sub-category…</option>${selGroups.length ? `<option value="__all__">All sub-categories</option>` : ''}${selGroups.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select>
     <select id="bk_series"><option value="">Add to series…</option><option value="__new__">+ New series…</option>${seriesNames().map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}<option value="__none__">— Remove from series</option></select>
@@ -139,7 +155,11 @@ function drawBulk() {
     else if (a === 'hide') bulk('hide', null, 'Product hidden');
     else if (a === 'clear') { selected.clear(); drawList(false); }
     else if (a === 'stock') { const v = $('#bk_stock').value; if (v === '') return toast('Enter a stock number', true); bulk('stock', Number(v), 'Stock updated'); }
-    else if (a === 'price') { const v = $('#bk_price').value; if (v.trim() === '') return toast('Enter a price (0 clears it)', true); bulk('price', parsePriceInput(v), 'Price updated'); }
+    else if (a === 'discount') {
+      const v = $('#bk_disc').value; if (v.trim() === '') return toast('Enter a discount (0 removes it)', true);
+      if (parsePriceInput(v) > PRICING.maxDiscount) return toast(`Discount can be at most Rp ${fmtNum(PRICING.maxDiscount)}`, true);
+      bulk('discount', parsePriceInput(v), 'Discount updated');
+    }
     else if (a === 'delete') {
       if (!armed) { armed = true; b.textContent = 'Click again to delete'; setTimeout(() => { armed = false; b.textContent = 'Delete'; }, 3500); return; }
       bulk('delete', null, 'Product deleted');
@@ -179,7 +199,7 @@ export function drawList(full) {
   const list = filtered();
   $('#pager').textContent = `Showing ${list.length} of ${products.length} products`;
   const allOn = list.length && list.every((p) => selected.has(p.id));
-  $('#tbl').innerHTML = list.length ? `<table><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" ${allOn ? 'checked' : ''} aria-label="Select all"></th><th>Product</th><th>Category / type</th><th>Stock</th><th>Price (Rp)</th><th>Visible</th><th></th></tr></thead><tbody>${list.map((p) => {
+  $('#tbl').innerHTML = list.length ? `<table><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" ${allOn ? 'checked' : ''} aria-label="Select all"></th><th>Product</th><th>Category / type</th><th>Stock</th><th>Cost (Rp)</th><th>Visible</th><th></th></tr></thead><tbody>${list.map((p) => {
     const iss = issuesOf(p).filter((x) => x.k !== 'stock');
     return `
     <tr data-id="${esc(p.id)}" class="${selected.has(p.id) ? 'sel' : ''}">
@@ -187,7 +207,7 @@ export function drawList(full) {
       <td><div class="prod"><div class="thumb" style="${photosOf(p)[0] ? `background-image:url('${esc(photosOf(p)[0])}')` : ''}">${photosOf(p)[0] ? '' : 'No photo'}</div><div><b>${esc(p.title)}</b><small>${esc([p.model, p.variant].filter(Boolean).join(' · ') || p.description)}</small>${iss.length ? `<div class="issues">${iss.map((x) => `<span class="pill o">${x.l}</span>`).join('')}</div>` : ''}</div></div></td>
       <td><span class="pill b">${esc(catLabel(p.category))}</span><div style="color:var(--muted);font-size:12px;margin-top:4px">${esc(groupsOf(p).join(', ') || '—')}</div></td>
       <td>${p.stock == null ? '–' : p.stock > 0 ? p.stock : '<span class="pill o">Out</span>'}</td>
-      <td><span class="prw"><input type="text" inputmode="numeric" class="pr" value="${p.price > 0 ? fmtNum(p.price) : ''}" placeholder="Not set" aria-label="Price in Rupiah"></span></td>
+      <td><span class="prw"><input type="text" inputmode="numeric" class="pr" value="${p.cost > 0 ? fmtCost(p.cost) : ''}" placeholder="Not set" aria-label="Cost in Rupiah"></span><small class="psub">${priceNote(p)}</small></td>
       <td><label class="sw"><input type="checkbox" class="tg" ${p.published !== false ? 'checked' : ''}><span></span></label></td>
       <td><div class="row-act"><button class="btn btn-ghost btn-sm dup" title="Make a copy of this product">Duplicate</button><button class="btn btn-ghost btn-sm ed">Edit</button></div></td>
     </tr>`; }).join('')}</tbody></table>` : `<div class="empty">No matching products.</div>`;
@@ -204,17 +224,22 @@ export function drawList(full) {
     };
     const pr = tr.querySelector('.pr');
     pr.onfocus = () => pr.select();
-    pr.onkeydown = (e) => { if (e.key === 'Enter') pr.blur(); else if (e.key === 'Escape') { pr.value = (() => { const c = products.find((p) => p.id === id).price; return c > 0 ? fmtNum(c) : ''; })(); pr.blur(); } };
+    const shown = (c) => (c > 0 ? fmtCost(c) : '');
+    commaInput(pr);
+    pr.onkeydown = (e) => { if (e.key === 'Enter') pr.blur(); else if (e.key === 'Escape') { pr.value = shown(products.find((p) => p.id === id).cost); pr.blur(); } };
     pr.onchange = async () => {
-      const cur = products.find((p) => p.id === id), price = parsePriceInput(pr.value);
-      if (price === (cur.price || 0)) { pr.value = price ? fmtNum(price) : ''; return; }
+      const cur = products.find((p) => p.id === id), cost = parsePriceInput(pr.value);
+      if (cost === (cur.cost || 0)) { pr.value = shown(cost); return; }
       pr.disabled = true;
       try {
-        const saved = await api(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ price }) });
+        // Clearing the cost also clears the price (and a discount, which needs a price).
+        const body = cost > 0 ? { cost } : { cost: 0, price: 0, discount: 0 };
+        const saved = await api(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(body) });
         Object.assign(cur, saved);
-        pr.value = saved.price > 0 ? fmtNum(saved.price) : '';
-        setPending(true); toast(saved.price > 0 ? `Price set to Rp ${fmtNum(saved.price)}` : 'Price cleared');
-      } catch (err) { pr.value = cur.price > 0 ? fmtNum(cur.price) : ''; toast(err.message, true); }
+        pr.value = shown(saved.cost);
+        tr.querySelector('.psub').innerHTML = priceNote(saved);
+        setPending(true); toast(saved.cost > 0 ? `Cost Rp ${fmtNum(saved.cost)}: sells for Rp ${fmtNum(saved.price)}` : 'Cost and price cleared');
+      } catch (err) { pr.value = shown(cur.cost); toast(err.message, true); }
       pr.disabled = false;
     };
     tr.querySelector('.tg').onchange = async (e) => {

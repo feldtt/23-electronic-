@@ -11,6 +11,7 @@
     "admin": "node scripts/admin-server.mjs",
     "admin:password": "node scripts/admin-password.mjs",
     "astro": "astro",
+    "photos:webp": "node scripts/photos-webp.mjs",
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\"",
     "test:fast": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
     "check": "npm run import:mockup && npm run build && npm test"

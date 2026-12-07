@@ -1,7 +1,7 @@
 // Product editor drawer (create / edit / delete one product, photo upload).
-import { $, api, catFieldHtml, esc, groupFieldHtml, groupsOf, products, setProducts, tax, toast, wireCat, wireGroups } from "./core.js";
+import { $, PRICING, api, catFieldHtml, esc, groupFieldHtml, groupsOf, products, setProducts, tax, toast, wireCat, wireGroups } from "./core.js";
 import { setPending } from "./main.js";
-import { drawList, fmtNum, parsePriceInput, seriesNames, tab } from "./products.js";
+import { commaInput, drawList, fmtCost, fmtNum, parsePriceInput, seriesNames, tab } from "./products.js";
 import { guessVariant } from "./series.js";
 import { photosOf, specsText } from "./import.js";
 
@@ -20,7 +20,7 @@ export function closeDrawer() { drawer?.classList.remove('on'); scrim?.classList
 export function openDrawer(p, tpl) {
   ensureDrawer();
   const isNew = !p;
-  const d = p ? { ...p } : tpl ? { ...tpl } : { category: tab !== 'all' ? tab : 'ac', group: '', series: '', variant: '', title: '', model: '', photo: '', photos: [], alt: '', description: '', specs: [], wa_message: '', order: 1000, stock: null, price: 0, featured: false, published: true };
+  const d = p ? { ...p } : tpl ? { ...tpl } : { category: tab !== 'all' ? tab : 'ac', group: '', series: '', variant: '', title: '', model: '', photo: '', photos: [], alt: '', description: '', specs: [], wa_message: '', order: 1000, stock: null, cost: 0, price: 0, discount: 0, featured: false, published: true };
   const groups = [...new Set([...products.flatMap(groupsOf), ...tax.groups])].sort();
   drawer.innerHTML = `
     <div class="drawer-h"><h2>${isNew ? (tpl ? 'Duplicate product' : 'Add product') : 'Edit product'}</h2><button id="dx" aria-label="Close">×</button></div>
@@ -38,7 +38,11 @@ export function openDrawer(p, tpl) {
         <div class="fld"><label for="f_cat">Category</label>${catFieldHtml(d.category)}</div>
         <div class="fld"><label for="f_stock">Stock</label><input type="number" id="f_stock" min="0" value="${d.stock ?? ''}" placeholder="Not tracked"><small>Empty = not shown on the website. 0 = "Stok habis".</small></div>
       </div>
-      <div class="fld"><label for="f_price">Price (Rp)</label><span class="prw"><input type="text" inputmode="numeric" id="f_price" value="${d.price > 0 ? fmtNum(d.price) : ''}" placeholder="Not set"></span><small>Whole Rupiah, e.g. 3.450.000. Empty = card shows "Cek harga via WA".</small></div>
+      <div class="two">
+        <div class="fld"><label for="f_cost">Cost / modal (Rp)</label><span class="prw"><input type="text" inputmode="numeric" id="f_cost" value="${d.cost > 0 ? fmtCost(d.cost) : ''}" placeholder="Not set"></span><small>Selling price = cost + Rp ${fmtNum(PRICING.markup)}. The cost is never shown on the website.</small></div>
+        <div class="fld"><label for="f_disc">Discount (Rp)</label><span class="prw"><input type="text" inputmode="numeric" id="f_disc" value="${d.discount > 0 ? fmtNum(d.discount) : ''}" placeholder="None"></span><small>At most Rp ${fmtNum(PRICING.maxDiscount)}. Shown as a struck-through price.</small></div>
+      </div>
+      <div class="psum" id="psum"></div>
       <div class="fld"><label for="f_group">Type / sub-categories</label>${groupFieldHtml()}<small>Section headings on the category page. You can add several; the product appears in each section.</small></div>
       <div class="fld"><label for="f_model">Model / sub heading</label><input type="text" id="f_model" value="${esc(d.model)}" placeholder="e.g. FTKH15YV14"><small>Shown under the product title (the model code). Keep the model out of the title, e.g. title "AC Daikin 1/2 PK Inverter", model "FTKH15YV14".</small></div>
       <div class="fld"><label for="f_series">Series (optional)</label><select id="f_series"><option value="">— Not in a series —</option>${[...new Set([...seriesNames(), ...(d.series ? [d.series] : [])])].sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}"${n === d.series ? ' selected' : ''}>${esc(n)}</option>`).join('')}<option value="__new__">+ New series…</option></select><input type="text" id="f_series_new" placeholder="New series name" hidden style="margin-top:8px"><small>Products in the same series are shown as ONE card and ONE page with choice buttons (needs 2 or more). Manage all series in the Series tab.</small></div>
@@ -61,6 +65,22 @@ export function openDrawer(p, tpl) {
   const g = (id) => $(id, drawer);
   const getCat = wireCat(drawer), getGroup = wireGroups(drawer, groupsOf(d), groups);
   let photos = [...photosOf(d)];
+  // Price summary under the cost/discount fields, updated while typing.
+  const sum = () => {
+    const cost = parsePriceInput(g('#f_cost').value), disc = parsePriceInput(g('#f_disc').value);
+    // Without a cost an older typed price stays, unless the cost was just cleared (then the price goes too).
+    const price = cost > 0 ? cost + PRICING.markup : d.cost > 0 ? 0 : d.price || 0;
+    const el = g('#psum'); el.classList.remove('bad');
+    if (disc > PRICING.maxDiscount) { el.classList.add('bad'); el.textContent = `Discount too high: at most Rp ${fmtNum(PRICING.maxDiscount)}.`; return; }
+    if (!price) { el.classList.toggle('bad', disc > 0); el.textContent = disc > 0 ? 'Fill in the cost first: a discount needs a price.' : 'No price yet: the website shows "Cek harga via WA".'; return; }
+    const pays = price - disc;
+    el.innerHTML = cost > 0
+      ? `Normal price <b>Rp ${fmtNum(price)}</b>${disc ? ` · customer pays <b>Rp ${fmtNum(pays)}</b>` : ''} · profit <b>Rp ${fmtNum(pays - cost)}</b>`
+      : `Price <b>Rp ${fmtNum(price)}</b>${disc ? ` · customer pays <b>Rp ${fmtNum(pays)}</b>` : ''} (entered before the cost rule; fill in the cost to use it)`;
+  };
+  commaInput(g('#f_cost'));
+  ['#f_cost', '#f_disc'].forEach((id) => g(id).addEventListener('input', sum));
+  sum();
   const paint = () => {
     const photo = photos[0] || '';
     const bg = photo ? `url('${photo.replace(/'/g, '%27')}')` : 'none';
@@ -114,8 +134,9 @@ export function openDrawer(p, tpl) {
     const body = {
       category: getCat(), group: getGroup(), series: (g('#f_series').value === '__new__' ? g('#f_series_new').value.trim() : g('#f_series').value), variant: g('#f_variant').value, title: g('#f_title').value, model: g('#f_model').value, photos,
       alt: g('#f_alt').value, description: g('#f_desc').value, specs: g('#f_specs').value, wa_message: g('#f_wa').value,
-      stock: g('#f_stock').value, price: parsePriceInput(g('#f_price').value), featured: g('#f_feat').checked, published: g('#f_pub').checked,
+      stock: g('#f_stock').value, cost: parsePriceInput(g('#f_cost').value), discount: parsePriceInput(g('#f_disc').value), featured: g('#f_feat').checked, published: g('#f_pub').checked,
     };
+    if (d.cost > 0 && !body.cost) body.price = 0;
     if (!body.category) return toast('Category is required', true);
     if (g('#f_series').value === '__new__' && !body.series) return toast('Enter the new series name or pick another option', true);
     if (body.series && !String(body.variant).trim()) return toast('Choice label is needed for a product in a series (e.g. 1/2 PK)', true);

@@ -14,6 +14,8 @@ const IMPORT_COLS = {
   specs: ["specs", "specifications", "spesifikasi", "spec"],
   stock: ["stock", "qty", "quantity", "stok"],
   price: ["price", "harga", "price (rp)", "harga (rp)"],
+  cost: ["cost", "modal", "harga modal", "cost (rp)", "modal (rp)"],
+  discount: ["discount", "diskon", "discount (rp)", "diskon (rp)"],
   photo: ["photo", "photos", "image", "picture", "foto", "gambar"],
   alt: ["alt", "alt text", "photo alt text"],
   wa_message: ["wa_message", "whatsapp message", "wa message", "message", "pesan whatsapp"],
@@ -77,6 +79,9 @@ export function importProducts({ rows, mode, dryRun }) {
       const photos = [];
       for (let name of r.photo.split(",").map((x) => x.trim()).filter(Boolean)) {
         name = name.startsWith("/") ? name : `/assets/uploads/${name}`;
+        // Photos are stored as WebP now, so an old sheet's "foto.png" means "foto.webp".
+        const webp = name.replace(/\.(png|jpe?g)$/i, ".webp");
+        if (webp !== name && !existsSync(path.join(uploadDirs[0], path.basename(name))) && existsSync(path.join(uploadDirs[0], path.basename(webp)))) name = webp;
         if (!PHOTO_RE.test(name) || !existsSync(path.join(uploadDirs[0], path.basename(name)))) warnings.push(`Photo "${name.replace("/assets/uploads/", "")}" not found`);
         else photos.push(name);
       }
@@ -101,6 +106,8 @@ export function importProducts({ rows, mode, dryRun }) {
       if (photos.length) { next.photos = photos; delete next.photo; }
       if (stock !== undefined) next.stock = stock;
       if (r.price !== "") next.price = parsePrice(r.price);
+      if (r.cost !== "") next.cost = parsePrice(r.cost);
+      if (r.discount !== "") next.discount = parsePrice(r.discount);
       if (r.featured !== "") next.featured = ["yes", "y", "true", "1", "ya"].includes(r.featured.toLowerCase());
       if (r.published !== "") next.published = !["no", "n", "false", "0", "hidden", "hide", "tidak"].includes(r.published.toLowerCase());
       else if (!match) next.published = true;

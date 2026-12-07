@@ -1,0 +1,80 @@
+{
+  "category": "ac",
+  "group": [
+    "Standard"
+  ],
+  "series": "Aqua Turbo Cool KCR FQAL3",
+  "variant": "2 PK",
+  "title": "AC AQUA 2 PK Standard",
+  "model": "AQA-KCR18FQAL3",
+  "photo": "/assets/uploads/produk-ac-aqua-aqa-kcr18fqal3.webp",
+  "photos": [
+    "/assets/uploads/produk-ac-aqua-aqa-kcr18fqal3.webp"
+  ],
+  "alt": "",
+  "description": "Fitur Utama:\n- Turbo Mode: pendinginan lebih cepat\n- Power Saver: hemat listrik\n- Wide Voltage Stabil: bekerja di tegangan 160V - 242V\n- Anti-Corrosion: perlindungan komponen utama\n- Black Fin: tahan korosi dan sinar UV\n- Triple Airflow: hembusan udara lebih jauh dan merata",
+  "specs": [
+    {
+      "label": "Produk SKU",
+      "value": "AQA-KCR18FQAL3"
+    },
+    {
+      "label": "Type",
+      "value": "AC Standard"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Daya Listrik (Watt)",
+      "value": "1450 Watt"
+    },
+    {
+      "label": "Dimensi (p x t x l)",
+      "value": "98 x 32 x 22 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "13 Kg"
+    },
+    {
+      "label": "Garansi",
+      "value": "5 Tahun Sparepart + 10 Tahun Kompresor"
+    },
+    {
+      "label": "Daya PK",
+      "value": "2 PK"
+    },
+    {
+      "label": "Kapasitas Pendinginan",
+      "value": "19100 BTU/h"
+    },
+    {
+      "label": "Tipe Refrigerant",
+      "value": "R-32"
+    },
+    {
+      "label": "Ukuran Pipa Cair & Gas (Inch)",
+      "value": "⌀1/4 ⌀1/2"
+    },
+    {
+      "label": "Dimensi Ou. (p x t x l)",
+      "value": "80 x 55 x 28 cm"
+    },
+    {
+      "label": "Berat Outdoor",
+      "value": "35 Kg"
+    },
+    {
+      "label": "Made In",
+      "value": "China"
+    }
+  ],
+  "wa_message": "",
+  "order": 1000,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

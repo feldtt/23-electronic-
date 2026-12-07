@@ -69,6 +69,43 @@ test("price, sold-out and 'ask for price' texts", () => {
   assert.match(pages["ac-q"], /Hubungi kami untuk harga|Cek harga via WA/);
 });
 
+test("discount: struck-through normal price, the lower price everywhere, and the cost never in the output", () => {
+  const products = catalogue([
+    P("ac-d", { cost: 3456789, price: 4056789, discount: 300000 }),
+    P("ac-s-05", { series: "S", variant: "1/2 PK", cost: 2987654, price: 3587654, discount: 200000 }),
+    P("ac-s-10", { series: "S", variant: "1 PK", cost: 3987654, price: 4587654 }),
+  ]);
+  const listing = renderCategory(products, "ac");
+  const pages = renderDetailPages(products);
+  const index = JSON.stringify(buildSearchIndex(products));
+  const all = [listing, index, ...pages.map((d) => d.html)].join("\n");
+  for (const cost of ["3456789", "3.456.789", "2987654", "2.987.654", "3987654", "3.987.654"]) assert.ok(!all.includes(cost), `cost ${cost} leaked`);
+  assert.ok(products.every((p) => !("cost" in p)), "cost dropped when loading");
+  // single product: card + page show old price struck and the price after discount
+  assert.match(listing, /<s class="price-old">Rp 4\.056\.789<\/s>/);
+  assert.match(listing, /Rp 3\.756\.789/);
+  assert.match(listing, /Hemat Rp 300\.000/);
+  const page = pages.find((d) => d.id === "ac-d").html;
+  assert.match(page, /<s class="pd-price-old">Rp 4\.056\.789<\/s>/);
+  assert.match(page, /Rp 3\.756\.789/);
+  assert.match(page, /"price":"3756789"/, "JSON-LD offer uses the price after discount");
+  // series: range from the discounted prices, the discounted chip carries its old price
+  assert.match(listing, /Rp 3\.387\.654 - 4\.587\.654/);
+  assert.match(listing, /data-price="Rp 3\.387\.654" data-old="Rp 3\.587\.654"/);
+  assert.match(listing, /data-price="Rp 4\.587\.654" data-old=""/);
+  assert.match(index, /Rp 3\.387\.654/);
+  // search panel "Produk pilihan": the single product carries its normal price, a series does not
+  const idx = buildSearchIndex(products);
+  assert.equal(idx.find((x) => x.u === "/produk/ac-d.html").o, "Rp 4.056.789");
+  assert.equal(idx.find((x) => x.s).o, undefined);
+});
+
+test("search index marks featured products for the search panel", () => {
+  const idx = buildSearchIndex(catalogue([P("ac-f", { featured: true }), P("ac-g")]));
+  assert.equal(idx.find((x) => x.u === "/produk/ac-f.html").f, 1);
+  assert.equal(idx.find((x) => x.u === "/produk/ac-g.html").f, undefined);
+});
+
 test("series members get redirect pages to the series page", () => {
   const products = catalogue([P("ac-x-05", { series: "X", variant: "1/2 PK" }), P("ac-x-10", { series: "X", variant: "1 PK" })]);
   const pages = Object.fromEntries(renderDetailPages(products).map((d) => [d.id, d.html]));
@@ -90,4 +127,13 @@ test("search index lists every entity with url, category and groups", () => {
   const k = idx.find((x) => x.c === "kulkas");
   assert.equal(k.u, "/produk/kulkas-b.html");
   assert.deepEqual(k.g, ["Kulkas 1 Pintu"]);
+});
+
+test("every category listing gets the filter, also a category added later", () => {
+  const products = catalogue([P("kipas-a", { category: "kipas", group: ["Kipas Berdiri"] }), P("kipas-b", { category: "kipas", group: ["Kipas Dinding"] })]);
+  const html = renderCategory(products, "kipas");
+  assert.match(html, /id="flt"/);
+  assert.match(html, /<div class="flt-t">Tipe<\/div>/);
+  assert.match(html, /Kipas Berdiri \(1\)/);
+  assert.match(html, /Lihat <span id="fltN">2<\/span> produk/);
 });

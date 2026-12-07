@@ -24,7 +24,7 @@ const [id,raw,box,wm]=process.argv.slice(2);const [l,t,w,h]=box.split(',').map(N
  const trimmed=await sharp(crop).trim({background:'#fff',threshold:14}).toBuffer();
  const photo=await sharp(trimmed).resize(700,470,{fit:'inside'}).png().toBuffer();
  const pm=await sharp(photo).metadata();
- const logo=await getLogo(p.title.split(' ')[0].toLowerCase());const lm=logo?await sharp(logo).metadata():{width:0,height:0};
+ const logo=await getLogo(p.title.replace(/^(ac|kulkas|showcase|freezer)\s+/i,'').split(' ')[0].toLowerCase());const lm=logo?await sharp(logo).metadata():{width:0,height:0};
  const white=await sharp({create:{width:740,height:740,channels:3,background:'#fff'}}).png().toBuffer();
  const gap1=logo?28:0,gap2=22,th=56,total=lm.height+gap1+pm.height+gap2+th,y0=Math.round(275+(740-total)/2);
  const model=String(p.model||p.title);const size=Math.min(50,Math.floor(680/(model.length*0.62)));
@@ -32,11 +32,11 @@ const [id,raw,box,wm]=process.argv.slice(2);const [l,t,w,h]=box.split(',').map(N
  const comps=[{input:white,left:230,top:275}];
  if(logo)comps.push({input:logo,left:Math.round(600-lm.width/2),top:y0});
  comps.push({input:photo,left:Math.round(600-pm.width/2),top:y0+lm.height+gap1},{input:svg,left:230,top:y0+lm.height+gap1+pm.height+gap2-14});
- const out=await sharp(path.join(H,'template.png')).composite(comps).png().toBuffer();
- const name='produk-'+id+'-1.png';
+ const out=await sharp(path.join(H,'template.png')).composite(comps).webp({quality:82,effort:5}).toBuffer();
+ const name='produk-'+id+'-1.webp';
  for(const d of ['mockup/toko-23','public']) fs.writeFileSync(d+'/assets/uploads/'+name,out);
  p.photo='/assets/uploads/'+name;p.photos=[p.photo];
  fs.writeFileSync('content/products/'+id+'.json',JSON.stringify(p,null,2)+'\n');
- fs.mkdirSync(path.join(H,'preview'),{recursive:true});fs.writeFileSync(path.join(H,'preview',id+'.png'),out);
+ fs.mkdirSync(path.join(H,'preview'),{recursive:true});fs.writeFileSync(path.join(H,'preview',id+'.webp'),out);
  console.log('ok',name,pm.width,pm.height,logo?'logo':'no logo');
 })();

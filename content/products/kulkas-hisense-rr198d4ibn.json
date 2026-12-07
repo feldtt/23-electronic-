@@ -7,9 +7,9 @@
   "variant": "",
   "title": "Kulkas Hisense 1 Pintu 158L",
   "model": "RR198D4IBN",
-  "photo": "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.png",
+  "photo": "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.webp",
   "photos": [
-    "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.png"
+    "/assets/uploads/produk-kulkas-hisense-rr198d4ibn-1.webp"
   ],
   "alt": "Kulkas 1 pintu Hisense RR198D4IBN",
   "description": "Kulkas 1 pintu 158 liter dengan pintu melengkung (Curve Door) dan panel Black Steel.\n\nFitur Utama:\n- Chiller Zone: ruang sekitar 0°C untuk daging dan ikan\n- Defrost dengan tombol tekan\n- Lampu LED hemat energi\n- Karet pintu anti bakteri\n- Rak kaca safety yang bisa diatur\n- Balkon pintu XXL\n- Kotak buah dan sayur\n- Proteksi tegangan, tetap stabil saat listrik naik turun",
@@ -54,7 +54,9 @@
   "wa_message": "",
   "order": 904,
   "stock": null,
-  "price": 0,
+  "cost": 1800000,
+  "price": 2400000,
+  "discount": 0,
   "featured": false,
   "published": true
 }

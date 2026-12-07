@@ -1,6 +1,7 @@
-// Product photo uploads: saved to both the mockup and public/ uploads folders.
+// Product photo uploads: saved to both the mockup and public/ uploads folders, as WebP.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { toWebp } from "../webp.mjs";
 import { fail } from "./http.mjs";
 import { uploadDirs } from "./paths.mjs";
 import { slugify } from "./products.mjs";
@@ -16,13 +17,18 @@ const SIGNATURES = {
 SIGNATURES[".jpeg"] = SIGNATURES[".jpg"];
 
 // name: the original file name; body: the file bytes. Returns the public path.
-export function saveUpload(name, body) {
+// JPG/PNG are converted to WebP (much smaller); without sharp the original is kept.
+export async function saveUpload(name, body) {
   const orig = path.basename(String(name || "foto.jpg"));
-  const ext = path.extname(orig).toLowerCase();
+  let ext = path.extname(orig).toLowerCase();
   if (!SIGNATURES[ext]) throw fail(400, "Format must be JPG, PNG, or WebP");
   if (!body.length) throw fail(400, "File is empty");
   if (!SIGNATURES[ext](body)) throw fail(400, "File content is not a JPG, PNG, or WebP image");
-  const base = slugify(orig.slice(0, -ext.length)) || "foto";
+  if (ext !== ".webp") {
+    const webp = await toWebp(body).catch(() => { throw fail(400, "The image could not be read"); });
+    if (webp) { body = webp; ext = ".webp"; }
+  }
+  const base = slugify(orig.slice(0, orig.length - path.extname(orig).length)) || "foto";
   let file = `${base}${ext}`, n = 2;
   while (uploadDirs.some((d) => existsSync(path.join(d, file)))) file = `${base}-${n++}${ext}`;
   for (const d of uploadDirs) { mkdirSync(d, { recursive: true }); writeFileSync(path.join(d, file), body); }

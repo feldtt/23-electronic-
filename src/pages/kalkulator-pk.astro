@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kalkulator PK AC — 23 Electronic</title>
-  <meta name="description" content="Hitung berapa PK AC yang pas untuk ruangan Anda dalam 3 langkah singkat, lengkap dengan pilihan AC yang cocok dan bantuan admin via WhatsApp.">
+  <meta name="description" content="Hitung berapa PK AC yang pas untuk ruangan Anda: geser ukuran ruangan, lihat sumber panas, perkiraan tagihan listrik AC standard vs inverter, dan AC yang tersedia di toko.">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -23,87 +23,155 @@
   <section class="page-header">
     <div class="container">
       <h1>Kalkulator PK AC</h1>
-      <p>Isi ukuran ruangan, jenis ruangan, dan jumlah penghuni. Kami hitungkan PK yang pas dan tampilkan AC yang tersedia di toko.</p>
+      <p>Geser ukuran ruangan dan kondisinya, hasilnya langsung berubah. Lengkap dengan perkiraan tagihan listrik dan AC yang tersedia di toko.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="pkw" id="pkw">
-        <ol class="pkw-steps" id="pkwSteps" aria-label="Langkah">
-          <li class="on"><span>1</span></li>
-          <li><span>2</span></li>
-          <li><span>3</span></li>
-        </ol>
+  <section class="section pkc-section">
+    <div class="container pkc" id="pkc">
 
-        <!-- Step 1 -->
-        <div class="pkw-card" data-step="1">
-          <h2>Dimensi Ruangan</h2>
-          <div class="pkw-row three">
-            <label>Panjang (meter)<input type="number" id="wP" min="0" max="30" step="0.1" inputmode="decimal" placeholder="0"></label>
-            <label>Lebar (meter)<input type="number" id="wL" min="0" max="30" step="0.1" inputmode="decimal" placeholder="0"></label>
-            <label>Tinggi (meter)<input type="number" id="wT" min="0" max="10" step="0.1" inputmode="decimal" value="3"></label>
-          </div>
-          <p class="pkw-hint">Tinggi plafon rumah biasanya sekitar 3 meter.</p>
+      <!-- Result summary: sticky so it stays in view while the inputs change -->
+      <div class="pkc-sum" id="pkcSum" aria-live="polite">
+        <div class="pkc-sum-main">
+          <small>Rekomendasi</small>
+          <strong id="sPk">1 PK</strong>
         </div>
-
-        <!-- Step 2 -->
-        <div class="pkw-card" data-step="2" hidden>
-          <h2>Jenis Ruangan</h2>
-          <div class="pkw-opts cols-1" data-key="room">
-            <button type="button" data-v="5" data-name="Kamar Tidur" class="on"><b>Kamar Tidur</b></button>
-            <button type="button" data-v="6" data-name="Kantor / Ruang Keluarga"><b>Kantor / Ruang Keluarga</b><small>termasuk ruang tamu</small></button>
-            <button type="button" data-v="7" data-name="Restoran"><b>Restoran</b><small>warung makan, kafe</small></button>
-          </div>
+        <div class="pkc-sum-side">
+          <span id="sBtu">~7.500 BTU/jam</span>
+          <span id="sRoom">4 × 3 m · 12 m²</span>
         </div>
-
-        <!-- Step 3 -->
-        <div class="pkw-card" data-step="3" hidden>
-          <h2>Jumlah Penghuni Biasanya</h2>
-          <div class="pkw-people">
-            <div><span>Dewasa</span><div class="pkw-count"><button type="button" data-c="adult" data-d="-1" aria-label="Kurangi dewasa">−</button><strong id="wA">1</strong><button type="button" data-c="adult" data-d="1" aria-label="Tambah dewasa">+</button></div></div>
-            <div><span>Anak-anak</span><div class="pkw-count"><button type="button" data-c="kid" data-d="-1" aria-label="Kurangi anak">−</button><strong id="wK">0</strong><button type="button" data-c="kid" data-d="1" aria-label="Tambah anak">+</button></div></div>
-          </div>
-        </div>
-
-        <div class="pkw-nav" id="pkwNav">
-          <button type="button" class="btn btn-secondary" id="wBack" disabled>‹ Kembali</button>
-          <button type="button" class="btn btn-primary" id="wNext" disabled>Lanjut ›</button>
-        </div>
+        <span class="pkc-status ok" id="sStatus">Pas</span>
       </div>
 
-      <!-- Result -->
-      <div id="pkwResult" hidden>
-        <div class="pkw-res">
-          <span class="pkw-badge">Hasil Perhitungan</span>
-          <h2>Rekomendasi Kapasitas AC</h2>
-          <p class="pkw-lead">Kapasitas AC yang disarankan:</p>
-          <div class="pkw-big" id="rPk"></div>
-          <div class="pkw-btu" id="rBtu"></div>
-          <p class="pkw-detail" id="rCalc"></p>
-          <div class="pkw-tip"><strong>SARAN 23 ELECTRONIC</strong><p id="rTip"></p></div>
-          <div class="pkw-facts">
-            <div><small>Luas ruangan</small><b id="fArea"></b></div>
-            <div><small>Volume ruang</small><b id="fVol"></b></div>
-            <div><small>Jenis ruangan</small><b id="fRoom"></b></div>
-            <div><small>Jumlah penghuni</small><b id="fPpl"></b></div>
+      <!-- Inputs -->
+      <form class="pkc-in" id="pkcIn" autocomplete="off">
+        <fieldset class="pkc-group">
+          <legend>Jenis ruangan</legend>
+          <div class="pkc-seg pkc-seg-2" data-key="room">
+            <button type="button" class="on" data-v="5" data-name="Kamar Tidur">Kamar Tidur</button>
+            <button type="button" data-v="6" data-name="Ruang Keluarga / Tamu">Ruang Keluarga / Tamu</button>
+            <button type="button" data-v="6" data-name="Kantor / Ruang Kerja">Kantor / Ruang Kerja</button>
+            <button type="button" data-v="7" data-name="Restoran / Toko">Restoran / Toko</button>
           </div>
-          <div class="pkw-actions">
-            <button type="button" class="btn btn-secondary" id="wAgain">↻ Hitung Ruangan Lain</button>
-            <a class="btn btn-primary" id="rShop" href="#">Lihat Semua AC <span id="rShopPk"></span></a>
-            <a class="btn btn-wa" id="rWa" href="#" target="_blank" rel="noopener">Tanya Admin via WhatsApp</a>
+        </fieldset>
+
+        <fieldset class="pkc-group">
+          <legend>Ukuran ruangan</legend>
+          <div class="pkc-range">
+            <label for="rP">Panjang</label>
+            <span class="pkc-num"><input type="number" id="nP" min="1" max="15" step="0.1" inputmode="decimal" value="4" aria-label="Panjang dalam meter"> m</span>
+            <input type="range" id="rP" min="1" max="15" step="0.1" value="4">
           </div>
+          <div class="pkc-range">
+            <label for="rL">Lebar</label>
+            <span class="pkc-num"><input type="number" id="nL" min="1" max="15" step="0.1" inputmode="decimal" value="3" aria-label="Lebar dalam meter"> m</span>
+            <input type="range" id="rL" min="1" max="15" step="0.1" value="3">
+          </div>
+          <div class="pkc-range">
+            <label for="rT">Tinggi plafon</label>
+            <span class="pkc-num"><input type="number" id="nT" min="2.2" max="6" step="0.1" inputmode="decimal" value="3" aria-label="Tinggi plafon dalam meter"> m</span>
+            <input type="range" id="rT" min="2.2" max="6" step="0.1" value="3">
+          </div>
+          <p class="pkc-hint">Tinggi plafon rumah biasanya sekitar 3 meter.</p>
+        </fieldset>
+
+        <fieldset class="pkc-group">
+          <legend>Isi ruangan</legend>
+          <div class="pkc-count">
+            <span>Dewasa</span>
+            <div><button type="button" data-c="adult" data-d="-1" aria-label="Kurangi dewasa">−</button><strong id="cAdult">2</strong><button type="button" data-c="adult" data-d="1" aria-label="Tambah dewasa">+</button></div>
+          </div>
+          <div class="pkc-count">
+            <span>Anak-anak</span>
+            <div><button type="button" data-c="kid" data-d="-1" aria-label="Kurangi anak">−</button><strong id="cKid">0</strong><button type="button" data-c="kid" data-d="1" aria-label="Tambah anak">+</button></div>
+          </div>
+          <div class="pkc-count">
+            <span>TV / PC / kulkas<small>yang menyala di ruangan</small></span>
+            <div><button type="button" data-c="elec" data-d="-1" aria-label="Kurangi elektronik">−</button><strong id="cElec">0</strong><button type="button" data-c="elec" data-d="1" aria-label="Tambah elektronik">+</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="pkc-group">
+          <legend>Kondisi ruangan</legend>
+          <span class="pkc-sublabel">Atap di atas ruangan</span>
+          <div class="pkc-seg" data-key="roof">
+            <button type="button" class="on" data-v="0" data-name="biasa">Biasa / ada plafon</button>
+            <button type="button" data-v="0.2" data-name="panas">Panas: dak beton / tanpa plafon</button>
+          </div>
+          <span class="pkc-sublabel">Jendela kena matahari</span>
+          <div class="pkc-seg pkc-seg-3" data-key="sun">
+            <button type="button" class="on" data-v="0" data-name="teduh">Teduh</button>
+            <button type="button" data-v="0.1" data-name="pagi">Pagi (timur)</button>
+            <button type="button" data-v="0.2" data-name="sore">Sore (barat)</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Results -->
+      <div class="pkc-out">
+        <div class="pkc-card pkc-plan-card">
+          <svg class="pkc-plan" id="pkcPlan" viewBox="0 0 360 240" role="img" aria-label="Denah ruangan"></svg>
+          <p class="pkc-plan-note" id="planNote"></p>
         </div>
 
-        <div class="pkw-prods" id="rProds" hidden>
-          <h2>Pilihan AC untuk Kapasitas <span id="rProdPk"></span></h2>
-          <div class="grid-3" id="rGrid"></div>
+        <div class="pkc-card">
+          <h2>Coba ukuran AC lain</h2>
+          <p class="pkc-card-sub">Klik untuk melihat bedanya. Daftar AC di bawah ikut berubah.</p>
+          <div class="pkc-ladder" id="pkcLadder" role="radiogroup" aria-label="Pilih PK"></div>
+          <div class="pkc-multi" id="pkcMulti" hidden>
+            <h3>Pakai beberapa AC</h3>
+            <p id="multiIntro"></p>
+            <div class="pkc-multi-opts" id="multiOpts" role="radiogroup" aria-label="Pilih jumlah AC"></div>
+          </div>
+          <p class="pkc-ladder-msg" id="ladderMsg"></p>
         </div>
+
+        <div class="pkc-card">
+          <h2>Dari mana panasnya?</h2>
+          <div class="pkc-break" id="pkcBreak"></div>
+          <p class="pkc-formula" id="pkcFormula"></p>
+        </div>
+
+        <div class="pkc-card">
+          <h2>Perkiraan tagihan listrik <span id="billPk">AC 1 PK</span></h2>
+          <div class="pkc-bill-in">
+            <div class="pkc-range">
+              <label for="rH">Menyala per hari</label>
+              <span class="pkc-num"><b id="hOut">8</b> jam</span>
+              <input type="range" id="rH" min="1" max="24" step="1" value="8">
+            </div>
+            <label class="pkc-select">Daya listrik rumah
+              <select id="sVa">
+                <option value="900" data-t="1352">900 VA (non-subsidi) · Rp 1.352/kWh</option>
+                <option value="1300" data-t="1444.70" selected>1.300 VA · Rp 1.444,70/kWh</option>
+                <option value="2200" data-t="1444.70">2.200 VA · Rp 1.444,70/kWh</option>
+                <option value="3500" data-t="1699.53">3.500 VA · Rp 1.699,53/kWh</option>
+                <option value="5500" data-t="1699.53">5.500 VA · Rp 1.699,53/kWh</option>
+                <option value="6600" data-t="1699.53">6.600 VA ke atas · Rp 1.699,53/kWh</option>
+              </select>
+            </label>
+          </div>
+          <div class="pkc-bill" id="pkcBill"></div>
+          <p class="pkc-va" id="vaWarn" hidden></p>
+          <p class="pkc-fine">Perkiraan kasar: daya AC diambil dari rata-rata spesifikasi AC di toko kami, AC standard dihitung bekerja ±75% dari dayanya, inverter ±50% karena kompresornya melambat setelah ruangan dingin. Tarif PLN bisa berubah.</p>
+        </div>
+
+        <div class="pkc-actions">
+          <a class="btn btn-wa" id="rWa" href="#" target="_blank" rel="noopener">Tanya <span id="waPk">AC 1 PK</span> via WhatsApp</a>
+          <a class="btn btn-secondary" id="rShop" href="#">Lihat semua AC <span id="shopPk">1 PK</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="pkw-prods" id="rProds" hidden>
+        <h2><span id="rProdLead"></span>AC <span id="rProdPk"></span> di 23 Electronic</h2>
+        <div class="grid-3" id="rGrid"></div>
       </div>
 
       <div class="notice" style="margin-top:28px;max-width:760px;">
         <strong>Ini perkiraan, bukan hitungan teknisi.</strong>
-        Perhitungan mengacu pada rumus sederhana dari Panasonic Indonesia untuk kebutuhan sehari-hari. Bahan atap, alat elektronik, dan kondisi rumah bisa mempengaruhi hasil. Untuk ruangan besar atau kondisi rumit, admin kami bisa bantu menyarankan setelah survey.
+        Dasar hitungan memakai rumus sederhana dari Panasonic Indonesia, ditambah koreksi untuk atap panas, matahari, dan elektronik. Untuk ruangan besar atau kondisi rumit, admin kami bisa bantu menyarankan setelah survey.
       </div>
     </div>
   </section>
@@ -116,116 +184,242 @@
   <script is:inline>
     (function () {
       // Rumus sederhana Panasonic Indonesia:
-      // BTU/jam = [P x L x T x Faktor ruangan x 35] + [dewasa x 600] + [anak x 300]; 1 PK = 9.000 BTU/jam.
-      // Tabel konversi: [batas atas BTU/jam, label PK, nilai PK]. Dipilih PK terkecil yang batas atasnya >= kebutuhan.
-      var TABLE = [[5300, '1/2', 0.5], [7000, '3/4', 0.75], [9720, '1', 1], [13000, '1,5', 1.5], [19100, '2', 2], [25000, '2,5', 2.5], [30000, '3', 3], [36000, '4', 4], [48000, '5', 5], [60000, '6', 6]];
+      //   BTU/jam = [P x L x T x faktor ruangan x 35] + [dewasa x 600] + [anak x 300]; 1 PK = 9.000 BTU/jam.
+      // Koreksi tambahan (perkiraan toko): atap panas +20% dan matahari pagi +10% / sore +20% dari bagian ruangan,
+      // tiap alat elektronik yang menyala +300 BTU/jam. Dengan pilihan bawaan hasilnya sama dengan rumus Panasonic.
+      // TABLE: [batas atas BTU/jam, label PK, nilai PK]; PK terkecil yang batas atasnya >= kebutuhan dipilih.
+      var TABLE = [[5300, '1/2', 0.5], [7000, '3/4', 0.75], [9720, '1', 1], [13000, '1,5', 1.5], [19100, '2', 2], [25000, '2,5', 2.5], [30000, '3', 3]];
+      // Daya AC (watt) per PK: median "Daya Listrik (Watt)" AC standard di katalog toko (2026-12); 3 PK diperkirakan.
+      var WATT = { 0.5: 375, 0.75: 620, 1: 790, 1.5: 1040, 2: 1580, 2.5: 2100, 3: 2600 };
+      // Beberapa unit AC: ditawarkan bila kebutuhan di atas 2,5 PK, dan jadi rekomendasi bila 1 AC 3 PK tidak cukup.
+      // Ukuran yang dipakai: 1,5 / 2 / 2,5 / 3 PK (indeks di TABLE), paling banyak MAX_UNITS unit.
+      var MULTI_FROM = 5, MULTI_SIZES = [3, 4, 5, 6], MAX_UNITS = 8;
       var $ = function (id) { return document.getElementById(id); };
-      var cards = document.querySelectorAll('.pkw-card');
-      var dots = document.querySelectorAll('#pkwSteps li');
-      var LAST = cards.length;
-      var step = 1;
-      var count = { adult: 1, kid: 0 };
-
-      function num(id) { return parseFloat($(id).value); }
-      function dimsOk() { return num('wP') > 0 && num('wL') > 0 && num('wT') > 0; }
-      function show() {
-        cards.forEach(function (c) { c.hidden = Number(c.dataset.step) !== step; });
-        dots.forEach(function (d, i) {
-          d.className = i + 1 < step ? 'done' : i + 1 === step ? 'on' : '';
-          d.firstChild.textContent = i + 1 < step ? '✓' : String(i + 1);
-        });
-        $('wBack').disabled = step === 1;
-        $('wNext').textContent = step === LAST ? 'Hitung Sekarang' : 'Lanjut ›';
-        $('wNext').disabled = step === 1 && !dimsOk();
-      }
-      ['wP', 'wL', 'wT'].forEach(function (id) { $(id).addEventListener('input', show); });
-      // Spinner/arrow from empty or 0 jumps straight to 1, then continues in 0.1 steps. Typing is untouched.
-      ['wP', 'wL'].forEach(function (id) {
-        var el = $(id), last = '';
-        el.addEventListener('input', function (e) {
-          if (!e.inputType && (last === '' || Number(last) === 0) && Math.abs(Number(el.value) - 0.1) < 1e-9) {
-            el.value = '1';
-            show();
-          }
-          last = el.value;
-        });
-      });
-      document.querySelectorAll('.pkw-opts').forEach(function (g) {
-        g.addEventListener('click', function (e) {
-          var b = e.target.closest('button');
-          if (!b) return;
-          g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        });
-      });
-      document.querySelectorAll('.pkw-count button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = b.dataset.c;
-          var min = k === 'adult' ? 1 : 0;
-          count[k] = Math.min(30, Math.max(min, count[k] + Number(b.dataset.d)));
-          $(k === 'adult' ? 'wA' : 'wK').textContent = count[k];
-        });
-      });
-      $('wBack').addEventListener('click', function () { if (step > 1) { step--; show(); } });
-      $('wNext').addEventListener('click', function () {
-        if (step === 1 && !dimsOk()) return;
-        if (step < LAST) { step++; show(); } else { calc(); }
-      });
+      var count = { adult: 2, kid: 0, elec: 0 };
+      var LIMIT = { adult: [1, 30], kid: [0, 30], elec: [0, 10] };
+      var picked = null; // { i: TABLE index, n: units } the visitor clicked; null = follow the recommendation
 
       function fmt(n) { return Math.round(n).toLocaleString('id-ID'); }
       function dec(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
-      function calc() {
-        var p = num('wP'), l = num('wL'), tt = num('wT');
-        var roomBtn = document.querySelector('[data-key="room"] button.on');
-        var factor = roomBtn ? parseFloat(roomBtn.dataset.v) : 5;
-        var roomName = roomBtn ? roomBtn.dataset.name : 'Ruangan';
-        var room = p * l * tt * factor * 35;
-        var ppl = count.adult * 600 + count.kid * 300;
-        var btu = room + ppl;
-        var hit = null;
-        for (var i = 0; i < TABLE.length; i++) { if (btu <= TABLE[i][0]) { hit = TABLE[i]; break; } }
-        var big = hit === null;
-        var area = p * l;
-        var label = big ? 'lebih dari 6' : hit[1];
-        var pkVal = big ? 6 : hit[2];
-        $('rPk').textContent = big ? '> 6 PK' : label + ' PK';
-        $('rBtu').textContent = '~' + fmt(btu) + ' BTU/jam';
-        $('rCalc').textContent = '[' + dec(p) + ' × ' + dec(l) + ' × ' + dec(tt) + ' × ' + factor + ' × 35] + [' + count.adult + ' dewasa × 600' + (count.kid ? ' + ' + count.kid + ' anak × 300' : '') + '] = ' + fmt(room) + ' + ' + fmt(ppl) + ' = ' + fmt(btu) + ' BTU/jam. Dibagi 9.000 BTU/jam per PK ≈ ' + dec(btu / 9000) + ' PK.';
-        $('fArea').textContent = dec(area) + ' m² (' + dec(p) + 'm × ' + dec(l) + 'm)';
-        $('fVol').textContent = dec(area * tt) + ' m³';
-        $('fRoom').textContent = roomName;
-        $('fPpl').textContent = count.adult + ' dewasa' + (count.kid ? ', ' + count.kid + ' anak' : '');
-        $('rTip').textContent = big
-          ? 'Beban pendinginan ruangan ini sekitar ' + fmt(btu) + ' BTU/jam, di atas AC rumahan. Sebaiknya survey dulu, mungkin perlu beberapa unit atau AC kapasitas besar.'
-          : 'Untuk ruangan ' + dec(area) + ' m² dengan beban pendinginan sekitar ' + fmt(btu) + ' BTU/jam, AC ' + label + ' PK sudah pas: dingin merata tanpa kerja berlebihan. Pilih tipe inverter bila AC menyala lama setiap hari agar listrik lebih hemat.';
-        var q = big ? 'ac 2 pk' : 'ac ' + label + ' pk';
-        $('rShop').href = 'cari.html?q=' + encodeURIComponent(q);
-        $('rShopPk').textContent = big ? '2 PK' : label + ' PK';
-        var msg = 'Halo 23 Electronic, ruangan ' + roomName + ' saya ' + dec(p) + 'x' + dec(l) + 'x' + dec(tt) + ' m, ' + count.adult + ' dewasa' + (count.kid ? ' + ' + count.kid + ' anak' : '') + '. Hasil kalkulator: ' + (big ? 'lebih dari 6 PK' : label + ' PK') + '. Boleh dibantu pilihan AC, stok, dan harganya?';
-        if (window.__waUrl) $('rWa').href = window.__waUrl(msg);
+      function rp(n) { return 'Rp ' + fmt(n); }
+      function seg(key) { return document.querySelector('[data-key="' + key + '"] button.on'); }
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+      function label(sel) { return (sel.n > 1 ? sel.n + ' × ' : '') + TABLE[sel.i][1] + ' PK'; }
+      function same(a, b) { return !!a && !!b && a.i === b.i && a.n === b.n; }
 
-        $('pkw').hidden = true;
-        $('pkwResult').hidden = false;
-        window.scrollTo({ top: $('pkwResult').getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
-
-        $('rProds').hidden = true;
-        window.__searchLoad().then(function () {
-          var r = window.__search(q);
-          var list = r.exact.length ? r.exact : r.near.slice(0, 6);
-          if (!list.length) return;
-          $('rProdPk').textContent = (r.exact.length ? '' : 'mendekati ') + (big ? '2 PK' : label + ' PK');
-          $('rGrid').innerHTML = list.slice(0, 6).map(function (x) { return window.__searchCard(x, big ? 2 : pkVal); }).join('');
-          if (window.__wireChips) window.__wireChips($('rGrid'));
-          $('rProds').hidden = false;
+      // Range + number box pairs stay in sync; the number box accepts typing, the range dragging.
+      function pair(r, n) {
+        $(r).addEventListener('input', function () { $(n).value = $(r).value; update(); });
+        $(n).addEventListener('input', function () { var v = parseFloat(String($(n).value).replace(',', '.')); if (v > 0) { $(r).value = v; update(); } });
+        $(n).addEventListener('change', function () {
+          var v = parseFloat(String($(n).value).replace(',', '.'));
+          v = clamp(isFinite(v) ? v : parseFloat($(r).value), parseFloat($(r).min), parseFloat($(r).max));
+          $(n).value = Math.round(v * 10) / 10; $(r).value = v; update();
         });
       }
-      $('wAgain').addEventListener('click', function () {
-        $('pkwResult').hidden = true;
-        $('pkw').hidden = false;
-        step = 1;
-        show();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      pair('rP', 'nP'); pair('rL', 'nL'); pair('rT', 'nT');
+      function dim(n) { var v = parseFloat(String($(n).value).replace(',', '.')); return v > 0 ? v : 0; }
+
+      document.querySelectorAll('.pkc-seg').forEach(function (g) {
+        g.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          update();
+        });
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.classList.contains('on') ? 'true' : 'false'); });
       });
-      show();
+      document.querySelectorAll('.pkc-count button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.dataset.c;
+          count[k] = clamp(count[k] + Number(b.dataset.d), LIMIT[k][0], LIMIT[k][1]);
+          $(k === 'adult' ? 'cAdult' : k === 'kid' ? 'cKid' : 'cElec').textContent = count[k];
+          update();
+        });
+      });
+      $('rH').addEventListener('input', function () { $('hOut').textContent = $('rH').value; update(); });
+      $('sVa').addEventListener('change', update);
+
+      function calc() {
+        var p = dim('nP'), l = dim('nL'), t = dim('nT');
+        var room = seg('room'), roof = seg('roof'), sun = seg('sun');
+        var base = p * l * t * parseFloat(room.dataset.v) * 35;
+        var parts = [
+          { k: 'Ukuran ruangan', v: base, note: dec(p) + ' × ' + dec(l) + ' × ' + dec(t) + ' m, ' + room.dataset.name.toLowerCase() },
+          { k: 'Penghuni', v: count.adult * 600 + count.kid * 300, note: count.adult + ' dewasa' + (count.kid ? ', ' + count.kid + ' anak' : '') },
+          { k: 'Atap panas', v: base * parseFloat(roof.dataset.v), note: 'dak beton / tanpa plafon' },
+          { k: 'Matahari', v: base * parseFloat(sun.dataset.v), note: 'jendela kena matahari ' + sun.dataset.name },
+          { k: 'Elektronik', v: count.elec * 300, note: count.elec + ' alat menyala' },
+        ];
+        var btu = parts.reduce(function (s, x) { return s + x.v; }, 0);
+        var idx = -1;
+        for (var i = 0; i < TABLE.length; i++) { if (btu <= TABLE[i][0]) { idx = i; break; } }
+        // Several units of one size: fewest units first, then the least spare capacity. Best three shown.
+        var multi = btu > TABLE[MULTI_FROM][0] ? MULTI_SIZES.map(function (j) { var n = Math.ceil(btu / TABLE[j][0]); return { i: j, n: n, cap: n * TABLE[j][0] }; })
+          .filter(function (o) { return o.n >= 2 && o.n <= MAX_UNITS; })
+          .sort(function (a, b) { return a.n - b.n || a.cap - b.cap; }).slice(0, 3) : [];
+        var rec = idx >= 0 ? { i: idx, n: 1 } : multi[0] || null; // null: more than MAX_UNITS x 3 PK
+        return { p: p, l: l, t: t, room: room, roof: roof, sun: sun, base: base, parts: parts, btu: btu, idx: idx, multi: multi, rec: rec };
+      }
+
+      // Does this choice cover the need? Single units use the table bounds of the recommendation.
+      function fit(sel, btu) {
+        if (sel.n > 1) return sel.n * TABLE[sel.i][0] >= btu ? 'ok' : 'low';
+        if (btu > TABLE[sel.i][0]) return 'low';
+        if (sel.i > 0 && btu <= TABLE[sel.i - 1][0]) return 'high';
+        return 'ok';
+      }
+
+      function plan(r, sel, state) {
+        // Floor plan to scale. AC units on the top wall (from 3 units, also on the bottom wall); cold air drawn as
+        // fans that reach further when the choice fits.
+        var W = 360, H = 240, pad = 34;
+        var s = Math.min((W - pad * 2) / r.p, (H - pad * 2) / r.l);
+        var w = r.p * s, h = r.l * s, x = (W - w) / 2, y = (H - h) / 2 + 6;
+        var g = '';
+        for (var gx = 1; gx < r.p; gx++) g += '<line x1="' + (x + gx * s) + '" y1="' + y + '" x2="' + (x + gx * s) + '" y2="' + (y + h) + '" class="pg"/>';
+        for (var gy = 1; gy < r.l; gy++) g += '<line x1="' + x + '" y1="' + (y + gy * s) + '" x2="' + (x + w) + '" y2="' + (y + gy * s) + '" class="pg"/>';
+        var top = sel.n >= 3 ? Math.ceil(sel.n / 2) : sel.n, bottom = sel.n - top;
+        var depth = bottom ? h / 2 : h;
+        var reach = state === 'low' ? 0.45 : state === 'high' ? 1.15 : 0.92;
+        var unitW = Math.min(44, w / top - 8);
+        var air = '', units = '';
+        [[top, y, 1], [bottom, y + h, -1]].forEach(function (wall) {
+          for (var u = 0; u < wall[0]; u++) {
+            var ax = x + w * (u + 0.5) / wall[0], ay = wall[1] + 8 * wall[2];
+            var fan = Math.min(depth * reach, depth - 4) * wall[2], spread = Math.min(w / wall[0] * 0.48, Math.abs(fan) * 0.9);
+            air += '<path d="M' + (ax - unitW / 3) + ' ' + ay + ' L' + (ax - spread) + ' ' + (ay + fan) + ' Q' + ax + ' ' + (ay + fan * 1.12) + ' ' + (ax + spread) + ' ' + (ay + fan) + ' L' + (ax + unitW / 3) + ' ' + ay + ' Z" class="pair ' + state + '"/>';
+            units += '<rect x="' + (ax - unitW / 2) + '" y="' + (wall[1] - 5) + '" width="' + unitW + '" height="10" rx="3" class="pac"/>';
+          }
+        });
+        var sunSide = r.sun.dataset.name === 'pagi' ? 'r' : r.sun.dataset.name === 'sore' ? 'l' : '';
+        var win = '';
+        if (sunSide) {
+          var wx = sunSide === 'r' ? x + w : x, wy = y + h * 0.3, wl = Math.max(18, h * 0.4);
+          win = '<line x1="' + wx + '" y1="' + wy + '" x2="' + wx + '" y2="' + (wy + wl) + '" class="pwin"/>' +
+            '<g class="psun" transform="translate(' + (sunSide === 'r' ? wx + 16 : wx - 16) + ' ' + (wy + wl / 2) + ')"><circle r="6"/><path d="M0-11v3M0 8v3M-11 0h3M8 0h3M-8-8l2 2M6 6l2 2M8-8l-2 2M-6 6l-2 2"/></g>';
+        }
+        var ppl = '', n = Math.min(count.adult + count.kid, 8);
+        for (var k = 0; k < n; k++) {
+          var px = x + w * (0.25 + 0.5 * ((k % 4) / 3)), py = y + h * (bottom ? (k < 4 ? 0.42 : 0.58) : (k < 4 ? 0.62 : 0.82));
+          ppl += '<circle cx="' + px + '" cy="' + py + '" r="' + (k < count.adult ? 5.5 : 4) + '" class="pppl"/>';
+        }
+        return g + air +
+          '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="pwall"/>' + win + ppl + units +
+          '<text x="' + (x + w / 2) + '" y="' + (y + h + 22) + '" class="plab">' + dec(r.p) + ' m</text>' +
+          '<text x="' + (x - 10) + '" y="' + (y + h / 2) + '" class="plab" transform="rotate(-90 ' + (x - 10) + ' ' + (y + h / 2) + ')">' + dec(r.l) + ' m</text>';
+      }
+
+      function update() {
+        var r = calc();
+        var rec = r.rec;
+        var survey = !rec; // more than MAX_UNITS units of 3 PK: no sensible home-AC answer
+        var sel = picked || rec || { i: TABLE.length - 1, n: MAX_UNITS };
+        var state = fit(sel, r.btu);
+        var area = r.p * r.l;
+        var selLabel = label(sel), unitPk = TABLE[sel.i][1] + ' PK';
+        var recLabel = survey ? 'Perlu survey' : label(rec);
+        var onRec = same(sel, rec);
+
+        $('sPk').textContent = recLabel;
+        $('sBtu').textContent = '~' + fmt(r.btu) + ' BTU/jam';
+        $('sRoom').textContent = dec(r.p) + ' × ' + dec(r.l) + ' m · ' + dec(area) + ' m²';
+        var st = $('sStatus');
+        st.className = 'pkc-status ' + (survey ? 'low' : state);
+        st.textContent = survey ? 'Ruangan sangat besar' : onRec ? (rec.n > 1 ? rec.n + ' unit AC' : 'Pas') : 'Dicoba: ' + selLabel;
+
+        // PK ladder (one unit)
+        $('pkcLadder').innerHTML = TABLE.map(function (row, j) {
+          var one = { i: j, n: 1 }, f = fit(one, r.btu);
+          var pct = Math.min(100, Math.round(row[0] / Math.max(r.btu, 1) * 100));
+          return '<button type="button" role="radio" aria-checked="' + same(one, sel) + '" class="pkc-rung ' + f + (same(one, sel) ? ' on' : '') + (same(one, rec) ? ' rec' : '') + '" data-i="' + j + '" data-n="1">' +
+            '<b>' + row[1] + ' PK</b><span class="pkc-bar"><i style="width:' + pct + '%"></i></span><small>' + (f === 'low' ? 'Kurang' : f === 'high' ? 'Kebesaran' : 'Pas') + '</small></button>';
+        }).join('');
+        // Several units
+        $('pkcMulti').hidden = !r.multi.length;
+        $('multiIntro').textContent = r.idx < 0
+          ? 'Kebutuhan ' + fmt(r.btu) + ' BTU/jam lebih besar dari 1 AC rumahan (maks. 3 PK). Pakai beberapa AC:'
+          : 'Ruangan sebesar ini juga bisa memakai beberapa AC lebih kecil: dingin lebih merata, dan tetap ada yang menyala saat satu diservis.';
+        $('multiOpts').innerHTML = r.multi.map(function (o) {
+          return '<button type="button" role="radio" aria-checked="' + same(o, sel) + '" class="pkc-multi-opt' + (same(o, sel) ? ' on' : '') + (same(o, rec) ? ' rec' : '') + '" data-i="' + o.i + '" data-n="' + o.n + '">' +
+            '<b>' + o.n + ' × ' + TABLE[o.i][1] + ' PK</b><small>' + fmt(o.cap) + ' BTU/jam</small></button>';
+        }).join('');
+
+        var gap = sel.n * TABLE[sel.i][0] - r.btu;
+        $('ladderMsg').className = 'pkc-ladder-msg ' + (survey ? 'low' : state);
+        $('ladderMsg').textContent = survey
+          ? 'Kebutuhan ' + fmt(r.btu) + ' BTU/jam terlalu besar untuk AC rumahan (lebih dari ' + MAX_UNITS + ' unit 3 PK). Biasanya perlu AC kapasitas besar: tanya admin untuk survey.'
+          : state === 'low' ? (sel.n > 1 ? selLabel : 'AC ' + selLabel) + ' kurang ±' + fmt(-gap) + ' BTU/jam: ruangan lama dingin dan kompresor bekerja terus (lebih boros).' + (r.idx < 0 && sel.n === 1 ? ' Pilih beberapa AC di bawah.' : '')
+          : state === 'high' ? 'AC ' + selLabel + ' lebih besar dari perlu: cepat dingin, tapi harga unit lebih mahal. ' + recLabel + ' sudah cukup.'
+          : sel.n > 1 ? sel.n + ' AC ' + unitPk + ' (total ' + fmt(sel.n * TABLE[sel.i][0]) + ' BTU/jam) cukup untuk ruangan ini. Pasang berjauhan supaya dinginnya merata.'
+          : 'AC ' + selLabel + ' pas untuk ruangan ini: dingin merata tanpa kerja berlebihan.';
+
+        // Heat breakdown (rows with a value only)
+        var max = Math.max.apply(null, r.parts.map(function (x) { return x.v; }));
+        $('pkcBreak').innerHTML = r.parts.filter(function (x) { return x.v > 0; }).map(function (x) {
+          return '<div class="pkc-brow"><span>' + x.k + '<small>' + x.note + '</small></span><span class="pkc-bar"><i style="width:' + Math.max(3, Math.round(x.v / max * 100)) + '%"></i></span><b>+' + fmt(x.v) + '</b></div>';
+        }).join('') + '<div class="pkc-brow pkc-btot"><span>Total kebutuhan</span><span></span><b>' + fmt(r.btu) + ' BTU/jam</b></div>';
+        $('pkcFormula').textContent = 'Dasar: ' + dec(r.p) + ' × ' + dec(r.l) + ' × ' + dec(r.t) + ' × ' + r.room.dataset.v + ' × 35 = ' + fmt(r.base) + ' BTU/jam (rumus Panasonic). 1 PK ≈ 9.000 BTU/jam.';
+
+        $('pkcPlan').innerHTML = plan(r, sel, survey ? 'low' : state);
+        $('planNote').textContent = dec(area) + ' m² · ' + dec(area * r.t) + ' m³ · ' + r.room.dataset.name + (state === 'low' ? ' · ' + (sel.n > 1 ? selLabel : 'AC ' + selLabel) + ' tidak menjangkau seluruh ruangan' : '');
+
+        // Electricity (all units together)
+        var pkVal = TABLE[sel.i][2], watt = WATT[pkVal] * sel.n;
+        var hours = Number($('rH').value), opt = $('sVa').selectedOptions[0], tariff = parseFloat(opt.dataset.t), va = Number(opt.value);
+        var month = function (f) { return watt * f / 1000 * hours * 30 * tariff; };
+        var std = month(0.75), inv = month(0.5);
+        $('billPk').textContent = sel.n > 1 ? sel.n + ' AC ' + unitPk : 'AC ' + unitPk;
+        $('pkcBill').innerHTML =
+          '<div class="pkc-bcol"><small>AC Standard</small><b>' + rp(std) + '<em>/bulan</em></b><span>±' + fmt(watt * 0.75) + ' W rata-rata' + (sel.n > 1 ? ' (semua unit)' : '') + '</span></div>' +
+          '<div class="pkc-bcol best"><small>AC Inverter</small><b>' + rp(inv) + '<em>/bulan</em></b><span>Hemat ±' + rp((std - inv) * 12) + ' per tahun</span></div>';
+        var warn = $('vaWarn');
+        warn.hidden = watt <= va * 0.65;
+        warn.textContent = 'Daya ' + fmt(va) + ' VA kemungkinan tidak cukup untuk ' + (sel.n > 1 ? sel.n + ' AC ' + unitPk : 'AC ' + unitPk) + ' (±' + fmt(watt) + ' W), apalagi dipakai bersama alat lain. Tanya admin soal pilihan AC atau tambah daya.';
+
+        var pkShort = TABLE[sel.i][1];
+        $('waPk').textContent = sel.n > 1 ? sel.n + ' unit AC ' + unitPk : 'AC ' + unitPk;
+        $('shopPk').textContent = unitPk;
+        $('rShop').href = 'cari.html?q=' + encodeURIComponent('ac ' + pkShort + ' pk');
+        var unitText = function (x) { return x.n > 1 ? x.n + ' unit AC ' + TABLE[x.i][1] + ' PK' : TABLE[x.i][1] + ' PK'; };
+        var msg = 'Halo 23 Electronic, saya pakai kalkulator PK: ' + r.room.dataset.name + ' ' + dec(r.p) + ' x ' + dec(r.l) + ' x ' + dec(r.t) + ' m, ' + count.adult + ' dewasa' + (count.kid ? ' + ' + count.kid + ' anak' : '') +
+          (r.roof.dataset.name === 'panas' ? ', atap panas' : '') + (r.sun.dataset.name !== 'teduh' ? ', kena matahari ' + r.sun.dataset.name : '') +
+          ', listrik ' + fmt(va) + ' VA. Hasilnya ' + (survey ? 'sekitar ' + fmt(r.btu) + ' BTU/jam, perlu survey' : unitText(rec) + (rec.n > 1 ? ' (~' + fmt(r.btu) + ' BTU/jam)' : '')) + (!survey && !onRec ? ', tapi saya lihat ' + unitText(sel) : '') + '. Boleh dibantu pilihan AC, stok, dan harganya?';
+        if (window.__waUrl) $('rWa').href = window.__waUrl(msg);
+        $('rProdLead').textContent = sel.n > 1 ? sel.n + ' unit ' : '';
+        products(pkVal, pkShort);
+      }
+
+      // Shop products for the shown PK (search index, same cards as the search page). Only redrawn when the PK changes.
+      var shownPk = null;
+      function products(pkVal, pkShort) {
+        if (shownPk === pkVal || !window.__searchLoad) return;
+        shownPk = pkVal;
+        window.__searchLoad().then(function () {
+          if (shownPk !== pkVal) return;
+          var r = window.__search('ac ' + pkShort + ' pk');
+          var list = (r.exact.length ? r.exact : r.near).slice(0, 6);
+          $('rProds').hidden = !list.length;
+          if (!list.length) return;
+          $('rProdPk').textContent = (r.exact.length ? '' : 'mendekati ') + pkShort + ' PK';
+          $('rGrid').innerHTML = list.map(function (x) { return window.__searchCard(x, pkVal); }).join('');
+          if (window.__wireChips) window.__wireChips($('rGrid'));
+        });
+      }
+
+      // One unit (ladder) or several (multi options); clicking the recommendation again follows it again.
+      function choose(e) {
+        var b = e.target.closest('[data-i][data-n]'); if (!b) return;
+        var sel = { i: Number(b.dataset.i), n: Number(b.dataset.n) };
+        picked = same(sel, calc().rec) ? null : sel;
+        update();
+      }
+      $('pkcLadder').addEventListener('click', choose);
+      $('multiOpts').addEventListener('click', choose);
+      // Changing the room goes back to the recommendation.
+      $('pkcIn').addEventListener('submit', function (e) { e.preventDefault(); }); // Enter in a number box
+      $('pkcIn').addEventListener('click', function (e) { if (e.target.closest('button')) picked = null; }, true);
+      $('pkcIn').addEventListener('input', function () { if (picked !== null) { picked = null; update(); } }, true);
+      update();
     })();
   </script>
 </body>

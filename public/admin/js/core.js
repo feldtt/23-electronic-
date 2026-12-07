@@ -5,6 +5,8 @@ export const $ = (s, el = document) => el.querySelector(s);
 export const view = $('#view');
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const nf = new Intl.NumberFormat('en-US');
+// Pricing rule; the server enforces it (PRICING in scripts/admin/products.mjs), keep the two equal.
+export const PRICING = { markup: 600000, maxDiscount: 300000 };
 
 export const CATS = [
   { v: 'ac', l: 'AC' }, { v: 'kulkas', l: 'Fridge' },

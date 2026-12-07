@@ -28,7 +28,8 @@
 
   <section class="section">
     <div class="container">
-      <div id="sOut"></div>
+      <!-- Skeleton cards until the results are in (replaced by the script below). -->
+      <div id="sOut" aria-busy="true"><div class="grid-3" aria-hidden="true"><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div><div class="card sk-card"><div class="sk sk-img"></div><div class="card-body"><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-price"></div></div></div></div></div>
       <div class="notice" style="margin-top:32px;">
         <strong>Produk yang kamu cari belum tampil di sini?</strong>
         Katalog online belum memuat semua stok toko. Kirim nama atau foto produknya, admin bantu cek ketersediaan dan harga.
@@ -51,9 +52,9 @@
       if (input) input.value = q;
       var wa = document.getElementById('sWa');
       if (wa && window.__waUrl) wa.href = window.__waUrl(q ? 'Halo 23 Electronic, saya cari ' + q + '. Ada stok? Boleh dibantu infonya (merek dan harga).' : 'Halo 23 Electronic, saya mau tanya stok/harga.');
+      var out = document.getElementById('sOut');
       window.__searchLoad().then(function () {
         var r = window.__search(q, g);
-        var out = document.getElementById('sOut');
         var title = document.getElementById('sTitle');
         var sub = document.getElementById('sSub');
         title.textContent = (q || g) ? 'Hasil untuk "' + r.label + '"' : 'Hasil Pencarian';
@@ -68,6 +69,10 @@
           out.innerHTML = '<p style="color:var(--muted);">Coba kata kunci lain, misalnya "ac 1 pk", "ac inverter", atau nama merek.</p>';
         }
         if (window.__wireChips) window.__wireChips(out);
+        out.removeAttribute('aria-busy');
+      }).catch(function () {
+        out.removeAttribute('aria-busy');
+        out.innerHTML = '<p style="color:var(--muted);">Daftar produk gagal dimuat. Coba muat ulang halaman, atau tanya admin lewat WhatsApp di bawah.</p>';
       });
     })();
   </script>

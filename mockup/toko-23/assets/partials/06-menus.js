@@ -54,6 +54,123 @@
     }).catch(() => {});
   })();
 
+  // Phone back button (every page except Beranda): back in the history when the visitor came from this site,
+  // otherwise up one level (the last breadcrumb link, else Beranda), so it never leaves the site.
+  (function () {
+    const btn = document.getElementById('hback');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      let fromHere = false;
+      try { fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* ignore */ }
+      if (fromHere && history.length > 1) { history.back(); return; }
+      const crumbs = [...document.querySelectorAll('.crumbs a, .pd-crumbs a')];
+      location.href = crumbs.length ? crumbs[crumbs.length - 1].href : `${base}index.html`;
+    });
+  })();
+
+  // Phone header: stays at the top, slides away while scrolling down and comes back as soon as the visitor
+  // scrolls up. --hdr-off = how much of the top it covers right now (sticky bars below it use it).
+  (function () {
+    const slot = document.getElementById('header');
+    if (!slot) return;
+    const mq = window.matchMedia('(max-width: 900px)');
+    const root = document.documentElement;
+    let lastY = window.scrollY, hidden = false, ticking = false;
+    const setOff = () => root.style.setProperty('--hdr-off', hidden ? '0px' : `${slot.offsetHeight}px`);
+    const setHidden = (h) => { if (h === hidden) return; hidden = h; slot.classList.toggle('hdr-hide', h); setOff(); };
+    // Never hide while something in or from the header is open (search panel, sheets).
+    const busy = () => /(hs-open|msheet-lock|flt-lock)/.test(root.className) || document.activeElement === document.getElementById('hsInput');
+    const onScroll = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      if (!mq.matches || busy() || y < slot.offsetHeight) { setHidden(false); lastY = y; return; }
+      if (Math.abs(y - lastY) < 8) return; // ignore jitter
+      setHidden(y > lastY);
+      lastY = y;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    mq.addEventListener('change', onScroll);
+    setOff();
+  })();
+
+  // Phone bottom bar: Kategori opens the category sheet (X, Escape or the tab again close it).
+  (function () {
+    const holder = document.createElement('div');
+    holder.innerHTML = bottomNav.trim();
+    document.body.append(...holder.children);
+    const tab = document.getElementById('mnavCat'), sheet = document.getElementById('msheet');
+    const set = (on) => {
+      sheet.classList.toggle('open', on);
+      tab.setAttribute('aria-expanded', on ? 'true' : 'false');
+      tab.classList.toggle('on', on);
+      document.documentElement.classList.toggle('msheet-lock', on); // page behind does not scroll
+      if (on) document.getElementById('msheetX').focus({ preventScroll: true });
+      if (on) overlay.open('cat', () => set(false)); else overlay.closed('cat'); // phone back gesture closes it
+    };
+    tab.addEventListener('click', () => { const on = !sheet.classList.contains('open'); set(on); if (on) fill(); });
+
+    // Rail (left) scrolls the pane (right) to a category; scrolling the pane marks the category in the rail.
+    const rail = document.getElementById('msr'), pane = document.getElementById('msp');
+    const railItems = [...rail.querySelectorAll('.msr-i')];
+    let jumping = 0;
+    const mark = (id) => railItems.forEach((b) => {
+      const on = b.dataset.sec === id;
+      b.classList.toggle('on', on);
+      if (on) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); } else b.removeAttribute('aria-current');
+    });
+    railItems.forEach((b) => b.addEventListener('click', () => {
+      const sec = document.getElementById(b.dataset.sec);
+      mark(b.dataset.sec);
+      clearTimeout(jumping);
+      jumping = setTimeout(() => { jumping = 0; }, 600); // the smooth scroll must not re-mark the rail on its way
+      pane.scrollTo({ top: sec.offsetTop - pane.offsetTop - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    pane.addEventListener('scroll', () => {
+      if (jumping) return;
+      const secs = [...pane.querySelectorAll('.msp-sec')];
+      const atEnd = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+      const cur = atEnd ? secs[secs.length - 1] : secs.filter((s) => s.offsetTop - pane.offsetTop - 40 <= pane.scrollTop).pop() || secs[0];
+      mark(cur.id);
+    }, { passive: true });
+
+    // Once the search index is loaded: sub-category tiles get a product photo (only sub-categories that really
+    // have products), plus size and brand chips. Until then the plain links from CAT_COLS stay.
+    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv' };
+    const LABEL = { 'ac:Standard': 'AC Standard', 'ac:Inverter': 'AC Inverter', 'kulkas:Inverter': 'Kulkas Inverter', 'mesin-cuci:Top Loading': '1 Tabung (Top Loading)', 'mesin-cuci:Twin Tube': '2 Tabung (Twin Tube)', 'mesin-cuci:Inverter': 'Mesin Cuci Inverter' };
+    const href = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
+    const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
+    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv)\s+/i, '').split(' ')[0];
+    const tile = (label, link, photo) => `<a class="msp-tile" href="${esc(link)}"><span class="msp-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ''}</span><span>${esc(label)}</span></a>`;
+    const chips = (title, list) => (list.length ? `<div class="msp-ct">${title}</div><div class="msp-chips">${list.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>` : '');
+    let filled = null;
+    const fill = () => filled || (filled = loadIndex().then((all) => {
+      for (const c of CAT_KEYS) {
+        const list = all.filter((x) => x.c === c);
+        const tiles = pane.querySelector(`.msp-tiles[data-cat="${c}"]`), extra = pane.querySelector(`.msp-extra[data-cat="${c}"]`);
+        if (!list.length || !tiles) continue;
+        const count = new Map();
+        list.forEach((x) => (x.g || []).forEach((g) => count.set(g, (count.get(g) || 0) + 1)));
+        const sizeGroup = (g) => /\bPK$|"$/.test(g);
+        const groups = [...count].filter(([g, n]) => !sizeGroup(g) && n >= 2).map(([g]) => g);
+        const photo = (g) => { const inG = list.filter((x) => x.i && (x.g || []).includes(g)); return ((inG.find((x) => x.f) || inG[0]) || {}).i; };
+        let html = groups.map((g) => tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), photo(g))).join('');
+        if (c === 'ac') html += `<a class="msp-tile" href="${base}kalkulator-pk.html"><span class="msp-img msp-calc">${CAT_ICONS.ac}</span><span>Kalkulator PK</span></a>`;
+        tiles.innerHTML = html;
+        const sizes = c === 'ac'
+          ? [...new Set(list.flatMap((x) => x.v))].sort((a, b) => a - b).map((n) => [`${pkText(n)} PK`, href(`ac ${pkText(n)} pk`)])
+          : [...count.keys()].filter((g) => /"$/.test(g)).sort((a, b) => parseFloat(a) - parseFloat(b)).map((g) => [g.replace('"', ' inch'), href(WORD[c], g)]);
+        const brands = new Map();
+        list.forEach((x) => { const b = brandOf(x); const k = b.toLowerCase(); brands.set(k, { b: (brands.get(k) || {}).b || b, n: ((brands.get(k) || {}).n || 0) + 1 }); });
+        const brandList = [...brands.values()].sort((a, b) => b.n - a.n || a.b.localeCompare(b.b)).map(({ b }) => [b, href(`${WORD[c]} ${b}`)]);
+        extra.innerHTML = chips(c === 'ac' ? 'Ukuran PK' : 'Ukuran layar', sizes) + chips('Merek', brandList);
+      }
+    }).catch(() => {}));
+    document.getElementById('msheetX').addEventListener('click', () => { set(false); tab.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) { set(false); tab.focus(); } });
+    // A link inside the sheet that stays on this page (or the back button returning here) leaves it closed.
+    window.addEventListener('pageshow', () => set(false));
+  })();
+
   // Hover intent for the nav menus: a menu stays open for a moment after the pointer leaves, so moving
   // from "AC" down into the panel, or diagonally into a sub-menu, does not close it. A sibling item only
   // takes over after a short pause, so crossing it on the way to an open sub-menu does not switch menus.
