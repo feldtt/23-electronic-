@@ -2,7 +2,7 @@
 // <foto-mentah> = path atau nama file di tools/foto-produk/raw/ . Template dan logo ada di folder ini.
 const fs=require('fs');const sharp=require('sharp');
 const path=require('path');const H=__dirname;
-const logoSrc={aqua:'aqua.jpg',sharp:'sharp.png',lg:'lg.webp',polytron:'polytron.webp',tcl:'tcl.png',samsung:'samsung.jpg',daikin:'daikin.png',panasonic:'panasonic.jpg',gree:'gree.png',midea:'midea.jpg',mitsubishi:'mitsubishi.png',coocaa:'coocaa.webp',iffalcon:'iffalcon.jpg',xiaomi:'xiaomi.png',hisense:'hisense.png',toshiba:'toshiba.png',changhong:'changhong.svg',mhi:'mhi.png',sanken:'sanken.png',electrolux:'electrolux.png',gea:'gea.webp'};
+const logoSrc={aqua:'aqua.jpg',sharp:'sharp.png',lg:'lg.webp',polytron:'polytron.webp',tcl:'tcl.png',samsung:'samsung.jpg',daikin:'daikin.png',panasonic:'panasonic.jpg',gree:'gree.png',midea:'midea-clean.png',mitsubishi:'mitsubishi.png',coocaa:'coocaa.webp',iffalcon:'iffalcon.jpg',xiaomi:'xiaomi.png',hisense:'hisense.png',toshiba:'toshiba.png',changhong:'changhong.svg',mhi:'mhi.png',sanken:'sanken.png',rinnai:'rinnai.png',electrolux:'electrolux.png',gea:'gea.webp'};
 async function getLogo(b){
   if(!logoSrc[b])return null;const f=path.join(H,'logos',logoSrc[b]);
   const src=await sharp(f,{density:300}).flatten({background:'#fff'}).png().toBuffer();
@@ -24,7 +24,7 @@ const [id,raw,box,wm]=process.argv.slice(2);const [l,t,w,h]=box.split(',').map(N
  const trimmed=await sharp(crop).trim({background:'#fff',threshold:14}).toBuffer();
  const photo=await sharp(trimmed).resize(700,470,{fit:'inside'}).png().toBuffer();
  const pm=await sharp(photo).metadata();
- const logo=await getLogo(p.title.replace(/^(ac|kulkas|showcase|freezer)\s+/i,'').split(' ')[0].toLowerCase());const lm=logo?await sharp(logo).metadata():{width:0,height:0};
+ const logo=await getLogo(p.title.replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv|dispenser|air cooler|air purifier|kompor gas|kompor|speaker|soundbar)\s+/i,'').split(' ')[0].toLowerCase());const lm=logo?await sharp(logo).metadata():{width:0,height:0};
  const white=await sharp({create:{width:740,height:740,channels:3,background:'#fff'}}).png().toBuffer();
  const gap1=logo?28:0,gap2=22,th=56,total=lm.height+gap1+pm.height+gap2+th,y0=Math.round(275+(740-total)/2);
  const model=String(p.model||p.title);const size=Math.min(50,Math.floor(680/(model.length*0.62)));

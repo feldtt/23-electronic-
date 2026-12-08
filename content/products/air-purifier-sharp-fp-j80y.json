@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Purifier"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Purifier Sharp 62 m²",
+  "model": "FP-J80Y-H",
+  "photo": "/assets/uploads/produk-air-purifier-sharp-fp-j80y-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-purifier-sharp-fp-j80y-1.webp"
+  ],
+  "alt": "Air Purifier Sharp 62 m² FP-J80Y-H",
+  "description": "Fitur Utama:\n- Smart operation AIoT: kontrol dan pantau lewat HP\n- Plasmacluster high density 25.000 ion/cm³\n- Filter HEPA + honeycomb deodorizer (penghilang bau)\n- Mode otomatis\n- Spot mode (Plasmacluster 100.000 ion/cm³)\n- Mengurangi listrik statis\n- Tampilan kualitas udara\n- Remote control",
+  "specs": [
+    {
+      "label": "Luas Ruangan",
+      "value": "Hingga 62 m²"
+    },
+    {
+      "label": "Aliran Udara (maks)",
+      "value": "480 m³/jam"
+    },
+    {
+      "label": "Plasmacluster",
+      "value": "25.000 ion/cm³"
+    },
+    {
+      "label": "Filter",
+      "value": "HEPA + honeycomb deodorizer"
+    },
+    {
+      "label": "Umur Filter",
+      "value": "2 tahun"
+    },
+    {
+      "label": "Daya",
+      "value": "28 - 48 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "41,6 x 29,1 x 72,8 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "10,6 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa"
+    }
+  ],
+  "wa_message": "",
+  "order": 5404,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Kompresor",
+  "model": "HWD-L131G-BK",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-l131g-bk-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-l131g-bk-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-L131G-BK",
+  "description": "Fitur Utama:\n- Pendingin kompresor (Comprecool)\n- Lampu UV sterilisasi\n- Eco Sensor\n- Low Watt\n- Fast Boil: air panas lebih cepat\n- BPA Free\n- Panel depan kaca",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor (Comprecool)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "78 °C"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "9 - 10 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "400 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "75 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "33 x 36,5 x 105 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "19,3 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Kaca putih / hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5113,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

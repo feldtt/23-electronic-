@@ -10,6 +10,7 @@ export const DEFAULT_GROUP = {
   "mesin-cuci": "Mesin Cuci yang Tersedia",
   tv: "Televisi yang Tersedia",
   freezer: "Freezer",
+  "elektronik-rumah": "Elektronik Rumah",
 };
 
 // Built-in categories that have their own listing page in produk/.
@@ -17,13 +18,18 @@ export const CATEGORY_PAGES = {
   ac: { label: "AC", page: "ac.html" },
   kulkas: { label: "Kulkas", page: "kulkas.html" },
   "mesin-cuci": { label: "Mesin Cuci", page: "mesin-cuci.html" },
-  tv: { label: "TV & Elektronik", page: "tv-dan-elektronik-rumah.html" },
+  tv: { label: "TV & Audio", page: "tv-dan-audio.html" },
   freezer: { label: "Freezer", page: "freezer.html" },
+  "elektronik-rumah": { label: "Elektronik Rumah", page: "elektronik-rumah.html" },
 };
 // File names in produk/ that a product id must never take over.
-export const RESERVED_IDS = new Set(["index", ...Object.values(CATEGORY_PAGES).map((c) => c.page.replace(/\.html$/, ""))]);
+// tv-dan-elektronik-rumah = the old TV page, now a redirect to tv-dan-audio.html.
+export const RESERVED_IDS = new Set(["index", "tv-dan-elektronik-rumah", ...Object.values(CATEGORY_PAGES).map((c) => c.page.replace(/\.html$/, ""))]);
 
 export const FRIDGE_ICON = '<svg width="46" height="52" viewBox="0 0 46 52" fill="none" stroke="#9aa4b0" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="26" height="46" rx="3"/><line x1="10" y1="21" x2="36" y2="21"/><line x1="15" y1="9" x2="15" y2="15"/><line x1="15" y1="26" x2="15" y2="35"/></svg>';
+const DISPENSER_ICON = '<svg width="46" height="52" viewBox="0 0 46 52" fill="none" stroke="#9aa4b0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 3h12l-2 9h-8z"/><rect x="12" y="15" width="22" height="34" rx="3"/><line x1="18" y1="22" x2="21" y2="22"/><line x1="25" y1="22" x2="28" y2="22"/><line x1="17" y1="41" x2="29" y2="41"/></svg>';
+// Placeholder shown on cards and detail pages until the product has a photo.
+export const noPhotoIcon = (category) => (category === "elektronik-rumah" ? DISPENSER_ICON : FRIDGE_ICON);
 
 // Escapes for HTML text/attributes. Braces are escaped too: Astro would otherwise read
 // "{...}" inside a page body as a JS expression.

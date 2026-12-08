@@ -78,7 +78,9 @@
   "wa_message": "",
   "order": 1000,
   "stock": null,
-  "price": 1330000,
+  "cost": 5100000,
+  "price": 5700000,
+  "discount": 0,
   "featured": false,
   "published": true
 }

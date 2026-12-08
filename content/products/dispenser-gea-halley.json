@@ -1,0 +1,48 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser GEA Kompresor",
+  "model": "Halley",
+  "photo": "/assets/uploads/produk-dispenser-gea-halley-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-gea-halley-1.webp"
+  ],
+  "alt": "Dispenser GEA Halley",
+  "description": "Fitur Utama:\n- Pendingin kompresor\n- Pilihan air panas, normal, dingin\n- Tangki stainless steel",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor (R134a)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "190 Watt"
+    },
+    {
+      "label": "Tangki",
+      "value": "Stainless steel"
+    },
+    {
+      "label": "Berat",
+      "value": "± 17 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 5202,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

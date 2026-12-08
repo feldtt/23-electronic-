@@ -1,8 +1,9 @@
 // One detail page per product or series (produk/<id>.html), plus redirect pages for series members.
-import { CATEGORY_PAGES, FRIDGE_ICON, SITE_URL, defaultMessage, esc, formatPrice, requireTitle, soldOut } from "./common.mjs";
+import { CATEGORY_PAGES, SITE_URL, noPhotoIcon, defaultMessage, esc, formatPrice, requireTitle, soldOut } from "./common.mjs";
 import { allSoldOut, buildEntities, entityByOrder } from "./entities.mjs";
 import { isLiterLabels, shortLabels } from "./labels.mjs";
 import { WA_PATH, card } from "./cards.mjs";
+import { installInfo } from "./pasang.mjs";
 
 // Up to 4 other entities that share at least one sub-category, sold-out ones left out.
 function relatedEntities(e, entities) {
@@ -19,7 +20,8 @@ function relatedEntities(e, entities) {
 }
 
 // The parts of a detail page that change when another variant is picked.
-function view(p, isSeries = false) {
+// pasang = content/pasang-ac.json: AC pages show the install price for that size and type.
+function view(p, isSeries = false, pasang = null) {
   const title = requireTitle(p);
   const model = String(p.model ?? "").trim();
   const sub = isSeries ? model : [model, String(p.variant ?? "").trim()].filter(Boolean).join(" · ");
@@ -30,7 +32,7 @@ function view(p, isSeries = false) {
   const gallery = p.photos.length
     ? `<div class="pd-main"><img id="pdMain" fetchpriority="high" src="${esc(p.photos[0])}" alt="${esc(p.alt || title)}"></div>
           ${p.photos.length > 1 ? `<div class="pd-thumbs">${p.photos.map((src, i) => `<button type="button" class="pd-thumb${i === 0 ? " on" : ""}" data-src="${esc(src)}" aria-label="Foto ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`
-    : `<div class="pd-main pd-noimg">${FRIDGE_ICON}</div>`;
+    : `<div class="pd-main pd-noimg">${noPhotoIcon(p.category)}</div>`;
 
   // No price yet: same wording as the cards, set as plain text (not link-styled).
   const priceBlock = price && p.listPrice
@@ -81,13 +83,14 @@ function view(p, isSeries = false) {
     id: p.id, title, model, sub, price, description, gallery,
     priceHtml: `${priceBlock}\n          ${stockBlock}`,
     specs, desc, msg: defaultMessage(p), warranty, cta,
+    install: p.category === "ac" ? installInfo(p, pasang) : null,
   };
 }
 
-function renderDetailPage(e, entities) {
+function renderDetailPage(e, entities, pasang) {
   const isSeries = !!e.series;
   const p = e.lead;
-  const v = view(p, isSeries);
+  const v = view(p, isSeries, pasang);
   const title = v.title;
   const crumbTitle = v.title;
   const href = `${e.id}.html`;
@@ -123,8 +126,8 @@ function renderDetailPage(e, entities) {
 
   const data = isSeries
     ? JSON.stringify(Object.fromEntries(e.members.map((m) => {
-        const mv = view(m, true);
-        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, priceText: mv.price || "Cek harga via WA", specs: mv.specs, desc: mv.desc, msg: mv.msg, warranty: mv.warranty, cta: mv.cta }];
+        const mv = view(m, true, pasang);
+        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, priceText: mv.price || "Cek harga via WA", specs: mv.specs, desc: mv.desc, msg: mv.msg, warranty: mv.warranty, cta: mv.cta, install: mv.install }];
       }))).replace(/</g, "\\u003c")
     : "";
   const seriesScript = isSeries ? `
@@ -142,8 +145,9 @@ function renderDetailPage(e, entities) {
         document.getElementById('pdSpecs').innerHTML = v.specs;
         document.getElementById('pdDesc').innerHTML = v.desc;
         document.getElementById('pdWarranty').textContent = v.warranty ? 'Garansi ' + v.warranty : 'Garansi resmi pabrik';
+        if (v.install) { document.getElementById('pdInstallPrice').textContent = v.install.price; document.getElementById('pdInstallNote').textContent = v.install.note; }
         var btn = document.querySelector('.pd-vbtn[data-id="' + id + '"]');
-        window.__pd.set({ msg: v.msg, product: v.title, cta: v.cta, price: v.priceText, variant: btn ? btn.dataset.label : '' });
+        window.__pd.set({ msg: v.msg, product: v.title, cta: v.cta, price: v.priceText, variant: btn ? btn.dataset.label : '', install: v.install ? v.install.price : '' });
         document.title = v.title + (btn ? ' ' + btn.dataset.label : '') + ' — 23 Electronic';
         document.querySelectorAll('.pd-vbtn').forEach(function (b) { var on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         if (fromClick && history.replaceState) history.replaceState(null, '', '#' + id);
@@ -199,7 +203,7 @@ function renderDetailPage(e, entities) {
           </div>${p.category === "ac" ? `
           <label class="pd-opt">
             <input type="checkbox" id="pdInstall" checked>
-            <span><b>Termasuk jasa pasang</b><small>Jasa pasang, vakum, pipa + kabel + selang 3 m, bracket outdoor. Biaya dikonfirmasi admin.</small></span>
+            <span><b>Termasuk jasa pasang <em class="pd-opt-price" id="pdInstallPrice">${esc(v.install.price)}</em></b><small id="pdInstallNote">${esc(v.install.note)}</small></span>
           </label>` : ""}
           <a href="#" id="pdWa" class="btn btn-wa pd-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg><span id="pdWaLabel">${esc(v.cta)}</span></a>
           <p class="pd-note">Harga dan stok final dikonfirmasi admin via WhatsApp.</p>${p.category === "ac" ? `
@@ -251,10 +255,11 @@ ${related.length ? `
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\\+\\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;
@@ -313,11 +318,11 @@ function renderRedirectPage(p, seriesId) {
 
 // [{ id, html }]: one page per single product and per series, plus a redirect page
 // for every product that belongs to a series.
-export function renderDetailPages(products) {
+export function renderDetailPages(products, pasang = null) {
   const entities = buildEntities(products);
   const pages = [];
   for (const e of entities) {
-    pages.push({ id: e.id, html: renderDetailPage(e, entities) });
+    pages.push({ id: e.id, html: renderDetailPage(e, entities, pasang) });
     if (e.series) for (const m of e.members) pages.push({ id: m.id, html: renderRedirectPage(m, e.id) });
   }
   return pages;

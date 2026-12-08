@@ -1,5 +1,5 @@
 // Product cards (category pages, home, related products) and the header search index.
-import { FRIDGE_ICON, defaultMessage, esc, formatPrice, pkValue } from "./common.mjs";
+import { noPhotoIcon, defaultMessage, esc, formatPrice, pkValue } from "./common.mjs";
 import { allSoldOut, brandOf, buildEntities, entityByOrder, entityTitle, maxPrice, minPrice } from "./entities.mjs";
 import { isSizeGroup, kgLabel, literBand, literOf, pkLabel, shortLabels, tvRes, tvSize } from "./labels.mjs";
 
@@ -19,7 +19,7 @@ export function card(e, prefix = "", first = false) {
     : anyOff ? '<span class="card-badge red">Ada diskon</span>' : "";
   const img = photo
     ? `<a class="card-img has-photo" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}<img src="${esc(photo)}" alt="${esc(p.alt || title)}" ${first ? "" : 'loading="lazy"'}></a>`
-    : `<a class="card-img" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}${FRIDGE_ICON}</a>`;
+    : `<a class="card-img" href="${esc(href)}" tabindex="-1" aria-hidden="true">${badge}${noPhotoIcon(e.category)}</a>`;
   let priceText;
   let meta;
   let metaHtml = null;
@@ -82,7 +82,7 @@ export function buildSearchIndex(products) {
         const n = pkValue(raw);
         return n === 99 ? null : n;
       }).filter((n) => n !== null))],
-      s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
+      s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", o: formatPrice(m.listPrice) ?? "", id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
       p: !lo ? "" : lo === hi ? formatPrice(lo) : `${formatPrice(lo)} - ${formatPrice(hi).replace(/^Rp /, "")}`,
       // o = normal price before the discount (single products only), f = "Produk pilihan" in the search panel.
       o: !e.series && e.lead.listPrice ? formatPrice(e.lead.listPrice) : undefined,

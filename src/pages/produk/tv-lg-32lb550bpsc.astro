@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-lg-32lb550bpsc.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-lg-32lb550bpsc-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"LG 32 Inch Digital TV","mpn":"32LB550BPSC","description":"LG 32LB550BPSC adalah Digital TV LED 32 inci dengan desain Seamless tanpa sambungan frame di depan, tuner digital DVB-T2, dan speaker down firing 20 W.\n\nFitur Utama:\n- Desain Seamless yang bersih dan minimalis dengan Geometric Back Cover yang kokoh\n- Panel Direct LED dengan Dynamic Color dan refresh rate 60 Hz Native\n- Resolution Upscaler dan 4 mode gambar (Standard, Dynamic, Soft, User)\n- Speaker 2.0 channel 20 W down firing dengan 5 mode suara (Standard, Movie, Music, Clear Voice, User)\n- Tuner digital DVB-T2 (RF In)\n- 2 port HDMI, 2 port USB, dan headphone jack / audio output di samping","image":["http://localhost:4321/assets/uploads/produk-tv-lg-32lb550bpsc-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"LG 32 Inch Digital TV","mpn":"32LB550BPSC","description":"LG 32LB550BPSC adalah Digital TV LED 32 inci dengan desain Seamless tanpa sambungan frame di depan, tuner digital DVB-T2, dan speaker down firing 20 W.\n\nFitur Utama:\n- Desain Seamless yang bersih dan minimalis dengan Geometric Back Cover yang kokoh\n- Panel Direct LED dengan Dynamic Color dan refresh rate 60 Hz Native\n- Resolution Upscaler dan 4 mode gambar (Standard, Dynamic, Soft, User)\n- Speaker 2.0 channel 20 W down firing dengan 5 mode suara (Standard, Movie, Music, Clear Voice, User)\n- Tuner digital DVB-T2 (RF In)\n- 2 port HDMI, 2 port USB, dan headphone jack / audio output di samping","image":["http://localhost:4321/assets/uploads/produk-tv-lg-32lb550bpsc-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>LG 32 Inch Digital TV</strong>
     </div>
   </div>
@@ -157,10 +157,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

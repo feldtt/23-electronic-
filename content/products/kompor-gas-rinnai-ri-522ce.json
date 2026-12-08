@@ -1,0 +1,72 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Kompor Gas"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Kompor Gas Rinnai 2 Tungku Ceflon",
+  "model": "RI-522CE",
+  "photo": "/assets/uploads/produk-kompor-gas-rinnai-ri-522ce-1.webp",
+  "photos": [
+    "/assets/uploads/produk-kompor-gas-rinnai-ri-522ce-1.webp"
+  ],
+  "alt": "Kompor Gas Rinnai 2 Tungku Ceflon RI-522CE",
+  "description": "Fitur Utama:\n- Top plate Ceflon warna abu-abu gelap\n- Kepala tungku kuningan (hot forging)\n- Api ekonomis\n- 2 posisi api pada knob (api ekonomis dan api kecil)\n- Child lock safety",
+  "specs": [
+    {
+      "label": "Jumlah Tungku",
+      "value": "2"
+    },
+    {
+      "label": "Top Plate",
+      "value": "Ceflon"
+    },
+    {
+      "label": "Kepala Tungku",
+      "value": "Kuningan"
+    },
+    {
+      "label": "Jenis Api",
+      "value": "Api ekonomis"
+    },
+    {
+      "label": "Konsumsi Gas",
+      "value": "2,9 kW"
+    },
+    {
+      "label": "Sumber Energi",
+      "value": "LPG tekanan rendah"
+    },
+    {
+      "label": "Tatakan Kuali",
+      "value": "Plat baja enamel (4 kaki)"
+    },
+    {
+      "label": "Keamanan",
+      "value": "Child lock"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "70,2 x 39,6 x 14,9 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "3,8 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Grey metallic"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa + 5 Tahun Katup Gas + 5 Tahun Tungku"
+    }
+  ],
+  "wa_message": "",
+  "order": 5504,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

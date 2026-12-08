@@ -41,7 +41,8 @@
         <div class="nav-dd" id="ddKulkas"><a href="${base}produk/kulkas.html"${isCat('kulkas')}>Kulkas <span class="dd-caret">&#9662;</span></a><div class="dd-panel" id="ddKulkasPanel"></div></div>
         <a href="${base}produk/freezer.html"${isCat('freezer')}>Freezer</a>
         <a href="${base}produk/mesin-cuci.html"${isCat('mesin-cuci')}>Mesin Cuci</a>
-        <a href="${base}produk/tv-dan-elektronik-rumah.html"${isCat('tv-dan-elektronik-rumah')}>TV &amp; Elektronik</a>
+        <a href="${base}produk/tv-dan-audio.html"${isCat('tv-dan-audio')}>TV &amp; Audio</a>
+        <a href="${base}produk/elektronik-rumah.html"${isCat('elektronik-rumah')}>Elektronik Rumah</a>
         <a href="${base}jasa-service/index.html" class="${isActive('jasa')}">Jasa Service</a>
         <a href="${base}area-layanan/index.html" class="${isActive('area')}">Area Layanan</a>
         <a href="${base}promo/index.html" class="${isActive('promo')}">Promo</a>
@@ -53,15 +54,24 @@
   `;
 
   // ===== CTA strip =====
+  // Last thing a visitor sees after scrolling past everything: on service pages a booking nudge, everywhere
+  // else a "didn't find it?" catch for people who scrolled without seeing their product.
+  const ctaService = page.active === 'jasa';
+  const ctaMsg = ctaService
+    ? `Halo 23 Electronic, saya mau booking service AC. Keluhan: [..]. Jumlah unit: [..]. Lokasi: [..]. [src:${sourcePage}]`
+    : `Halo 23 Electronic, saya cari [nama / merek / tipe barang] tapi belum ketemu di website. Bisa dibantu cek stok dan harganya? [src:${sourcePage}]`;
+  const ctaCopy = ctaService
+    ? { h: 'Mau Booking Service AC?', p: 'Ceritakan keluhan AC, jumlah unit, dan lokasi Anda. Admin bantu atur jadwal teknisi dan jelaskan biayanya di awal, tanpa biaya kejutan.', btn: 'Booking via WhatsApp' }
+    : { h: 'Belum Menemukan Barang yang Dicari?', p: 'Tidak semua stok sempat kami pajang di website. Kirim nama, merek, atau tipe barangnya, admin bantu cek stok dan harga terbaiknya. Datang langsung juga boleh, buka 08.00–21.00.', btn: 'Tanya Admin via WhatsApp' };
   const cta = `
     <section class="cta-strip">
       <div class="container">
-        <h2>Tanya Stok, Harga, atau Booking Service Sekarang</h2>
-        <p>Admin balas via WhatsApp untuk produk &amp; jasa. Datang langsung juga boleh — buka 08.00–21.00.</p>
+        <h2>${ctaCopy.h}</h2>
+        <p>${ctaCopy.p}</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="${waLink}" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/${waNumber}?text=${encodeURIComponent(ctaMsg)}" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
-            Chat WhatsApp Sekarang
+            ${ctaCopy.btn}
           </a>
           <a href="${mapsLink}" class="btn btn-secondary" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
         </div>
@@ -100,7 +110,8 @@
               <li><a href="${base}produk/kulkas.html">Kulkas</a></li>
               <li><a href="${base}produk/freezer.html">Freezer</a></li>
               <li><a href="${base}produk/mesin-cuci.html">Mesin Cuci</a></li>
-              <li><a href="${base}produk/tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a></li>
+              <li><a href="${base}produk/tv-dan-audio.html">TV &amp; Audio</a></li>
+              <li><a href="${base}produk/elektronik-rumah.html">Elektronik Rumah</a></li>
               <li><a href="${base}produk/index.html">Semua Produk</a></li>
             </ul>
           </div>
@@ -112,8 +123,6 @@
               <li><a href="${base}jasa-service/pasang-ac-ciputat.html">Pasang AC</a></li>
               <li><a href="${base}jasa-service/isi-freon-ac-ciputat.html">Isi Freon AC</a></li>
               <li><a href="${base}jasa-service/bongkar-pasang-ac-ciputat.html">Bongkar Pasang AC</a></li>
-              <li><a href="${base}jasa-service/service-kulkas-ciputat.html">Service Kulkas</a></li>
-              <li><a href="${base}jasa-service/service-mesin-cuci-ciputat.html">Service Mesin Cuci</a></li>
               <li><a href="${base}jasa-service/index.html">Semua Layanan</a></li>
             </ul>
           </div>

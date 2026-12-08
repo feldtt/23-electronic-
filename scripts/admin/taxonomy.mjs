@@ -4,7 +4,7 @@ import { fail } from "./http.mjs";
 import { taxonomyFile } from "./paths.mjs";
 import { groupList, listProducts, rewriteProducts, slugify } from "./products.mjs";
 
-export const BUILTIN_CATS = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
+export const BUILTIN_CATS = ["ac", "kulkas", "mesin-cuci", "tv", "freezer", "elektronik-rumah"];
 const writeTaxonomy = (t) => writeFileSync(taxonomyFile, JSON.stringify(t, null, 2) + "\n");
 
 export function readTaxonomy() {

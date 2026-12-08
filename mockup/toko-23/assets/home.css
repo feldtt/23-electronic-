@@ -153,8 +153,11 @@ body.v2 .pgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))
 /* =====================================================================
    BRANDS, STORE, REVIEWS, SERVICE, FAQ, AREA
    ===================================================================== */
-body.v2 .brand-row { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-body.v2 .brand-row li { display: grid; place-items: center; min-height: 52px; border: 1px solid var(--line); border-radius: 10px; font-weight: 800; font-size: 15px; color: var(--ink); }
+/* At most 5 brands, generated from the catalogue (<!--BRANDS:all:li-->); each opens the search for that brand. */
+body.v2 .brand-row { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+body.v2 .brand-row li { display: grid; min-height: 52px; }
+body.v2 .brand-row a { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+body.v2 .brand-row a:hover { border-color: var(--navy); color: var(--navy); background: #f5f7fc; }
 
 body.v2 .store-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 body.v2 .store img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 35%; border-radius: 10px; margin-top: 14px; }
@@ -181,7 +184,7 @@ body.v2 .faq-area .mk-head { margin-bottom: 8px; }
 body.v2 .faq-item { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; }
 body.v2 .faq-item:last-of-type { border-bottom: 0; }
 body.v2 .faq-item summary { padding: 14px 36px 14px 0; font-size: 14.5px; }
-body.v2 .faq-item summary::after { right: 4px; color: var(--navy); }
+body.v2 .faq-item summary::before, body.v2 .faq-item summary::after { right: 4px; background: var(--navy); }
 body.v2 .faq-item p { padding: 0 0 14px; color: var(--ink-2); font-size: 14px; }
 body.v2 .area-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
 body.v2 .area-row li { padding: 6px 12px; border-radius: 999px; background: var(--page); font-size: 13.5px; font-weight: 600; }
@@ -204,7 +207,7 @@ body.v2 .area-row li { padding: 6px 12px; border-radius: 999px; background: var(
   body.v2 .assure { grid-template-columns: 1fr 1fr; }
   body.v2 .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body.v2 .store-review, body.v2 .faq-area { grid-template-columns: 1fr; }
-  body.v2 .brand-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.v2 .brand-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   body.v2 .svc-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -229,5 +232,8 @@ body.v2 .area-row li { padding: 6px 12px; border-radius: 999px; background: var(
   body.v2 .assure svg { width: 24px; height: 24px; }
   body.v2 .assure strong { font-size: 13.5px; }
   body.v2 .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  body.v2 .brand-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 5 brands: 3 on the first row, 2 wider ones on the second, no gap left over */
+  body.v2 .brand-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body.v2 .brand-row li { grid-column: span 2; }
+  body.v2 .brand-row li:nth-child(4):nth-last-child(2), body.v2 .brand-row li:nth-child(5):last-child { grid-column: span 3; }
 }

@@ -28,7 +28,8 @@ collections:
       - { label: "AC", field: category, pattern: "^ac$" }
       - { label: "Kulkas", field: category, pattern: "^kulkas$" }
       - { label: "Mesin Cuci", field: category, pattern: "^mesin-cuci$" }
-      - { label: "TV & Elektronik", field: category, pattern: "^tv$" }
+      - { label: "TV & Audio", field: category, pattern: "^tv$" }
+      - { label: "Elektronik Rumah", field: category, pattern: "^elektronik-rumah$" }
       - { label: "Belum ada foto", field: photo, pattern: "^$" }
       - { label: "Disembunyikan", field: published, pattern: false }
     view_groups:
@@ -43,7 +44,9 @@ collections:
           - { label: AC, value: ac }
           - { label: Kulkas, value: kulkas }
           - { label: Mesin Cuci, value: mesin-cuci }
-          - { label: TV & Elektronik Rumah, value: tv }
+          - { label: TV & Audio, value: tv }
+          - { label: Freezer, value: freezer }
+          - { label: Elektronik Rumah, value: elektronik-rumah }
       - label: Jenis / Sub-kategori
         name: group
         widget: string

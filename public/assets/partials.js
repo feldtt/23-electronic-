@@ -13,7 +13,7 @@
   const telLink = 'tel:+628111523239';
 
   // On a category page (AC, Kulkas, ...) highlight that category, not "Semua Produk"
-  const catMatch = location.pathname.match(/\/produk\/(ac|kulkas|freezer|mesin-cuci|tv-dan-elektronik-rumah)(\.html)?\/?$/);
+  const catMatch = location.pathname.match(/\/produk\/(ac|kulkas|freezer|mesin-cuci|tv-dan-audio|elektronik-rumah)(\.html)?\/?$/);
   const cat = catMatch ? catMatch[1] : '';
   const isActive = (k) => (k === 'produk' && cat) ? '' : (page.active === k ? ' active' : '');
   const isCat = (c) => cat === c ? ' class="active"' : '';
@@ -33,10 +33,11 @@
     ['Kulkas', `${base}produk/kulkas.html`, [['Kulkas 1 Pintu', q('kulkas', 'Kulkas 1 Pintu')], ['Kulkas 2 Pintu', q('kulkas', 'Kulkas 2 Pintu')], ['Showcase', q('kulkas showcase')]]],
     ['Freezer', `${base}produk/freezer.html`, [['Chest Freezer 1 Pintu', q('freezer', 'Chest Freezer 1 Pintu')], ['Chest Freezer 2 Pintu', q('freezer', 'Chest Freezer 2 Pintu')]]],
     ['Mesin Cuci', `${base}produk/mesin-cuci.html`, [['1 Tabung (Top Loading)', q('mesin cuci', 'Top Loading')], ['2 Tabung (Twin Tube)', q('mesin cuci', 'Twin Tube')]]],
-    ['TV & Elektronik', `${base}produk/tv-dan-elektronik-rumah.html`, [['Smart TV', q('tv', 'Smart TV')], ['Google TV', q('tv', 'Google TV')], ['Digital TV', q('tv', 'Digital TV')]]],
+    ['TV & Audio', `${base}produk/tv-dan-audio.html`, [['Smart TV', q('tv', 'Smart TV')], ['Google TV', q('tv', 'Google TV')], ['Digital TV', q('tv', 'Digital TV')]]],
+    ['Elektronik Rumah', `${base}produk/elektronik-rumah.html`, [['Dispenser Galon Bawah', q('dispenser', 'Dispenser Galon Bawah')], ['Dispenser Duo Galon', q('dispenser', 'Dispenser Duo Galon')], ['Air Cooler', q('air cooler', 'Air Cooler')], ['Air Purifier', q('air purifier', 'Air Purifier')], ['Kompor Gas', q('kompor', 'Kompor Gas')]]], // add a Speaker link to TV & Audio once speakers exist (the e2e test opens every link)
   ];
   // Category codes (same order as CAT_COLS) and the colour icons of the phone category sheet rail.
-  const CAT_KEYS = ['ac', 'kulkas', 'freezer', 'mesin-cuci', 'tv'];
+  const CAT_KEYS = ['ac', 'kulkas', 'freezer', 'mesin-cuci', 'tv', 'elektronik-rumah'];
   const bigIco = (d) => `<svg class="msr-ic" width="38" height="38" viewBox="0 0 40 40" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const CAT_ICONS = {
     ac: bigIco('<rect x="4" y="9" width="32" height="13" rx="3.5" fill="#e3effa" stroke="#1d5fa8"/><path d="M8 18h24" stroke="#1d5fa8"/><circle cx="31" cy="13.5" r="1.3" fill="#d63d1e" stroke="none"/><path d="M13 27c-1 2 1 3 0 5M20 27c-1 2 1 3 0 5M27 27c-1 2 1 3 0 5" stroke="#5aa7e6"/>'),
@@ -44,6 +45,7 @@
     freezer: bigIco('<rect x="4" y="15" width="32" height="18" rx="3" fill="#e3effa" stroke="#1d5fa8"/><path d="M4 20h32" stroke="#1d5fa8"/><path d="M16 17.5h8" stroke="#1d5fa8"/><path d="M20 5v7M17 6.5l6 4M23 6.5l-6 4" stroke="#5aa7e6"/>'),
     'mesin-cuci': bigIco('<rect x="7" y="4" width="26" height="32" rx="3.5" fill="#e3effa" stroke="#1d5fa8"/><path d="M7 11h26" stroke="#1d5fa8"/><circle cx="20" cy="23" r="7.5" fill="#fff" stroke="#1d5fa8"/><path d="M15.5 24.5c2-1.5 3.5 1.5 5.5 0s3-1 3.5-.5" stroke="#5aa7e6"/><circle cx="12" cy="7.5" r="1.3" fill="#d63d1e" stroke="none"/>'),
     tv: bigIco('<rect x="3" y="7" width="34" height="22" rx="3" fill="#e3effa" stroke="#1d5fa8"/><rect x="7" y="11" width="26" height="14" rx="1.5" fill="#fff" stroke="#5aa7e6"/><path d="M14 34h12M20 29v5" stroke="#1d5fa8"/>'),
+    'elektronik-rumah': bigIco('<rect x="12" y="14" width="16" height="22" rx="3" fill="#e3effa" stroke="#1d5fa8"/><path d="M15 3.5h10l-1.5 7h-7z" fill="#cfe6fa" stroke="#5aa7e6"/><path d="M17 10.5h6v3.5h-6z" stroke="#1d5fa8"/><path d="M16.5 20h3M20.5 20h3" stroke="#1d5fa8"/><circle cx="18" cy="20" r="1.2" fill="#5aa7e6" stroke="none"/><circle cx="22" cy="20" r="1.2" fill="#d63d1e" stroke="none"/><path d="M16 30h8" stroke="#1d5fa8"/>'),
     more: bigIco('<rect x="6" y="6" width="12" height="12" rx="3" fill="#e3effa" stroke="#1d5fa8"/><rect x="22" y="6" width="12" height="12" rx="3" fill="#fde7e1" stroke="#d63d1e"/><rect x="6" y="22" width="12" height="12" rx="3" fill="#fde7e1" stroke="#d63d1e"/><rect x="22" y="22" width="12" height="12" rx="3" fill="#e3effa" stroke="#1d5fa8"/>'),
   };
   const ico = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -151,7 +153,8 @@
         <div class="nav-dd" id="ddKulkas"><a href="${base}produk/kulkas.html"${isCat('kulkas')}>Kulkas <span class="dd-caret">&#9662;</span></a><div class="dd-panel" id="ddKulkasPanel"></div></div>
         <a href="${base}produk/freezer.html"${isCat('freezer')}>Freezer</a>
         <a href="${base}produk/mesin-cuci.html"${isCat('mesin-cuci')}>Mesin Cuci</a>
-        <a href="${base}produk/tv-dan-elektronik-rumah.html"${isCat('tv-dan-elektronik-rumah')}>TV &amp; Elektronik</a>
+        <a href="${base}produk/tv-dan-audio.html"${isCat('tv-dan-audio')}>TV &amp; Audio</a>
+        <a href="${base}produk/elektronik-rumah.html"${isCat('elektronik-rumah')}>Elektronik Rumah</a>
         <a href="${base}jasa-service/index.html" class="${isActive('jasa')}">Jasa Service</a>
         <a href="${base}area-layanan/index.html" class="${isActive('area')}">Area Layanan</a>
         <a href="${base}promo/index.html" class="${isActive('promo')}">Promo</a>
@@ -163,15 +166,24 @@
   `;
 
   // ===== CTA strip =====
+  // Last thing a visitor sees after scrolling past everything: on service pages a booking nudge, everywhere
+  // else a "didn't find it?" catch for people who scrolled without seeing their product.
+  const ctaService = page.active === 'jasa';
+  const ctaMsg = ctaService
+    ? `Halo 23 Electronic, saya mau booking service AC. Keluhan: [..]. Jumlah unit: [..]. Lokasi: [..]. [src:${sourcePage}]`
+    : `Halo 23 Electronic, saya cari [nama / merek / tipe barang] tapi belum ketemu di website. Bisa dibantu cek stok dan harganya? [src:${sourcePage}]`;
+  const ctaCopy = ctaService
+    ? { h: 'Mau Booking Service AC?', p: 'Ceritakan keluhan AC, jumlah unit, dan lokasi Anda. Admin bantu atur jadwal teknisi dan jelaskan biayanya di awal, tanpa biaya kejutan.', btn: 'Booking via WhatsApp' }
+    : { h: 'Belum Menemukan Barang yang Dicari?', p: 'Tidak semua stok sempat kami pajang di website. Kirim nama, merek, atau tipe barangnya, admin bantu cek stok dan harga terbaiknya. Datang langsung juga boleh, buka 08.00–21.00.', btn: 'Tanya Admin via WhatsApp' };
   const cta = `
     <section class="cta-strip">
       <div class="container">
-        <h2>Tanya Stok, Harga, atau Booking Service Sekarang</h2>
-        <p>Admin balas via WhatsApp untuk produk &amp; jasa. Datang langsung juga boleh — buka 08.00–21.00.</p>
+        <h2>${ctaCopy.h}</h2>
+        <p>${ctaCopy.p}</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="${waLink}" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/${waNumber}?text=${encodeURIComponent(ctaMsg)}" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-1 1.1c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.5-1.6-.7-.6-1.2-1.4-1.6-2.2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-1-2.2c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.2-.7.4-.9.9-1.4 2.1-1.4 3.3.1 1.5.7 3 1.6 4.2 1.7 2.4 3.9 4.2 6.5 5.2.7.3 1.3.5 2 .6.7.1 1.3.1 2 0 .8-.1 1.6-.7 2.1-1.4.3-.4.4-.9.5-1.4v-.6c0-.1-.2-.2-.5-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
-            Chat WhatsApp Sekarang
+            ${ctaCopy.btn}
           </a>
           <a href="${mapsLink}" class="btn btn-secondary" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
         </div>
@@ -210,7 +222,8 @@
               <li><a href="${base}produk/kulkas.html">Kulkas</a></li>
               <li><a href="${base}produk/freezer.html">Freezer</a></li>
               <li><a href="${base}produk/mesin-cuci.html">Mesin Cuci</a></li>
-              <li><a href="${base}produk/tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a></li>
+              <li><a href="${base}produk/tv-dan-audio.html">TV &amp; Audio</a></li>
+              <li><a href="${base}produk/elektronik-rumah.html">Elektronik Rumah</a></li>
               <li><a href="${base}produk/index.html">Semua Produk</a></li>
             </ul>
           </div>
@@ -222,8 +235,6 @@
               <li><a href="${base}jasa-service/pasang-ac-ciputat.html">Pasang AC</a></li>
               <li><a href="${base}jasa-service/isi-freon-ac-ciputat.html">Isi Freon AC</a></li>
               <li><a href="${base}jasa-service/bongkar-pasang-ac-ciputat.html">Bongkar Pasang AC</a></li>
-              <li><a href="${base}jasa-service/service-kulkas-ciputat.html">Service Kulkas</a></li>
-              <li><a href="${base}jasa-service/service-mesin-cuci-ciputat.html">Service Mesin Cuci</a></li>
               <li><a href="${base}jasa-service/index.html">Semua Layanan</a></li>
             </ul>
           </div>
@@ -526,8 +537,8 @@
     let items = [];
     let active = -1;
     const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['chest freezer', 'freezer'], ['freezer box', 'freezer'], ['box freezer', 'freezer'], ['kulkas', 'kulkas'], ['freezer', 'freezer'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv']];
-    const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV', freezer: 'Freezer' };
+    const CATS = [['air conditioner', 'ac'], ['mesin cuci', 'mesin-cuci'], ['lemari es', 'kulkas'], ['televisi', 'tv'], ['chest freezer', 'freezer'], ['freezer box', 'freezer'], ['box freezer', 'freezer'], ['kulkas', 'kulkas'], ['freezer', 'freezer'], ['washer', 'mesin-cuci'], ['ac', 'ac'], ['tv', 'tv'], ['elektronik rumah', 'elektronik-rumah']];
+    const CAT_LABEL = { ac: 'AC', kulkas: 'Kulkas', 'mesin-cuci': 'Mesin Cuci', tv: 'TV', freezer: 'Freezer', 'elektronik-rumah': 'Elektronik Rumah' };
     const pkNum = (raw) => {
       const m = String(raw).replace(',', '.').match(/(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/);
       if (!m) return null;
@@ -568,15 +579,23 @@
       return out;
     };
 
+    // Same card as the category pages (scripts/render/cards.mjs), discount included: struck-through normal
+    // price (o) above the price and a red badge ("Hemat Rp X", or "Ada diskon" on a series).
     const card = (x, pk) => {
       const chips = (x.s || []).map((m) => {
         const hit = pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01;
-        return { hit, html: `<a class="cv-chip${hit ? ' on' : ''}" href="${esc(`${x.u}#${m.id}`)}" title="Lihat ${esc(m.v)}" data-model="${esc(m.mo || '')}" data-photo="${esc(m.ph || '')}" data-price="${esc(m.p || 'Cek harga via WA')}">${esc(m.l || m.v)}</a>` };
+        return { hit, html: `<a class="cv-chip${hit ? ' on' : ''}" href="${esc(`${x.u}#${m.id}`)}" title="Lihat ${esc(m.v)}" data-model="${esc(m.mo || '')}" data-photo="${esc(m.ph || '')}" data-price="${esc(m.p || 'Cek harga via WA')}" data-old="${esc(m.o || '')}">${esc(m.l || m.v)}</a>` };
       });
       const hit = (x.s || []).find((m) => pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01);
       const price = hit ? hit.p : x.p;
+      const old = x.s ? (hit ? hit.o : '') : x.o;
+      const anyOff = x.s ? x.s.some((m) => m.o) : !!x.o;
+      const num = (s) => Number(String(s || '').replace(/\D/g, '')) || 0;
+      const save = !x.s && x.o ? num(x.o) - num(x.p) : 0;
+      const badge = x.s ? (anyOff ? '<span class="card-badge red">Ada diskon</span>' : '') : save > 0 ? `<span class="card-badge red">Hemat Rp ${String(save).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</span>` : '';
       const model = x.s ? ((hit || x.s[0]).mo || '') : (x.m || '');
-      return `<div class="card"><a class="card-img${x.i ? ' has-photo' : ''}" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}" tabindex="-1" aria-hidden="true">${x.i ? `<img src="${esc(x.i)}" alt="" loading="lazy">` : ''}</a><div class="card-body"><h3><a class="card-title" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}">${esc(x.t)}</a></h3>${model ? `<div class="card-model"><span>${esc(model)}</span></div>` : ''}${chips.length ? `<div class="card-variants">${chips.map((c) => c.html).join('')}</div>` : ''}<div class="price">${esc(price || 'Cek harga via WA')}</div></div></div>`;
+      const id = x.u.split('/').pop().replace(/\.html$/, '');
+      return `<div class="card" data-id="${esc(id)}"><a class="card-img${x.i ? ' has-photo' : ''}" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}" tabindex="-1" aria-hidden="true">${badge}${x.i ? `<img src="${esc(x.i)}" alt="" loading="lazy">` : ''}</a><div class="card-body"><h3><a class="card-title" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}">${esc(x.t)}</a></h3>${model ? `<div class="card-model"><span>${esc(model)}</span></div>` : ''}${chips.length ? `<div class="card-variants">${chips.map((c) => c.html).join('')}</div>` : ''}${anyOff ? `<s class="price-old"${old ? '' : ' hidden'}>${esc(old || '')}</s>` : ''}<div class="price">${esc(price || 'Cek harga via WA')}</div></div></div>`;
     };
     window.__searchCard = card;
 
@@ -603,7 +622,7 @@
       if (chips.length < 5) CAT_COLS.forEach(([t, u]) => { if (!chips.some(([c]) => c.toLowerCase().includes(t.split(' ')[0].toLowerCase()))) chips.push([t, u]); });
       const all = index || [];
       const picks = all.filter((x) => x.f && x.i).slice(0, 8);
-      for (const c of ['ac', 'kulkas', 'freezer', 'mesin-cuci', 'tv']) {
+      for (const c of CAT_KEYS) {
         if (picks.length >= 6) break;
         const x = all.find((y) => y.c === c && y.i && y.p && !picks.includes(y));
         if (x) picks.push(x);
@@ -807,11 +826,11 @@
 
     // Once the search index is loaded: sub-category tiles get a product photo (only sub-categories that really
     // have products), plus size and brand chips. Until then the plain links from CAT_COLS stay.
-    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv' };
+    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv', 'elektronik-rumah': 'elektronik rumah' };
     const LABEL = { 'ac:Standard': 'AC Standard', 'ac:Inverter': 'AC Inverter', 'kulkas:Inverter': 'Kulkas Inverter', 'mesin-cuci:Top Loading': '1 Tabung (Top Loading)', 'mesin-cuci:Twin Tube': '2 Tabung (Twin Tube)', 'mesin-cuci:Inverter': 'Mesin Cuci Inverter' };
     const href = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
     const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
-    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv)\s+/i, '').split(' ')[0];
+    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv|dispenser|air cooler|air purifier|kompor gas|kompor|speaker|soundbar)\s+/i, '').split(' ')[0];
     const tile = (label, link, photo) => `<a class="msp-tile" href="${esc(link)}"><span class="msp-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ''}</span><span>${esc(label)}</span></a>`;
     const chips = (title, list) => (list.length ? `<div class="msp-ct">${title}</div><div class="msp-chips">${list.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>` : '');
     let filled = null;
@@ -825,7 +844,8 @@
         const sizeGroup = (g) => /\bPK$|"$/.test(g);
         const groups = [...count].filter(([g, n]) => !sizeGroup(g) && n >= 2).map(([g]) => g);
         const photo = (g) => { const inG = list.filter((x) => x.i && (x.g || []).includes(g)); return ((inG.find((x) => x.f) || inG[0]) || {}).i; };
-        let html = groups.map((g) => tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), photo(g))).join('');
+        // no product photo yet in that sub-category: the category icon instead of an empty box
+        let html = groups.map((g) => { const ph = photo(g); return ph ? tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), ph) : `<a class="msp-tile" href="${esc(href(WORD[c], g))}"><span class="msp-img msp-calc">${CAT_ICONS[c] || ''}</span><span>${esc(LABEL[`${c}:${g}`] || g)}</span></a>`; }).join('');
         if (c === 'ac') html += `<a class="msp-tile" href="${base}kalkulator-pk.html"><span class="msp-img msp-calc">${CAT_ICONS.ac}</span><span>Kalkulator PK</span></a>`;
         tiles.innerHTML = html;
         const sizes = c === 'ac'
@@ -895,4 +915,42 @@
   window.__waLink = waLink;
   window.__mapsLink = mapsLink;
   window.__telLink = telLink;
+
+  // FAQ items (<details class="faq-item">, home, faq.html, service pages): open and close with a short
+  // height slide instead of jumping. The answer fades in; "+" turns into "−" in CSS. A click during the
+  // animation turns it around from where it is. Reduced motion: the plain instant toggle.
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const EASE = 'cubic-bezier(.2, .8, .2, 1)';
+    const ms = (px) => Math.min(380, Math.max(220, px * 1.4)); // longer answers take a little longer
+    document.addEventListener('click', (e) => {
+      const summary = e.target.closest('.faq-item > summary');
+      if (!summary || reduce.matches) return;
+      const d = summary.parentElement;
+      if (!d.animate) return;
+      e.preventDefault();
+      const start = d.getBoundingClientRect().height; // where it is now, also mid-animation
+      if (d._anim) { d._anim.onfinish = null; d._anim.cancel(); }
+      const closing = d.open && !d.classList.contains('is-closing');
+      let end;
+      if (closing) {
+        d.classList.add('is-closing');
+        end = summary.getBoundingClientRect().height + (d.offsetHeight - d.clientHeight); // + borders
+      } else {
+        d.classList.remove('is-closing');
+        const wasOpen = d.open;
+        d.open = true;
+        end = d.getBoundingClientRect().height;
+        const p = d.querySelector(':scope > :not(summary)');
+        if (p && !wasOpen) p.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+      }
+      d.style.overflow = 'hidden';
+      const anim = d._anim = d.animate({ height: [`${start}px`, `${end}px`] }, { duration: ms(Math.abs(end - start)), easing: EASE });
+      anim.onfinish = () => {
+        d._anim = null;
+        if (closing) { d.open = false; d.classList.remove('is-closing'); }
+        d.style.overflow = '';
+      };
+    });
+  })();
 })();

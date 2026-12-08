@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-coocaa-43s3u.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-coocaa-43s3u-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Coocaa 43 Inch Smart TV","mpn":"43S3U","description":"Coocaa 43S3U adalah Smart TV LED 43 inci Full HD (1920 x 1080) dengan Coolita 3.0, YouTube, Prime Video, dan Dolby Audio.\n\nFitur Utama:\n- Smart TV dengan OS Coolita 3.0\n- Layar LED Full HD (1920 x 1080), refresh rate 60 Hz\n- Akses YouTube dan Prime Video\n- Dolby Audio\n- Wi-Fi 802.11 b/g/n\n- Chipset AMLT921D","image":["http://localhost:4321/assets/uploads/produk-tv-coocaa-43s3u-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Coocaa 43 Inch Smart TV","mpn":"43S3U","description":"Coocaa 43S3U adalah Smart TV LED 43 inci Full HD (1920 x 1080) dengan Coolita 3.0, YouTube, Prime Video, dan Dolby Audio.\n\nFitur Utama:\n- Smart TV dengan OS Coolita 3.0\n- Layar LED Full HD (1920 x 1080), refresh rate 60 Hz\n- Akses YouTube dan Prime Video\n- Dolby Audio\n- Wi-Fi 802.11 b/g/n\n- Chipset AMLT921D","image":["http://localhost:4321/assets/uploads/produk-tv-coocaa-43s3u-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>Coocaa 43 Inch Smart TV</strong>
     </div>
   </div>
@@ -157,10 +157,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

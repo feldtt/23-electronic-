@@ -1,0 +1,52 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser GEA Kompresor",
+  "model": "Orion",
+  "photo": "/assets/uploads/produk-dispenser-gea-orion-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-gea-orion-1.webp"
+  ],
+  "alt": "Dispenser GEA Orion",
+  "description": "Fitur Utama:\n- Pendingin kompresor\n- 3 tombol: panas, normal, dingin\n- Pompa otomatis\n- Indikator air galon habis\n- Lampu indikator\n- Tangki stainless SUS 304\n- Kunci pengaman anak (child lock)",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Kapasitas Panas",
+      "value": "2,2 Liter / jam"
+    },
+    {
+      "label": "Kapasitas Dingin",
+      "value": "2 Liter / jam"
+    },
+    {
+      "label": "Tangki",
+      "value": "Stainless steel SUS 304"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5201,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

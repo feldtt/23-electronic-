@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Non-Kompresor",
+  "model": "HWD-C520IC",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-c520ic-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-c520ic-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-C520IC",
+  "description": "Fitur Utama:\n- Pendingin IC Cool (non-kompresor): hemat listrik dan tidak bising\n- Tangki stainless steel\n- Pipa QYA Bacticlean\n- Z-Pipe\n- Kunci pengaman anak (child lock) di keran panas\n- Bersertifikat Halal MUI",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Non-kompresor (IC Cool)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "80 °C"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "9 - 10 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "170 - 350 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "70 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "32 x 35,5 x 104,5 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "10 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Pearl dark grey / hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5101,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

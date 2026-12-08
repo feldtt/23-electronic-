@@ -1,0 +1,72 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Cooler"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Cooler Midea 5 Liter",
+  "model": "AC100-25BR",
+  "photo": "/assets/uploads/produk-air-cooler-midea-ac100-25br-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-cooler-midea-ac100-25br-1.webp"
+  ],
+  "alt": "Air Cooler Midea 5 Liter AC100-25BR",
+  "description": "Air cooler Midea dengan tangki air 5 liter dan remote control. Unitnya ringkas tapi anginnya cukup kencang, sehingga ruangan terasa sejuk. Dilengkapi 2 ice pack yang menambah kesejukan.\n\nFitur Utama:\n- Tangki air besar 5 liter\n- 2 ice pack sudah termasuk\n- Remote control\n- Gerakan jendela kipas 60° horizontal dan 50° vertikal\n- 3 kecepatan kipas\n- Aliran udara hingga 150 m³/jam\n- Hemat listrik: 45 Watt",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Portable air cooler"
+    },
+    {
+      "label": "Tangki Air",
+      "value": "5 Liter"
+    },
+    {
+      "label": "Daya",
+      "value": "45 Watt"
+    },
+    {
+      "label": "Aliran Udara",
+      "value": "150 m³/jam"
+    },
+    {
+      "label": "Kecepatan Kipas",
+      "value": "3 level"
+    },
+    {
+      "label": "Ayunan",
+      "value": "60° horizontal, 50° vertikal"
+    },
+    {
+      "label": "Ice Pack",
+      "value": "2 buah"
+    },
+    {
+      "label": "Remote",
+      "value": "Ada"
+    },
+    {
+      "label": "Ukuran Kemasan",
+      "value": "25,3 x 25,2 x 56,8 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "3,6 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Putih"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + 5 Tahun Motor"
+    }
+  ],
+  "wa_message": "",
+  "order": 5311,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

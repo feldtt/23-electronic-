@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Non-Kompresor",
+  "model": "HWD-C558IC",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-c558ic-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-c558ic-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-C558IC",
+  "description": "Fitur Utama:\n- Pendingin IC Cool (non-kompresor): hemat listrik dan tidak bising\n- Low Watt\n- Fast Boil: air panas lebih cepat\n- Panel depan stainless",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Non-kompresor (IC Cool)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "85 °C"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "± 12 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "350 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "170 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "32 x 35,5 x 104,5 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "10,2 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Stainless / hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5102,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

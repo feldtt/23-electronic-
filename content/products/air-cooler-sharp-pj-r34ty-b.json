@@ -1,0 +1,60 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Cooler"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Cooler Sharp 4 Liter",
+  "model": "PJ-R34TY-B",
+  "photo": "/assets/uploads/produk-air-cooler-sharp-pj-r34ty-b-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-cooler-sharp-pj-r34ty-b-1.webp"
+  ],
+  "alt": "Air Cooler Sharp 4 Liter PJ-R34TY-B",
+  "description": "Fitur Utama:\n- Tower air cooler, ramping dan hemat tempat\n- 4 cooler ice pack (twice cooling)\n- Mudah dipakai\n- Indikator air tangki\n- Mode swing\n- Hemat listrik: 50 Watt",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Tower air cooler"
+    },
+    {
+      "label": "Tangki Air",
+      "value": "4 Liter"
+    },
+    {
+      "label": "Daya",
+      "value": "50 Watt"
+    },
+    {
+      "label": "Aliran Udara",
+      "value": "360 m³/jam"
+    },
+    {
+      "label": "Ice Pack",
+      "value": "4 buah"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "29 x 29 x 100,8 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "5,8 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa"
+    }
+  ],
+  "wa_message": "",
+  "order": 5301,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

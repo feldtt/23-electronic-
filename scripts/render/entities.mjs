@@ -74,4 +74,6 @@ export const maxPrice = (e) => {
 };
 
 // Brand = first word of the title, skipping a leading type word ("Kulkas Sharp 2 Pintu 205L" -> "sharp").
-export const brandOf = (t) => { const b = String(t).trim().replace(/^(kulkas|showcase|freezer|ac)\s+/i, "").split(/\s+/)[0].toLowerCase(); return b === "mitsubishi" ? "mhi" : b; };
+// "Dispenser Sharp Galon Bawah" -> "sharp" too.
+export const TYPE_PREFIX = /^(kulkas|showcase|freezer|ac|tv|mesin cuci|dispenser|air cooler|air purifier|kompor gas|kompor|speaker|soundbar)\s+/i;
+export const brandOf = (t) => { const b = String(t).trim().replace(TYPE_PREFIX, "").split(/\s+/)[0].toLowerCase(); return b === "mitsubishi" ? "mhi" : b; };

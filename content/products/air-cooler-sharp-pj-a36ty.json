@@ -1,0 +1,72 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Cooler"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Cooler Sharp 6 Liter",
+  "model": "PJ-A36TY",
+  "photo": "/assets/uploads/produk-air-cooler-sharp-pj-a36ty-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-cooler-sharp-pj-a36ty-1.webp"
+  ],
+  "alt": "Air Cooler Sharp 6 Liter PJ-A36TY",
+  "description": "Fitur Utama:\n- 4 cooler ice pack (twice cooling)\n- Remote control\n- Panel LCD\n- Panel berbahasa Indonesia, mudah dipakai\n- Auto swing louver\n- Tangki air 6 liter\n- Timer 1 - 15 jam\n- Daya 65 Watt",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Portable air cooler"
+    },
+    {
+      "label": "Tangki Air",
+      "value": "6 Liter"
+    },
+    {
+      "label": "Daya",
+      "value": "65 Watt"
+    },
+    {
+      "label": "Aliran Udara",
+      "value": "400 m³/jam"
+    },
+    {
+      "label": "Ice Pack",
+      "value": "4 buah"
+    },
+    {
+      "label": "Timer",
+      "value": "1 - 15 jam"
+    },
+    {
+      "label": "Remote",
+      "value": "Ada"
+    },
+    {
+      "label": "Tegangan",
+      "value": "220 - 240 V / 50 Hz"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "37,5 x 30,6 x 74,5 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "7 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam (PJ-A36TY-B) / putih (PJ-A36TY-W)"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa"
+    }
+  ],
+  "wa_message": "",
+  "order": 5302,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

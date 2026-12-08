@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-polytron-pld-50ug3059.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-polytron-pld-50ug3059-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Polytron 50 Inch Google TV","mpn":"PLD 50UG3059","description":"Polytron Smart Google TV 50 inci 4K UHD (3840 x 2160) dengan Dolby Vision, Dolby Audio, dan kontrol suara hands-free.\n\nFitur Utama:\n- Google TV dengan Google Play Store, Netflix, YouTube, dan Disney+ Hotstar\n- Resolusi 4K HDR (3840 x 2160) dengan Dolby Vision\n- Teknologi MEMC untuk gerakan gambar lebih halus\n- Hands-free voice control dengan Google Assistant dan remote Bluetooth\n- Dolby Audio\n- Wi-Fi Dual Band (2,4/5 GHz)\n- Desain frameless\n- Tuner digital DVB-T2\n- 3 port HDMI dan 2 port USB","image":["http://localhost:4321/assets/uploads/produk-tv-polytron-pld-50ug3059-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Polytron 50 Inch Google TV","mpn":"PLD 50UG3059","description":"Polytron Smart Google TV 50 inci 4K UHD (3840 x 2160) dengan Dolby Vision, Dolby Audio, dan kontrol suara hands-free.\n\nFitur Utama:\n- Google TV dengan Google Play Store, Netflix, YouTube, dan Disney+ Hotstar\n- Resolusi 4K HDR (3840 x 2160) dengan Dolby Vision\n- Teknologi MEMC untuk gerakan gambar lebih halus\n- Hands-free voice control dengan Google Assistant dan remote Bluetooth\n- Dolby Audio\n- Wi-Fi Dual Band (2,4/5 GHz)\n- Desain frameless\n- Tuner digital DVB-T2\n- 3 port HDMI dan 2 port USB","image":["http://localhost:4321/assets/uploads/produk-tv-polytron-pld-50ug3059-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>Polytron 50 Inch Google TV</strong>
     </div>
   </div>
@@ -157,10 +157,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

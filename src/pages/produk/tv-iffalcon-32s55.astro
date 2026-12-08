@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-iffalcon-32s55.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-iffalcon-32s55-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"iFFALCON 32 Inch Google TV","mpn":"32S55","description":"iFFALCON 32S55 adalah Google TV LED 32 inci HD Ready (1366 x 768) dengan desain metallic bezel-less, Dolby Audio, dan Chromecast bawaan.\n\nFitur Utama:\n- Desain metallic bezel-less\n- Google TV dengan Google Assistant, Smart Home, dan Chromecast built-in\n- Dolby Audio dan Enhanced Audio, speaker stereo 2 x 5 W\n- Tuner digital DVB-T2 / DVB-C dan analog TV\n- Wi-Fi 2,4 GHz dan Bluetooth 5.0\n- 2 port HDMI (mendukung HDMI ARC) dan 1 port USB 2.0\n- Port LAN, AV In, Digital Audio Out (optical), antena, dan headphone","image":["http://localhost:4321/assets/uploads/produk-tv-iffalcon-32s55-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"iFFALCON 32 Inch Google TV","mpn":"32S55","description":"iFFALCON 32S55 adalah Google TV LED 32 inci HD Ready (1366 x 768) dengan desain metallic bezel-less, Dolby Audio, dan Chromecast bawaan.\n\nFitur Utama:\n- Desain metallic bezel-less\n- Google TV dengan Google Assistant, Smart Home, dan Chromecast built-in\n- Dolby Audio dan Enhanced Audio, speaker stereo 2 x 5 W\n- Tuner digital DVB-T2 / DVB-C dan analog TV\n- Wi-Fi 2,4 GHz dan Bluetooth 5.0\n- 2 port HDMI (mendukung HDMI ARC) dan 1 port USB 2.0\n- Port LAN, AV In, Digital Audio Out (optical), antena, dan headphone","image":["http://localhost:4321/assets/uploads/produk-tv-iffalcon-32s55-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>iFFALCON 32 Inch Google TV</strong>
     </div>
   </div>
@@ -164,10 +164,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

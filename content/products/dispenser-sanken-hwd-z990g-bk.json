@@ -1,0 +1,60 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Duo Galon"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Duo Galon",
+  "model": "HWD-Z990G-BK",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-z990g-bk-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-z990g-bk-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-Z990G-BK",
+  "description": "Fitur Utama:\n- Bisa galon atas atau galon bawah\n- Mode super hot 88 °C\n- Eco Switch\n- Low Watt\n- Troli galon\n- Panel depan kaca",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Duo galon (galon atas atau bawah)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "80 °C (super hot 88 °C)"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "9 - 10 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "350 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "70 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "32 x 34 x 107 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "17,4 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Kaca merah / piano black"
+    }
+  ],
+  "wa_message": "",
+  "order": 5121,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

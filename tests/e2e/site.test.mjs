@@ -30,7 +30,7 @@ test("every non-product page and every category page loads without script errors
   const walk = (d, rel = "") => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.isDirectory() && !["admin", "assets", "_astro"].includes(e.name)) walk(path.join(d, e.name), `${rel}${e.name}/`);
-      else if (e.name.endsWith(".html") && (rel !== "produk/" || ["index.html", "ac.html", "kulkas.html", "freezer.html", "mesin-cuci.html", "tv-dan-elektronik-rumah.html"].includes(e.name))) pages.push(`/${rel}${e.name}`);
+      else if (e.name.endsWith(".html") && (rel !== "produk/" || ["index.html", "ac.html", "kulkas.html", "freezer.html", "mesin-cuci.html", "tv-dan-audio.html", "elektronik-rumah.html"].includes(e.name))) pages.push(`/${rel}${e.name}`);
     }
   };
   walk(dist);
@@ -150,21 +150,23 @@ test("phone: search pill, bottom bar with Beranda + Kategori, Kategori opens the
   assert.equal(sheet.exp, "true");
   // EC-style: category rail on the left, every category as a section on the right
   await page.waitFor("document.querySelectorAll('.msp-tile img').length >= 6 || null");
-  await page.waitFor("[...document.querySelectorAll('.msp-tile img')].every((i) => i.complete) || null");
+  // tile photos load lazily: only the ones near the top of the pane are expected to be loaded already
+  const nearTop = "[...document.querySelectorAll('.msp-tile img')].filter((i) => i.getBoundingClientRect().top < innerHeight * 2)";
+  await page.waitFor(`${nearTop}.every((i) => i.complete) || null`);
   const cat = await page.eval(`(() => ({
     rail: [...document.querySelectorAll('.msr-i')].map((b) => b.textContent.trim()),
     on: document.querySelector('.msr-i.on').textContent.trim(),
     heads: [...document.querySelectorAll('.msp-h h3')].map((h) => h.textContent.trim()),
     links: [...document.querySelectorAll('#msheet a')].map((a) => a.textContent.trim()),
-    photos: [...document.querySelectorAll('.msp-tile img')].map((i) => [i.naturalWidth, getComputedStyle(i).objectFit]),
+    photos: ${nearTop}.map((i) => [i.naturalWidth, getComputedStyle(i).objectFit]),
     railW: document.getElementById('msr').getBoundingClientRect().width,
   }))()`);
-  assert.deepEqual(cat.rail, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Elektronik", "Lainnya"]);
+  assert.deepEqual(cat.rail, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Audio", "Elektronik Rumah", "Lainnya"]);
   assert.equal(cat.on, "AC");
-  assert.deepEqual(cat.heads, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Elektronik", "Lainnya"]);
+  assert.deepEqual(cat.heads, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Audio", "Elektronik Rumah", "Lainnya"]);
   assert.ok(cat.railW > 70 && cat.railW < 100, `rail ${cat.railW}px`);
   assert.ok(cat.photos.every(([w, fit]) => w > 0 && fit === "contain"), "sub-category tiles show whole product photos");
-  for (const want of ["AC Standard", "AC Inverter", "Kalkulator PK", "1 PK", "Daikin", "Kulkas 2 Pintu", "Chest Freezer 1 Pintu", "2 Tabung (Twin Tube)", "Smart TV", "43 inch", "Lihat semua", "Semua Produk", "Jasa Service", "Lokasi Toko"]) assert.ok(cat.links.includes(want), `${want} in ${JSON.stringify(cat.links)}`);
+  for (const want of ["AC Standard", "AC Inverter", "Kalkulator PK", "1 PK", "Daikin", "Kulkas 2 Pintu", "Chest Freezer 1 Pintu", "2 Tabung (Twin Tube)", "Smart TV", "43 inch", "Dispenser Galon Bawah", "Air Purifier", "Kompor Gas", "Lihat semua", "Semua Produk", "Jasa Service", "Lokasi Toko"]) assert.ok(cat.links.includes(want), `${want} in ${JSON.stringify(cat.links)}`);
   assert.ok(!cat.links.includes("Inverter"), "groups get readable names");
   // tapping a rail item scrolls its section into view and marks it
   await page.eval("document.querySelector('.msr-i[data-sec=\"ms-freezer\"]').click()");
@@ -204,7 +206,7 @@ test("empty search box: popular searches (categories without data) and Produk pi
   let r = await page.eval(panel);
   assert.ok(r.shown, "panel opens on focus");
   const popular = await page.eval("fetch('/assets/search-popular.json').then((x) => x.json())");
-  if (!popular.length) assert.deepEqual(r.chips, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Elektronik"], "no search data yet: the categories");
+  if (!popular.length) assert.deepEqual(r.chips, ["AC", "Kulkas", "Freezer", "Mesin Cuci", "TV & Audio", "Elektronik Rumah"], "no search data yet: the categories");
   else assert.deepEqual(r.chips.slice(0, popular.length), popular.slice(0, 8));
   assert.ok(r.picks.length >= 4 && r.picks.length % 2 === 0, `${r.picks.length} picks, full rows`);
   assert.ok(r.picks.every((p) => p.img > 0 && p.fit === "contain" && /^\/produk\/.+\.html$/.test(p.href)), "real photos, whole photo shown");
@@ -380,8 +382,39 @@ test("phone filter bar: sticks to the top while a filter is on, shows removable 
   assert.deepEqual(page.errors, []);
 });
 
+test("home: FAQ opens and closes with a smooth slide, 5 brands from the catalogue, no store description", { skip }, async () => {
+  await open("/index.html", 1280);
+  const home = await page.eval(`({ brands: [...document.querySelectorAll('.brand-row a')].map((a) => [a.textContent, a.getAttribute('href')]), store: document.querySelector('.store p') ? document.querySelector('.store p').textContent : '' })`);
+  assert.equal(home.brands.length, 5);
+  assert.ok(home.brands.every(([n, h]) => h === `cari.html?q=${encodeURIComponent(n)}`), "each brand opens its search");
+  assert.equal(home.store, "", "no description under the store photo");
+  await page.eval("document.querySelector('.faq-item').scrollIntoView({ block: 'center', behavior: 'instant' })");
+  const h = () => page.eval("Math.round(document.querySelector('.faq-item').getBoundingClientRect().height)");
+  const closed = await h();
+  await page.eval("document.querySelector('.faq-item summary').click()");
+  await sleep(60);
+  const mid = await h();
+  await sleep(500);
+  const opened = await h();
+  assert.ok(opened > closed + 20, `opens (${closed} -> ${opened})`);
+  assert.ok(mid > closed && mid < opened, `in between while animating (${mid})`);
+  assert.equal(await page.eval("document.querySelector('.faq-item').open"), true);
+  await page.eval("document.querySelector('.faq-item summary').click()");
+  await sleep(60);
+  assert.equal(await page.eval("document.querySelector('.faq-item').open"), true, "stays open while sliding shut");
+  await sleep(500);
+  assert.equal(await h(), closed);
+  assert.equal(await page.eval("document.querySelector('.faq-item').open"), false);
+  // turning around mid-way ends open
+  await page.eval("document.querySelector('.faq-item summary').click()"); await sleep(80);
+  await page.eval("document.querySelector('.faq-item summary').click()"); await sleep(80);
+  await page.eval("document.querySelector('.faq-item summary').click()"); await sleep(600);
+  assert.equal(await h(), opened, "a click mid-animation turns it around");
+  assert.deepEqual(page.errors, []);
+});
+
 test("phone filter: a sheet slides up from the bottom with chips, live count, Reset and Lihat N produk", { skip }, async () => {
-  for (const cat of ["ac", "kulkas", "freezer", "mesin-cuci", "tv-dan-elektronik-rumah"]) {
+  for (const cat of ["ac", "kulkas", "freezer", "mesin-cuci", "tv-dan-audio", "elektronik-rumah"]) {
     await open(`/produk/${cat}.html`, 390);
     const st = () => page.eval(`(() => { const f = document.getElementById('flt'), r = f.getBoundingClientRect(); return {
       open: f.classList.contains('open'), vis: getComputedStyle(f).visibility, top: r.top, bottom: r.bottom, h: r.height, vh: innerHeight,
@@ -592,4 +625,77 @@ test("product page photo on a phone: whole photo (not cut off), as wide as the s
   })()`);
   assert.ok(r.ph <= r.fh + 1 && r.pw <= r.fw + 1, `photo ${Math.round(r.pw)}x${Math.round(r.ph)} cut off by its ${Math.round(r.fw)}x${Math.round(r.fh)} frame`);
   assert.ok(r.pw >= r.fw - 4, `photo ${Math.round(r.pw)} px wide in a ${Math.round(r.fw)} px frame: should fill the width`);
+});
+
+test("bottom CTA: 'belum menemukan?' on product pages, service booking on service pages, WhatsApp text prefilled", { skip }, async () => {
+  const cta = `(() => { const s = document.querySelector('.cta-strip'), a = s.querySelector('a.btn-wa'); return { h: s.querySelector('h2').textContent, btn: a.textContent.trim(), text: decodeURIComponent(new URL(a.href).searchParams.get('text') || '') }; })()`;
+  await open("/produk/ac.html", 390);
+  let r = await page.eval(cta);
+  assert.match(r.h, /Belum Menemukan/);
+  assert.match(r.text, /belum ketemu di website/);
+  await open("/jasa-service/index.html", 390);
+  r = await page.eval(cta);
+  assert.match(r.h, /Service AC/);
+  assert.match(r.text, /booking service AC/);
+  assert.deepEqual(page.errors, []);
+});
+
+test("search result cards show a discount like the category page: struck-through normal price and a Hemat badge", { skip }, async (t) => {
+  await open("/cari.html", 1280);
+  const x = await page.eval("fetch('/assets/search-index.json').then((r) => r.json()).then((all) => all.find((x) => x.o && !x.s) || null)");
+  if (!x) return t.skip("no discounted product in the catalogue right now");
+  await open(`/cari.html?q=${encodeURIComponent(x.m || x.t)}`, 1280);
+  await page.waitFor("document.querySelector('#sOut .card') || null");
+  const r = await page.eval(`(() => { const c = [...document.querySelectorAll('#sOut .card')].find((c) => c.querySelector('.card-title').getAttribute('href') === ${JSON.stringify(x.u)}); if (!c) return null; const s = c.querySelector('s.price-old'); return { old: s && !s.hidden ? s.textContent : '', deco: s ? getComputedStyle(s).textDecorationLine : '', price: c.querySelector('.price').textContent, badge: (c.querySelector('.card-badge') || {}).textContent || '' }; })()`);
+  assert.ok(r, "the discounted product is in the results");
+  assert.equal(r.old, x.o);
+  assert.match(r.deco, /line-through/);
+  assert.equal(r.price, x.p);
+  assert.match(r.badge, /^Hemat Rp /);
+  assert.deepEqual(page.errors, []);
+});
+
+test("Jasa Pasang AC: package price by PK and standard/inverter, extra meters, 3 PK asks the admin, product page shows its install price", { skip }, async () => {
+  await open("/pasang-ac.html?produk=" + encodeURIComponent("AC Contoh 1 PK Inverter"), 1280);
+  const st = `(() => ({ total: document.getElementById('sumTotal').textContent, pk: document.getElementById('iPk').value, type: document.querySelector('#iType .on').dataset.v, lines: [...document.querySelectorAll('#sumList li')].map((l) => l.textContent), pipes: [...document.querySelectorAll('#iPipe .ins-pipe')].filter((b) => !b.hidden).map((b) => b.dataset.v), wa: decodeURIComponent(new URL(document.getElementById('insWa').href).searchParams.get('text') || '') }))()`;
+  const plus = (n) => page.eval(`(() => { for (let i = 0; i < ${n}; i++) document.querySelector('#qLen button[data-d="1"]').click(); })()`);
+  const setPk = (v) => page.eval(`(() => { const s = document.getElementById('iPk'); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  // Coming from a product page: size and type are read from the AC's name.
+  let r = await page.eval(st);
+  assert.equal(r.pk, "1 PK");
+  assert.equal(r.type, "Inverter");
+  assert.equal(r.total, "Rp 550.000");
+  await plus(2);
+  r = await page.eval(st);
+  assert.equal(r.total, "Rp 900.000", "550.000 + 2 m x 175.000");
+  assert.match(r.wa, /Inverter/);
+  assert.match(r.wa, /Rp 900\.000/);
+  // 2 PK standard: 850.000 + 2 m x 175.000; the 0,6 mm pipe is already standard, so only the thicker one is offered.
+  await setPk("2 PK");
+  await page.eval(`document.querySelector('#iType [data-v="Standard"]').click()`);
+  r = await page.eval(st);
+  assert.equal(r.total, "Rp 1.200.000");
+  assert.deepEqual(r.pipes, ["std", "0,76"]);
+  // A thicker pipe has no fixed price: the estimate stays, marked as not complete.
+  await page.eval(`document.querySelector('#iPipe [data-v="0,76"]').click()`);
+  r = await page.eval(st);
+  assert.equal(r.total, "Rp 1.200.000");
+  assert.ok(r.lines.some((l) => /0,76 mm.*Hubungi kami/.test(l)), r.lines.join(" | "));
+  assert.equal(await page.eval(`document.getElementById('sumPart').hidden`), false);
+  await setPk("3 PK");
+  r = await page.eval(st);
+  assert.equal(r.total, "Dikonfirmasi admin");
+  assert.deepEqual(page.errors, []);
+  // Product page: the install box carries the price for that AC.
+  // A 1/2-1 PK inverter AC; in a series, its page opens on that size (#id).
+  const u = await page.eval(`fetch('/assets/search-index.json').then((r) => r.json()).then((all) => {
+    const pk = (s) => { const m = String(s).replace(',', '.').match(/(\\d+)\\s*\\/\\s*(\\d+)|(\\d+(?:\\.\\d+)?)/); return m ? (m[3] ? parseFloat(m[3]) : m[1] / m[2]) : 99; };
+    const x = all.find((x) => x.c === 'ac' && /Inverter$/.test(x.t) && x.v.some((n) => n <= 1));
+    return x ? x.u + (x.s ? '#' + x.s.find((m) => pk(m.v) <= 1).id : '') : null;
+  })`);
+  assert.ok(u, "a 1/2-1 PK inverter AC in the catalogue");
+  await open(u, 1280);
+  assert.equal(await page.eval(`document.getElementById('pdInstallPrice').textContent`), "+ Rp 550.000");
+  assert.match(await page.eval(`decodeURIComponent(new URL(document.getElementById('pdWa').href).searchParams.get('text'))`), /jasa pasang \(Rp 550\.000\)/);
+  assert.deepEqual(page.errors, []);
 });

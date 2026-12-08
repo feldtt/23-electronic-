@@ -135,11 +135,11 @@
 
     // Once the search index is loaded: sub-category tiles get a product photo (only sub-categories that really
     // have products), plus size and brand chips. Until then the plain links from CAT_COLS stay.
-    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv' };
+    const WORD = { ac: 'ac', kulkas: 'kulkas', freezer: 'freezer', 'mesin-cuci': 'mesin cuci', tv: 'tv', 'elektronik-rumah': 'elektronik rumah' };
     const LABEL = { 'ac:Standard': 'AC Standard', 'ac:Inverter': 'AC Inverter', 'kulkas:Inverter': 'Kulkas Inverter', 'mesin-cuci:Top Loading': '1 Tabung (Top Loading)', 'mesin-cuci:Twin Tube': '2 Tabung (Twin Tube)', 'mesin-cuci:Inverter': 'Mesin Cuci Inverter' };
     const href = (query, g) => `${base}cari.html?q=${encodeURIComponent(query)}${g ? `&g=${encodeURIComponent(g)}` : ''}`;
     const pkText = (n) => (n === 0.5 ? '1/2' : n === 0.75 ? '3/4' : String(n).replace('.', ','));
-    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv)\s+/i, '').split(' ')[0];
+    const brandOf = (x) => String(x.t).replace(/^(ac|kulkas|showcase|freezer|mesin cuci|tv|dispenser|air cooler|air purifier|kompor gas|kompor|speaker|soundbar)\s+/i, '').split(' ')[0];
     const tile = (label, link, photo) => `<a class="msp-tile" href="${esc(link)}"><span class="msp-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ''}</span><span>${esc(label)}</span></a>`;
     const chips = (title, list) => (list.length ? `<div class="msp-ct">${title}</div><div class="msp-chips">${list.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>` : '');
     let filled = null;
@@ -153,7 +153,8 @@
         const sizeGroup = (g) => /\bPK$|"$/.test(g);
         const groups = [...count].filter(([g, n]) => !sizeGroup(g) && n >= 2).map(([g]) => g);
         const photo = (g) => { const inG = list.filter((x) => x.i && (x.g || []).includes(g)); return ((inG.find((x) => x.f) || inG[0]) || {}).i; };
-        let html = groups.map((g) => tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), photo(g))).join('');
+        // no product photo yet in that sub-category: the category icon instead of an empty box
+        let html = groups.map((g) => { const ph = photo(g); return ph ? tile(LABEL[`${c}:${g}`] || g, href(WORD[c], g), ph) : `<a class="msp-tile" href="${esc(href(WORD[c], g))}"><span class="msp-img msp-calc">${CAT_ICONS[c] || ''}</span><span>${esc(LABEL[`${c}:${g}`] || g)}</span></a>`; }).join('');
         if (c === 'ac') html += `<a class="msp-tile" href="${base}kalkulator-pk.html"><span class="msp-img msp-calc">${CAT_ICONS.ac}</span><span>Kalkulator PK</span></a>`;
         tiles.innerHTML = html;
         const sizes = c === 'ac'

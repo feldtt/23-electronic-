@@ -4,13 +4,15 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildEntities, loadProducts } from "../../scripts/render-products.mjs";
+import { buildEntities, loadProducts, renderCategory } from "../../scripts/render-products.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dir = path.join(root, "content", "products");
 const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
 const raw = files.map((f) => ({ id: f.replace(/\.json$/, ""), text: readFileSync(path.join(dir, f), "utf8") }));
-const BUILTIN = ["ac", "kulkas", "mesin-cuci", "tv", "freezer"];
+const BUILTIN = ["ac", "kulkas", "mesin-cuci", "tv", "freezer", "elektronik-rumah"];
+// New categories whose page exists before the first products are added.
+const MAY_BE_EMPTY = new Set(["elektronik-rumah"]);
 const taxonomy = JSON.parse(readFileSync(path.join(root, "content", "taxonomy.json"), "utf8"));
 const knownCats = new Set([...BUILTIN, ...taxonomy.categories.map((c) => c.v)]);
 
@@ -80,7 +82,7 @@ test("every series that is shown as one card has a variant label on each member"
 
 test("each built-in category has products on the site", () => {
   const products = loadProducts(root).filter((p) => p.published !== false);
-  for (const c of BUILTIN) assert.ok(products.some((p) => p.category === c), `no products in ${c}`);
+  for (const c of BUILTIN) if (!MAY_BE_EMPTY.has(c)) assert.ok(products.some((p) => p.category === c), `no products in ${c}`);
 });
 
 test('kulkas titles follow "Kulkas|Showcase <brand> <n> Pintu <gross>L" and match the sub-category', () => check(function* (p) {
@@ -112,3 +114,13 @@ test("pricing rule: price = cost + Rp 600.000, discount at most Rp 300.000 and o
 test("product photos are WebP (run npm run photos:webp to convert PNG/JPG)", () => check(function* (p) {
   for (const src of [].concat(p.photos ?? [], p.photo || [])) if (!/\.webp$/.test(src)) yield `photo ${src} is not WebP`;
 }));
+
+test("no category page lists the same product twice (extra sub-categories are filter options only)", () => {
+  const products = loadProducts(root);
+  const problems = [];
+  for (const c of knownCats) {
+    const ids = [...renderCategory(products, c).matchAll(/class="card" data-id="([^"]+)"/g)].map((m) => m[1]);
+    for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) problems.push(`${c}: ${id}`);
+  }
+  assert.deepEqual(problems, []);
+});

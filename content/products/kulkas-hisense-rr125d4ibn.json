@@ -60,7 +60,7 @@
   "stock": 1,
   "cost": 1550000,
   "price": 2150000,
-  "discount": 0,
+  "discount": 300000,
   "featured": false,
   "published": true
 }

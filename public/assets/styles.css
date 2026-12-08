@@ -808,13 +808,17 @@ h1, h2, h3, h4, h5 { font-weight: 700; color: var(--text); line-height: 1.3; let
   list-style: none; position: relative; color: var(--text);
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after {
-  content: "+"; position: absolute; right: 16px; top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px; color: var(--blue-600);
-  font-weight: 400; line-height: 1;
+/* "+" drawn as two bars: the upright one turns flat when the item opens, so + becomes − smoothly. */
+.faq-item summary::before, .faq-item summary::after {
+  content: ""; position: absolute; right: 16px; top: 50%;
+  width: 13px; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--blue-600);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1);
 }
-.faq-item[open] summary::after { content: "−"; }
+.faq-item summary::after { transform: rotate(90deg); }
+.faq-item[open]:not(.is-closing) summary::after { transform: rotate(0deg); }
+.faq-item p { transition: opacity .25s ease-out, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.faq-item.is-closing p { opacity: 0; transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .faq-item summary::before, .faq-item summary::after, .faq-item p { transition: none; } }
 .faq-item p { color: var(--muted); padding: 0 16px 16px; font-size: 13.5px; line-height: 1.6; }
 
 /* =====================================================================
@@ -877,7 +881,7 @@ h1, h2, h3, h4, h5 { font-weight: 700; color: var(--text); line-height: 1.3; let
   text-align: center;
 }
 .cta-strip h2 { font-size: 24px; color: #fff; margin-bottom: 6px; font-weight: 700; }
-.cta-strip p { color: rgba(255,255,255,0.88); margin-bottom: 20px; font-size: 14.5px; }
+.cta-strip p { color: rgba(255,255,255,0.88); margin: 0 auto 20px; max-width: 620px; font-size: 14.5px; text-wrap: balance; }
 .cta-strip .btn-secondary {
   background: rgba(255,255,255,0.10); color: #fff !important;
   border-color: rgba(255,255,255,0.35);
@@ -951,15 +955,22 @@ h1, h2, h3, h4, h5 { font-weight: 700; color: var(--text); line-height: 1.3; let
    Brand strip
    ===================================================================== */
 .brand-strip {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; /* at most 5 brands, from the catalogue */
 }
-@media (max-width: 720px) { .brand-strip { grid-template-columns: repeat(3, 1fr); } }
+.brand-block:has(.brand-strip:empty) { display: none; } /* category with no products yet */
+@media (max-width: 720px) {
+  .brand-strip { grid-template-columns: repeat(6, 1fr); }
+  .brand-strip > * { grid-column: span 2; }
+  .brand-strip > :nth-child(4):nth-last-child(2), .brand-strip > :nth-child(5):last-child { grid-column: span 3; }
+}
 .brand-chip {
   background: #fff; border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 16px 12px; text-align: center;
   font-weight: 700; font-size: 13px; color: var(--text-soft);
 }
+a.brand-chip { text-decoration: none; transition: border-color .15s, color .15s; }
+a.brand-chip:hover { border-color: var(--blue-600); color: var(--blue-600); }
 
 /* =====================================================================
    Symptom grid
@@ -1299,6 +1310,21 @@ a.cv-chip.on, .cv-chip.on { background: var(--blue-600); color: #fff; border-col
 .ins-total { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; align-items: baseline; }
 .ins-total b { font-size: 15px; text-align: right; }
 .ins-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 14px; }
+.ins-part { font-size: 12px; color: var(--muted); margin: 4px 0 0; text-align: right; }
+.ins-part[hidden], .ins-pipe[hidden] { display: none; }
+/* Kapasitas + Jenis AC under the AC picker: they set the package price. */
+.ins-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.ins-spec .ins-f { margin-bottom: 0; }
+.ins-spec select { height: 44px; }
+.ins-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; background: var(--bg-soft); height: 44px; box-sizing: border-box; }
+.ins-seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.ins-seg button.on { background: #fff; color: var(--blue-700); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+@media (max-width: 480px) { .ins-spec { grid-template-columns: 1fr; } }
+.pasang-list { margin-top: 32px; max-width: 760px; }
+.pasang-list h2 { font-size: 20px; margin: 0 0 12px; }
+.pasang-table td small { color: var(--muted); font-weight: 400; }
+.pasang-inc { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.pd-opt-price { font-style: normal; color: var(--blue-700); white-space: nowrap; margin-left: 4px; }
 @media (max-width: 860px) { .ins { grid-template-columns: 1fr; } .ins-side { position: static; } .ins-row { grid-template-columns: 1fr; } }
 .pd-install-buy { display: flex; justify-content: center; margin: 4px 0 8px; }
 .pd-install-wa { display: inline-block; }

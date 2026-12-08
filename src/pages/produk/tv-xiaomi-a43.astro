@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-xiaomi-a43.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-xiaomi-a43-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Xiaomi 43 Inch Google TV","mpn":"A43","description":"Xiaomi TV A 43 inci Full HD (1920 x 1080) dengan Google TV, layar bezel-less, dan audio Dolby Audio serta DTS.\n\nFitur Utama:\n- Layar Full HD 43 inci, 60 Hz, sudut pandang lebar 178°\n- Dukungan HDR10 dan HLG\n- Google TV dengan Google Assistant bawaan\n- Dolby Audio, DTS-X, dan DTS Virtual, speaker 2 x 10 W\n- Google Cast dan Miracast untuk menampilkan layar ponsel\n- Wi-Fi dual-band 2,4 GHz/5 GHz dan Bluetooth 5.0\n- Layar tanpa batas dengan frame logam\n- Remote Bluetooth dengan kontrol suara","image":["http://localhost:4321/assets/uploads/produk-tv-xiaomi-a43-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Xiaomi 43 Inch Google TV","mpn":"A43","description":"Xiaomi TV A 43 inci Full HD (1920 x 1080) dengan Google TV, layar bezel-less, dan audio Dolby Audio serta DTS.\n\nFitur Utama:\n- Layar Full HD 43 inci, 60 Hz, sudut pandang lebar 178°\n- Dukungan HDR10 dan HLG\n- Google TV dengan Google Assistant bawaan\n- Dolby Audio, DTS-X, dan DTS Virtual, speaker 2 x 10 W\n- Google Cast dan Miracast untuk menampilkan layar ponsel\n- Wi-Fi dual-band 2,4 GHz/5 GHz dan Bluetooth 5.0\n- Layar tanpa batas dengan frame logam\n- Remote Bluetooth dengan kontrol suara","image":["http://localhost:4321/assets/uploads/produk-tv-xiaomi-a43-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>Xiaomi 43 Inch Google TV</strong>
     </div>
   </div>
@@ -165,10 +165,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

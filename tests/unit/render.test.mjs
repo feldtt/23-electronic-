@@ -120,6 +120,33 @@ test("kulkas cards carry their litre band for the litre filter", () => {
   assert.match(html, /Kapasitas \(Liter\)/);
 });
 
+test("a product with several sub-categories is listed once, under its first one; the others stay filter options", () => {
+  const products = catalogue([
+    P("kulkas-inv", { category: "kulkas", group: ["Kulkas 2 Pintu", "Inverter"] }),
+    P("kulkas-sbs", { category: "kulkas", group: ["Side by Side", "Kulkas 2 Pintu"] }),
+  ]);
+  const html = renderCategory(products, "kulkas");
+  assert.equal(html.match(/data-id="kulkas-inv"/g)?.length, 1, "inverter fridge shown once");
+  assert.equal(html.match(/data-id="kulkas-sbs"/g)?.length, 1, "side by side fridge shown once");
+  const heads = [...html.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ["Kulkas 2 Pintu", "Side by Side"]);
+  assert.match(html, /Inverter \(1\)/, "Inverter is still a filter option");
+});
+
+test("search index keeps the normal price of discounted products, also per size of a series", () => {
+  const products = catalogue([
+    P("ac-y-05", { series: "Y", variant: "1/2 PK", price: 4000000, discount: 300000 }),
+    P("ac-y-10", { series: "Y", variant: "1 PK", price: 5000000 }),
+    P("ac-z", { price: 3000000, discount: 200000 }),
+  ]);
+  const idx = buildSearchIndex(products);
+  const y = idx.find((x) => x.u === "/produk/y.html");
+  assert.deepEqual(y.s.map((m) => [m.p, m.o]), [["Rp 3.700.000", "Rp 4.000.000"], ["Rp 5.000.000", ""]]);
+  const z = idx.find((x) => x.u === "/produk/ac-z.html");
+  assert.equal(z.o, "Rp 3.000.000");
+  assert.equal(z.p, "Rp 2.800.000");
+});
+
 test("search index lists every entity with url, category and groups", () => {
   const products = catalogue([P("ac-a", { model: "M1" }), P("kulkas-b", { category: "kulkas", group: ["Kulkas 1 Pintu"] })]);
   const idx = buildSearchIndex(products);
@@ -136,4 +163,29 @@ test("every category listing gets the filter, also a category added later", () =
   assert.match(html, /<div class="flt-t">Tipe<\/div>/);
   assert.match(html, /Kipas Berdiri \(1\)/);
   assert.match(html, /Lihat <span id="fltN">2<\/span> produk/);
+});
+
+test("brands block: at most 5, most products first, only brands in the catalogue, links to the search", async () => {
+  const { renderBrands, topBrands, BRANDS_MAX } = await import("../../scripts/render/category.mjs");
+  const mk = (brand, n, category = "ac") => Array.from({ length: n }, (_, i) => P(`${category}-${brand.toLowerCase()}-${i}`, { category, title: `AC ${brand} ${i} PK` }));
+  const products = catalogue([...mk("Daikin", 4), ...mk("LG", 3), ...mk("AQUA", 2), ...mk("Gree", 2), ...mk("Sharp", 1), ...mk("Midea", 1), ...Array.from({ length: 5 }, (_, i) => P(`tv-x-${i}`, { category: "tv", title: `<b>X</b> TV ${i}` }))]);
+  const all = topBrands(products);
+  assert.equal(all.length, BRANDS_MAX);
+  assert.equal(BRANDS_MAX, 5);
+  assert.deepEqual(topBrands(products, "ac").map((b) => b.name), ["Daikin", "LG", "AQUA", "Gree", "Midea"], "most products first, ties by name, original spelling");
+  const li = renderBrands(products, "all", "li");
+  assert.ok(li.includes("&lt;b&gt;X&lt;/b&gt;") && !li.includes("<b>"), "brand text escaped");
+  const chips = renderBrands(products, "ac", "chip");
+  assert.match(chips, /<a href="\.\.\/cari\.html\?q=ac%20Daikin" class="brand-chip">Daikin<\/a>/);
+  assert.equal((chips.match(/brand-chip/g) || []).length, 5);
+});
+
+test("the real home page and category pages list only brands from the catalogue", async () => {
+  const { topBrands } = await import("../../scripts/render/category.mjs");
+  const products = loadProducts(path.resolve("."));
+  for (const c of ["all", "ac", "kulkas", "freezer", "mesin-cuci"]) {
+    const list = topBrands(products, c);
+    assert.ok(list.length > 0 && list.length <= 5, `${c}: ${list.length} brands`);
+    for (const b of list) assert.ok(products.some((p) => (c === "all" || p.category === c) && p.title.toLowerCase().includes(b.name.toLowerCase())), `${b.name} is in the catalogue`);
+  }
 });

@@ -1,8 +1,9 @@
 // Category listing pages (sections + filter sidebar) and the home "Produk Unggulan" cards.
 import { DEFAULT_GROUP, esc, pkValue } from "./common.mjs";
-import { brandOf, buildEntities, entityByOrder } from "./entities.mjs";
+import { TYPE_PREFIX, brandOf, buildEntities, entityByOrder } from "./entities.mjs";
 import { LITER_BANDS, isSizeGroup, kgLabel, kgValue, literBand, literOf, pkLabel, tvRes, tvSize } from "./labels.mjs";
 import { card } from "./cards.mjs";
+import { pasangJson, renderPasangTable } from "./pasang.mjs";
 
 export function renderCategory(products, category) {
   const tv = category === "tv";
@@ -16,8 +17,9 @@ export function renderCategory(products, category) {
   // Groups keep the order in which their first product appears.
   const groups = new Map();
   for (const e of items) {
-    // `group` may be a string (old files) or an array (multiple sub-categories).
-    for (const g of sized ? [sizeOf(e) >= 99 ? "Lainnya" : wash ? `${String(sizeOf(e)).replace(".", ",")} kg` : `${sizeOf(e)} Inch`] : e.groups.length ? e.groups : [DEFAULT_GROUP[category] || "Produk"]) {
+    // `group` may be a string (old files) or an array (multiple sub-categories). A product is listed once, under
+    // its FIRST sub-category; the others (e.g. "Inverter") only feed the filter and search, so it never shows twice.
+    for (const g of sized ? [sizeOf(e) >= 99 ? (tv && e.groups.find((g) => !isSizeGroup(g))) || "Lainnya" : wash ? `${String(sizeOf(e)).replace(".", ",")} kg` : `${sizeOf(e)} Inch`] : [e.groups[0] || DEFAULT_GROUP[category] || "Produk"]) {
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push(e);
     }
@@ -50,7 +52,7 @@ function wrapFilters(body, items, category = "ac") {
   const brandName = (b) => (b.length <= 3 ? b.toUpperCase() : b[0].toUpperCase() + b.slice(1));
   const sorted = (m, f) => [...m.keys()].sort(f);
   let blocks = filterBlock("brand", "Merek", sorted(brands).map((b) => [b, `${brandName(b)} (${brands.get(b)})`]));
-  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis TV", freezer: "Tipe Freezer" }[category] || "Tipe";
+  const tipeTitle = { ac: "Tipe AC", "mesin-cuci": "Tipe Mesin Cuci", kulkas: "Tipe Kulkas", tv: "Jenis", freezer: "Tipe Freezer", "elektronik-rumah": "Jenis Produk" }[category] || "Tipe";
   blocks += filterBlock("tipe", tipeTitle, sorted(tipes).map((t) => [t, `${t} (${tipes.get(t)})`]));
   if (category === "ac" || wash) {
     const pks = cnt((e) => e.members.map(wash ? kgLabel : pkLabel).filter(Boolean));
@@ -69,7 +71,7 @@ function wrapFilters(body, items, category = "ac") {
     blocks += filterBlock("uk", "Ukuran Layar", sorted(uk, (a, b) => a - b).map((u) => [u, `${u} inci (${uk.get(u)})`]));
     blocks += filterBlock("res", "Resolusi", sorted(res, (a, b) => resOrder.indexOf(a) - resOrder.indexOf(b)).map((r) => [r, `${r} (${res.get(r)})`]));
   }
-  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV", freezer: "freezer" }[category] || "produk";
+  const noun = { ac: "AC", "mesin-cuci": "mesin cuci", kulkas: "kulkas", tv: "TV atau audio", freezer: "freezer" }[category] || "produk";
   return `<div class="flt-layout">
           <div class="flt-bg" id="fltBg" hidden></div>
           <aside class="flt" id="flt" aria-labelledby="fltTitle">
@@ -190,8 +192,42 @@ export function renderFeatured(products) {
   return items.length ? items.map((e) => card(e, "produk/")).join("\n          ") : null;
 }
 
-export function expandProductMarkers(html, products) {
+// "Merek yang biasa tersedia": the brands with the most products (all categories, or one), from the catalogue,
+// so the list only names brands the shop really lists. Each links to the search for that brand.
+export const BRANDS_MAX = 5;
+const SEARCH_WORD = { ac: "ac", kulkas: "kulkas", freezer: "freezer", "mesin-cuci": "mesin cuci", tv: "tv", "elektronik-rumah": "elektronik rumah" };
+export function topBrands(products, category = "all") {
+  const m = new Map(); // key -> { n, names: Map(spelling -> count) }
+  for (const p of products) {
+    if (category !== "all" && p.category !== category) continue;
+    const key = brandOf(p.title);
+    if (!key) continue;
+    const word = String(p.title).trim().replace(TYPE_PREFIX, "").split(/\s+/)[0];
+    const b = m.get(key) || { n: 0, names: new Map() };
+    b.n++;
+    if (word.toLowerCase() === key) b.names.set(word, (b.names.get(word) || 0) + 1);
+    m.set(key, b);
+  }
+  return [...m].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0])).slice(0, BRANDS_MAX).map(([key, b]) => {
+    const name = [...b.names].sort((x, y) => y[1] - x[1])[0]?.[0] || key.toUpperCase();
+    return { key, name, count: b.n };
+  });
+}
+export function renderBrands(products, category, tag) {
+  const root = category === "all" ? "" : "../";
+  return topBrands(products, category).map(({ name }) => {
+    const q = category === "all" ? name : `${SEARCH_WORD[category] || category} ${name}`;
+    const a = `<a href="${root}cari.html?q=${encodeURIComponent(q)}"${tag === "chip" ? ' class="brand-chip"' : ""}>${esc(name)}</a>`;
+    return tag === "li" ? `<li>${a}</li>` : a;
+  }).join("");
+}
+
+// pasang = content/pasang-ac.json (loadPasang), for the install price markers.
+export function expandProductMarkers(html, products, pasang = null) {
   return html
+    .replace(/<!--PASANG:table-->/g, () => renderPasangTable(pasang))
+    .replace(/<!--PASANG:json-->/g, () => pasangJson(pasang))
+    .replace(/<!--BRANDS:([a-z-]+):(li|chip)-->/g, (_, category, tag) => renderBrands(products, category, tag))
     .replace(/<!--PRODUCTS:([a-z-]+)-->/g, (_, category) => renderCategory(products, category))
     .replace(/<!--FEATURED-->([\s\S]*?)<!--\/FEATURED-->/g, (_, fallback) => renderFeatured(products) ?? fallback);
 }

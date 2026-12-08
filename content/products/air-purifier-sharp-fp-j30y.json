@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Purifier"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Purifier Sharp 23 m²",
+  "model": "FP-J30Y",
+  "photo": "/assets/uploads/produk-air-purifier-sharp-fp-j30y-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-purifier-sharp-fp-j30y-1.webp"
+  ],
+  "alt": "Air Purifier Sharp 23 m² FP-J30Y",
+  "description": "Fitur Utama:\n- Plasmacluster high density 7.000 ion/cm³\n- Filter HEPA\n- Mode anti debu (anti dust)\n- Aliran udara Coanda\n- Auto restart setelah listrik padam\n- Indikator ganti filter",
+  "specs": [
+    {
+      "label": "Luas Ruangan",
+      "value": "Hingga 23 m²"
+    },
+    {
+      "label": "Aliran Udara (maks)",
+      "value": "180 m³/jam"
+    },
+    {
+      "label": "Plasmacluster",
+      "value": "7.000 ion/cm³"
+    },
+    {
+      "label": "Filter",
+      "value": "HEPA"
+    },
+    {
+      "label": "Umur Filter",
+      "value": "Hingga 2 tahun"
+    },
+    {
+      "label": "Daya",
+      "value": "13 - 50 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "43,1 x 21,1 x 41,1 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "4 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Aqua blue (A) / hitam (B) / pink (P)"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa"
+    }
+  ],
+  "wa_message": "",
+  "order": 5401,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

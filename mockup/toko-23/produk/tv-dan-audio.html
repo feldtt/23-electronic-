@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jual TV & Audio di Ciputat — 23 Electronic</title>
+  <meta name="description" content="TV LED, Smart TV dan Google TV 24 sampai 65 inci, plus speaker dan soundbar, di 23 Electronic Ciputat. Tanya stok dan harga via WhatsApp.">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <div id="header"></div>
+  <div id="subnav"></div>
+
+  <div class="crumbs">
+    <div class="container">
+      <a href="../index.html">Beranda</a><span class="sep">›</span>
+      <a href="index.html">Produk</a><span class="sep">›</span>
+      <strong>TV &amp; Audio</strong>
+    </div>
+  </div>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>TV &amp; Audio</h1>
+      <p>TV LED, Smart TV dan Google TV dari 24 sampai 65 inci, plus speaker dan soundbar. Saring per ukuran, resolusi, jenis dan merek, lalu tanya stok ke admin.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!--PRODUCTS:tv-->
+
+      <div class="brand-block">
+        <h2 style="margin-top:40px;margin-bottom:12px;">Merek yang Biasa Tersedia</h2>
+        <div class="brand-strip"><!--BRANDS:tv:chip--></div>
+      </div>
+
+      <div class="notice notice-info" style="margin-top:32px;">
+        <strong>Stok bisa berubah cepat.</strong>
+        Konfirmasi ketersediaan ukuran dan tipe ke admin via WhatsApp sebelum datang ke toko.
+      </div>
+    </div>
+  </section>
+
+  <div id="cta"></div>
+  <div id="footer"></div>
+
+  <script>window.__page = { active: 'produk', basePath: '../' };</script>
+  <script src="../assets/partials.js"></script>
+  <script>
+    document.querySelectorAll('.wa-link').forEach(a => {
+      const msg = encodeURIComponent(a.dataset.msg || 'Halo 23 Electronic');
+      const base = window.__waLink.split('?')[0];
+      a.href = `${base}?text=${msg}`;
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+  </script>
+</body>
+</html>

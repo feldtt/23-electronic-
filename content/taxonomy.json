@@ -14,20 +14,17 @@
     },
     {
       "v": "tv",
-      "l": "TV"
+      "l": "TV & Audio"
     },
     {
-      "v": "air-cooler",
-      "l": "Air Cooler"
-    },
-    {
-      "v": "air-purifier",
-      "l": "Air Purifier"
+      "v": "elektronik-rumah",
+      "l": "Elektronik Rumah"
     }
   ],
   "groups": [
     "Kulkas 1 Pintu",
     "Kulkas 2 Pintu",
+    "Side by Side",
     "Showcase 1 Pintu",
     "Showcase 2 Pintu",
     "Showcase 3 Pintu",
@@ -60,6 +57,15 @@
     "Android TV",
     "OLED",
     "QLED",
-    "Mini-LED"
+    "Mini-LED",
+    "Speaker",
+    "Soundbar",
+    "Dispenser",
+    "Dispenser Galon Bawah",
+    "Dispenser Galon Atas",
+    "Dispenser Duo Galon",
+    "Air Cooler",
+    "Air Purifier",
+    "Kompor Gas"
   ]
 }

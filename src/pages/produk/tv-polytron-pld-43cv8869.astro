@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-polytron-pld-43cv8869.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-polytron-pld-43cv8869-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Polytron 43 Inch Smart TV","mpn":"PLD 43CV8869","description":"Polytron Smart Lite Digital TV 43 inci Full HD (1920 x 1080) dengan Google Assistant, DVB-T2, dan garansi 5 tahun.\n\nFitur Utama:\n- Smart TV Lite dengan antarmuka sederhana dan kontrol suara Google Assistant\n- Digital TV (DVB-T2), siaran digital gratis tanpa langganan\n- Screen casting dari ponsel lewat aplikasi CAST\n- Browser TV bawaan\n- Aplikasi YouTube dan VIDIO\n- Gratis Vidio Platinum 12 bulan\n- Garansi 5 tahun (panel LED, kerusakan petir, suku cadang, servis, remote)","image":["http://localhost:4321/assets/uploads/produk-tv-polytron-pld-43cv8869-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Polytron 43 Inch Smart TV","mpn":"PLD 43CV8869","description":"Polytron Smart Lite Digital TV 43 inci Full HD (1920 x 1080) dengan Google Assistant, DVB-T2, dan garansi 5 tahun.\n\nFitur Utama:\n- Smart TV Lite dengan antarmuka sederhana dan kontrol suara Google Assistant\n- Digital TV (DVB-T2), siaran digital gratis tanpa langganan\n- Screen casting dari ponsel lewat aplikasi CAST\n- Browser TV bawaan\n- Aplikasi YouTube dan VIDIO\n- Gratis Vidio Platinum 12 bulan\n- Garansi 5 tahun (panel LED, kerusakan petir, suku cadang, servis, remote)","image":["http://localhost:4321/assets/uploads/produk-tv-polytron-pld-43cv8869-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>Polytron 43 Inch Smart TV</strong>
     </div>
   </div>
@@ -154,10 +154,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

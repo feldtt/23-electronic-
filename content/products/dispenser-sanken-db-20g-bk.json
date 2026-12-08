@@ -1,0 +1,68 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Kompresor",
+  "model": "DB-20G-BK",
+  "photo": "/assets/uploads/produk-dispenser-sanken-db-20g-bk-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-db-20g-bk-1.webp"
+  ],
+  "alt": "Dispenser Sanken DB-20G-BK",
+  "description": "Fitur Utama:\n- Pendingin kompresor\n- 3 tangki stainless (dingin, panas, normal)\n- Mode super hot 95 - 96 °C\n- UV Sterilizer\n- Water Sensor: pompa berhenti saat galon habis\n- Eco Switch\n- Display LED\n- Troli galon\n- Panel depan kaca",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "85 - 92 °C (super hot 95 - 96 °C)"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "6 - 11 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "400 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "75 Watt"
+    },
+    {
+      "label": "Daya Pompa",
+      "value": "7 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "33 x 36,5 x 105 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "19,3 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Kaca hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5115,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

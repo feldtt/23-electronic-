@@ -11,7 +11,7 @@
   <meta property="og:url" content="http://localhost:4321/produk/tv-samsung-qa65qn70fakxxd.html">
   <meta property="og:image" content="http://localhost:4321/assets/uploads/produk-tv-samsung-qa65qn70fakxxd-1.webp">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Samsung 65 Inch Smart TV","mpn":"QA65QN70FAKXXD","description":"Samsung Neo QLED QN70F 65 inci 4K (3840 x 2160) dengan Quantum Mini LED dan NQ4 AI Gen2 Processor untuk gambar terang dan kontras tajam.\n\nFitur Utama:\n- Samsung Vision AI dengan 4K AI Upscaling\n- Quantum Matrix Technology Slim (Quantum Mini LED) dan Neo Quantum HDR\n- Motion Xcelerator 144Hz, FreeSync Premium Pro, dan Game Bar untuk gaming\n- Q-Symphony, Adaptive Sound Pro, dan Active Voice Amplifier Pro\n- Desain AirSlim\n- Remote SolarCell bertenaga cahaya\n- SmartThings, Bixby, Art Store, dan Samsung TV Plus\n- Samsung Knox dan One UI Tizen","image":["http://localhost:4321/assets/uploads/produk-tv-samsung-qa65qn70fakxxd-1.webp"],"category":"TV & Elektronik"}</script>
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Samsung 65 Inch Smart TV","mpn":"QA65QN70FAKXXD","description":"Samsung Neo QLED QN70F 65 inci 4K (3840 x 2160) dengan Quantum Mini LED dan NQ4 AI Gen2 Processor untuk gambar terang dan kontras tajam.\n\nFitur Utama:\n- Samsung Vision AI dengan 4K AI Upscaling\n- Quantum Matrix Technology Slim (Quantum Mini LED) dan Neo Quantum HDR\n- Motion Xcelerator 144Hz, FreeSync Premium Pro, dan Game Bar untuk gaming\n- Q-Symphony, Adaptive Sound Pro, dan Active Voice Amplifier Pro\n- Desain AirSlim\n- Remote SolarCell bertenaga cahaya\n- SmartThings, Bixby, Art Store, dan Samsung TV Plus\n- Samsung Knox dan One UI Tizen","image":["http://localhost:4321/assets/uploads/produk-tv-samsung-qa65qn70fakxxd-1.webp"],"category":"TV & Audio"}</script>
 </head>
 <body>
   <div id="topbar"></div>
@@ -22,7 +22,7 @@
     <div class="container">
       <a href="../index.html">Beranda</a><span class="sep">›</span>
       <a href="index.html">Produk</a><span class="sep">›</span>
-      <a href="tv-dan-elektronik-rumah.html">TV &amp; Elektronik</a><span class="sep">›</span>
+      <a href="tv-dan-audio.html">TV &amp; Audio</a><span class="sep">›</span>
       <strong>Samsung 65 Inch Smart TV</strong>
     </div>
   </div>
@@ -166,10 +166,11 @@
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
       var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent };
+      var ip = document.getElementById('pdInstallPrice');
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
-        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang.' : ', unit saja tanpa jasa pasang.');
+        return S.msg.replace(/[.\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\+\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
       }
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;

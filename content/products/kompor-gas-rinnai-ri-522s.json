@@ -1,0 +1,72 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Kompor Gas"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Kompor Gas Rinnai 2 Tungku Ceflon",
+  "model": "RI-522S",
+  "photo": "/assets/uploads/produk-kompor-gas-rinnai-ri-522s-1.webp",
+  "photos": [
+    "/assets/uploads/produk-kompor-gas-rinnai-ri-522s-1.webp"
+  ],
+  "alt": "Kompor Gas Rinnai 2 Tungku Ceflon RI-522S",
+  "description": "Fitur Utama:\n- Top plate Ceflon: lebih tahan panas dan mudah dibersihkan\n- Desain batik Parang khas Indonesia\n- Kepala tungku titanium ceramic coating\n- Tungku stainless steel SUS 304\n- Api Sun Burner\n- Child lock safety",
+  "specs": [
+    {
+      "label": "Jumlah Tungku",
+      "value": "2"
+    },
+    {
+      "label": "Top Plate",
+      "value": "Ceflon"
+    },
+    {
+      "label": "Kepala Tungku",
+      "value": "Titanium ceramic coating"
+    },
+    {
+      "label": "Jenis Api",
+      "value": "Sun Burner"
+    },
+    {
+      "label": "Konsumsi Gas",
+      "value": "1,9 kW"
+    },
+    {
+      "label": "Sumber Energi",
+      "value": "LPG tekanan rendah"
+    },
+    {
+      "label": "Tatakan Kuali",
+      "value": "Plat baja enamel (4 kaki)"
+    },
+    {
+      "label": "Keamanan",
+      "value": "Child lock"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "70,2 x 39,6 x 14,9 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "3,5 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Black gloss"
+    },
+    {
+      "label": "Garansi",
+      "value": "1 Tahun Sparepart + Jasa + 5 Tahun Katup Gas + 5 Tahun Tungku"
+    }
+  ],
+  "wa_message": "",
+  "order": 5501,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

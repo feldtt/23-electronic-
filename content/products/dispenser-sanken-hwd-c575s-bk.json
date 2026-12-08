@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Kompresor",
+  "model": "HWD-C575S-BK",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-c575s-bk-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-c575s-bk-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-C575S-BK",
+  "description": "Fitur Utama:\n- Pendingin kompresor\n- Low Watt\n- Display LED\n- Panel depan stainless",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "85 °C"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "9 - 10 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "170 - 350 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "75 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "32 x 34 x 106 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "17 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Stainless / piano black"
+    }
+  ],
+  "wa_message": "",
+  "order": 5112,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

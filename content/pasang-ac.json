@@ -1,0 +1,24 @@
+{
+  "included_m": 3,
+  "includes": ["Jasa pasang", "Vakum", "Pipa tembaga 3 m", "Kabel AC", "Selang drain", "Bracket outdoor", "Duct tape"],
+  "bands": [
+    {
+      "label": "1/2 – 1 PK",
+      "min_pk": 0.5,
+      "max_pk": 1,
+      "pipe": "0,4 mm",
+      "pipe_mm": 0.4,
+      "price": { "standard": 500000, "inverter": 550000 },
+      "per_meter": { "standard": 150000, "inverter": 175000 }
+    },
+    {
+      "label": "1,5 – 2,5 PK",
+      "min_pk": 1.5,
+      "max_pk": 2.5,
+      "pipe": "0,6 mm Artic",
+      "pipe_mm": 0.6,
+      "price": { "standard": 850000, "inverter": 900000 },
+      "per_meter": { "standard": 175000, "inverter": 200000 }
+    }
+  ]
+}

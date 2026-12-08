@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSearchIndex, expandProductMarkers, loadProducts, renderDetailPages } from "./render-products.mjs";
 import { readPopularSearches } from "./render/popular.mjs";
+import { loadPasang } from "./render/pasang.mjs";
 
 // T23_SITE_ROOT: build another copy of the project (the admin tests publish into a temp folder).
 const repoRoot = process.env.T23_SITE_ROOT ? path.resolve(process.env.T23_SITE_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,7 @@ const pagesRoot = path.join(repoRoot, "src", "pages");
 const publicRoot = path.join(repoRoot, "public");
 
 const products = loadProducts(repoRoot);
+const pasang = loadPasang(repoRoot);
 
 // Design artifacts that must NOT be copied into the deployed site.
 const SKIP_ENTRIES = new Set(["screenshots", ".thumbnail"]);
@@ -97,12 +99,12 @@ for (const sourcePath of walkHtmlFiles(mockupRoot)) {
   const astroPath = toAstroPath(relativePath);
 
   mkdirSync(path.dirname(astroPath), { recursive: true });
-  const html = expandProductMarkers(readFileSync(sourcePath, "utf8"), products);
+  const html = expandProductMarkers(readFileSync(sourcePath, "utf8"), products, pasang);
   writeFileSync(astroPath, preserveScripts(html));
 }
 
 // One detail page per published product: produk/<id>.html (the id is the content file name).
-for (const { id, html } of renderDetailPages(products)) {
+for (const { id, html } of renderDetailPages(products, pasang)) {
   const astroPath = path.join(pagesRoot, "produk", `${id}.astro`);
   mkdirSync(path.dirname(astroPath), { recursive: true });
   writeFileSync(astroPath, preserveScripts(html));

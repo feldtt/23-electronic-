@@ -1,0 +1,52 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Air Cooler"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Air Cooler Polytron 3 Liter",
+  "model": "PCA 200D",
+  "photo": "/assets/uploads/produk-air-cooler-polytron-pca-200d-1.webp",
+  "photos": [
+    "/assets/uploads/produk-air-cooler-polytron-pca-200d-1.webp"
+  ],
+  "alt": "Air Cooler Polytron 3 Liter PCA 200D",
+  "description": "Fitur Utama:\n- Ice Cool Humidification: mendinginkan udara sekaligus menjaga kelembapan ruangan\n- Big & Wide Air Flow: udara sejuk merata ke seluruh ruangan\n- Digital touch panel\n- Remote control: on/off, suhu, kecepatan kipas dan timer\n- Aroma diffuser (aroma therapy)\n- Layar LED\n- Mode swing\n- Tangki air besar, jarang isi ulang",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Tower air cooler"
+    },
+    {
+      "label": "Tangki Air",
+      "value": "3 Liter"
+    },
+    {
+      "label": "Daya",
+      "value": "60 Watt"
+    },
+    {
+      "label": "Ice Pack",
+      "value": "2 buah"
+    },
+    {
+      "label": "Remote",
+      "value": "Ada"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "29 x 29 x 97,5 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "4,5 Kg"
+    }
+  ],
+  "wa_message": "",
+  "order": 5303,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

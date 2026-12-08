@@ -1,0 +1,64 @@
+{
+  "category": "elektronik-rumah",
+  "group": [
+    "Dispenser Galon Bawah"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Dispenser Sanken Kompresor",
+  "model": "HWD-C500E",
+  "photo": "/assets/uploads/produk-dispenser-sanken-hwd-c500e-1.webp",
+  "photos": [
+    "/assets/uploads/produk-dispenser-sanken-hwd-c500e-1.webp"
+  ],
+  "alt": "Dispenser Sanken HWD-C500E",
+  "description": "Fitur Utama:\n- Pendingin kompresor (Comprecool)\n- Mode super hot 88 °C\n- Display LED\n- Troli galon: galon mudah dipasang",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Galon bawah"
+    },
+    {
+      "label": "Pendingin",
+      "value": "Kompresor (Comprecool)"
+    },
+    {
+      "label": "Pilihan Air",
+      "value": "Panas, normal, dingin"
+    },
+    {
+      "label": "Suhu Panas",
+      "value": "80 °C (super hot 88 °C)"
+    },
+    {
+      "label": "Suhu Dingin",
+      "value": "9 - 10 °C"
+    },
+    {
+      "label": "Daya Pemanas",
+      "value": "350 Watt"
+    },
+    {
+      "label": "Daya Pendingin",
+      "value": "70 Watt"
+    },
+    {
+      "label": "Dimensi (p x l x t)",
+      "value": "32,5 x 36 x 105 cm"
+    },
+    {
+      "label": "Berat",
+      "value": "15 Kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Hitam"
+    }
+  ],
+  "wa_message": "",
+  "order": 5111,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}

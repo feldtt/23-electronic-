@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jasa Pasang AC — 23 Electronic</title>
-  <meta name="description" content="Atur sendiri jasa pasang AC: paket lengkap atau jasa satuan, pilih pipa, panjang pemasangan, dan tambahan. Kirim pesanan lewat WhatsApp.">
+  <meta name="description" content="Jasa pasang AC di Ciputat mulai Rp 500.000 (1/2 – 1 PK, pipa 3 m, vakum, bracket). Hitung sendiri estimasi biaya pasang dan pipa tambahan, lalu pesan lewat WhatsApp.">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
   <section class="page-header">
     <div class="container">
       <h1>Jasa Pasang AC</h1>
-      <p>Pilih paket lengkap, atau beli jasa satuan saja. Atur pipa dan tambahan sesuai kebutuhan, lalu kirim pesanan ke admin lewat WhatsApp.</p>
+      <p>Paket pasang mulai Rp 500.000, sudah termasuk pipa 3 m, vakum, dan bracket. Pilih AC dan jarak pemasangan, estimasi biaya langsung keluar. Kirim pesanan ke admin lewat WhatsApp.</p>
     </div>
   </section>
 
@@ -38,10 +38,7 @@
               <button type="button" class="ins-mode on" data-v="paket"><b>Paket Lengkap</b><span>Jasa pasang, vakum, pipa + kabel + selang, bracket outdoor</span></button>
               <button type="button" class="ins-mode" data-v="satuan"><b>Jasa Satuan</b><span>Pilih sendiri jasa dan bahan yang dibutuhkan</span></button>
             </div>
-            <div hidden>
-              <input type="hidden" id="iAc">
-              <select id="iPk"><option value="">Belum tahu</option><option>1/2 PK</option><option>3/4 PK</option><option>1 PK</option><option>1,5 PK</option><option>2 PK</option><option>2,5 PK</option><option>3 PK</option></select>
-            </div>
+            <input type="hidden" id="iAc">
             <div class="ins-pick" id="insPick">
               <button type="button" class="ins-pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickPanel">
                 <span class="ins-pick-main"><small>AC yang dipasang</small><b id="pickName">Pilih AC (opsional)</b></span>
@@ -58,21 +55,30 @@
                 <div class="ins-pick-foot"><span id="pickCount"></span><button type="button" id="pickClear">Kosongkan pilihan</button></div>
               </div>
             </div>
+            <div class="ins-spec">
+              <label class="ins-f">Kapasitas AC
+                <select id="iPk"><option value="">Belum tahu</option><option>1/2 PK</option><option>3/4 PK</option><option>1 PK</option><option>1,5 PK</option><option>2 PK</option><option>2,5 PK</option><option>3 PK</option></select>
+              </label>
+              <div class="ins-f">Jenis AC
+                <div class="ins-seg" id="iType" role="group" aria-label="Jenis AC"><button type="button" data-v="Standard" class="on" aria-pressed="true">Standard</button><button type="button" data-v="Inverter" aria-pressed="false">Inverter</button></div>
+              </div>
+            </div>
           </div>
 
           <div class="ins-card" id="boxPaket">
             <h2>2. Atur paket</h2>
             <div class="ins-f">Pilih pipa
               <div class="ins-pipes" id="iPipe">
-                <button type="button" class="ins-pipe on" data-v="Basic (0,50 mm)"><b>Basic</b><span>Tebal 0,50 mm</span></button>
-                <button type="button" class="ins-pipe" data-v="Premium (0,60 mm)"><b>Premium</b><span>Tebal 0,60 mm</span></button>
-                <button type="button" class="ins-pipe" data-v="Elite (0,76 mm)"><b>Elite</b><span>Tebal 0,76 mm, paling awet anti bocor</span></button>
+                <button type="button" class="ins-pipe on" data-v="std"><b>Standar</b><span id="pipeStd">Termasuk paket</span></button>
+                <button type="button" class="ins-pipe" data-v="0,50" data-mm="0.5"><b>Basic 0,50 mm</b><span>Upgrade, biaya dikonfirmasi admin</span></button>
+                <button type="button" class="ins-pipe" data-v="0,60" data-mm="0.6"><b>Premium 0,60 mm</b><span>Upgrade, biaya dikonfirmasi admin</span></button>
+                <button type="button" class="ins-pipe" data-v="0,76" data-mm="0.76"><b>Elite 0,76 mm</b><span>Paling awet anti bocor. Upgrade, biaya dikonfirmasi admin</span></button>
               </div>
-              <small>Merk pipa mengikuti ketersediaan stok.</small>
+              <small>Pipa standar: 0,4 mm untuk 1/2 – 1 PK, 0,6 mm Artic untuk 1,5 – 2,5 PK. Merk pipa mengikuti ketersediaan stok.</small>
             </div>
             <div class="ins-f">Jarak unit dalam ke unit luar
               <div class="ins-qty" id="qLen"><button type="button" data-d="-1" aria-label="Kurangi">−</button><output>3</output><span>meter</span><button type="button" data-d="1" aria-label="Tambah">+</button></div>
-              <small>Paket sudah termasuk 3 meter. Lebih dari 3 meter: ada biaya pipa, kabel, dan jasa tarik tambahan, dihitung admin.</small>
+              <small id="lenNote">Paket sudah termasuk 3 meter. Lebih dari 3 meter: biaya per meter sesuai kapasitas dan jenis AC.</small>
             </div>
             <div class="ins-f">Termasuk dalam paket
               <ul class="ins-inc">
@@ -98,10 +104,26 @@
             <h2>Ringkasan Pesanan</h2>
             <ul id="sumList"></ul>
             <div class="ins-total"><span>Estimasi harga</span><b id="sumTotal">Dikonfirmasi admin</b></div>
+            <p class="ins-part" id="sumPart" hidden>Belum termasuk item bertanda "Hubungi kami".</p>
             <p class="ins-note">Harga final dikonfirmasi admin via WhatsApp setelah cek lokasi dan kebutuhan.</p>
             <a href="#" id="insWa" class="btn btn-wa" style="width:100%;justify-content:center">Pesan via WhatsApp</a>
           </div>
         </aside>
+      </div>
+
+      <div class="pasang-list">
+        <h2>Daftar Harga Jasa Pasang AC</h2>
+        <table class="price-table pasang-table">
+            <thead><tr><th>Jasa pasang AC</th><th>AC Standard</th><th>AC Inverter</th></tr></thead>
+            <tbody>
+              <tr><td>Paket pasang 1/2 – 1 PK<br><small>Pipa 0,4 mm, 3 m</small></td><td class="price-cell">Rp 500.000</td><td class="price-cell">Rp 550.000</td></tr>
+              <tr><td>Tambahan pipa per meter (1/2 – 1 PK)<br><small>Mulai meter ke-4</small></td><td class="price-cell">Rp 150.000</td><td class="price-cell">Rp 175.000</td></tr>
+              <tr><td>Paket pasang 1,5 – 2,5 PK<br><small>Pipa 0,6 mm Artic, 3 m</small></td><td class="price-cell">Rp 850.000</td><td class="price-cell">Rp 900.000</td></tr>
+              <tr><td>Tambahan pipa per meter (1,5 – 2,5 PK)<br><small>Mulai meter ke-4</small></td><td class="price-cell">Rp 175.000</td><td class="price-cell">Rp 200.000</td></tr>
+              <tr><td>AC 3 PK</td><td class="price-cell" colspan="2">Hubungi kami</td></tr>
+            </tbody>
+          </table>
+          <p class="pasang-inc">Paket termasuk: jasa pasang, vakum, pipa tembaga 3 m, kabel AC, selang drain, bracket outdoor, duct tape.</p>
       </div>
 
       <div class="notice" style="margin-top:28px;max-width:760px;">
@@ -114,21 +136,28 @@
   <div id="cta"></div>
   <div id="footer"></div>
 
+  <script is:inline type="application/json" id="pasangData">{"included_m":3,"includes":["Jasa pasang","Vakum","Pipa tembaga 3 m","Kabel AC","Selang drain","Bracket outdoor","Duct tape"],"bands":[{"label":"1/2 – 1 PK","min_pk":0.5,"max_pk":1,"pipe":"0,4 mm","pipe_mm":0.4,"price":{"standard":500000,"inverter":550000},"per_meter":{"standard":150000,"inverter":175000}},{"label":"1,5 – 2,5 PK","min_pk":1.5,"max_pk":2.5,"pipe":"0,6 mm Artic","pipe_mm":0.6,"price":{"standard":850000,"inverter":900000},"per_meter":{"standard":175000,"inverter":200000}}]}</script>
   <script is:inline>window.__page = { active: 'produk', basePath: '' };</script>
   <script is:inline src="/assets/partials.js"></script>
   <script is:inline>
     (function () {
+      // Package prices per PK band and AC type: content/pasang-ac.json (owner), put in #pasangData at import.
+      var P = null;
+      try { P = JSON.parse(document.getElementById('pasangData').textContent); } catch (e) {}
+      P = P || { included_m: 3, bands: [] };
+      var type = 'Standard';
       // Harga tiap item. null = belum di-set (tampil "Hubungi kami"). Isi angka (rupiah) untuk mengaktifkan estimasi.
       // unit: 'set' | 'meter' | 'roll'
       var ITEMS = [
         { id: 'jasa',    name: 'Jasa pasang AC baru',            unit: 'set',   price: null, mode: 'satuan', base: true, note: 'Sudah termasuk vakum. Belum termasuk material.' },
         { id: 'jasalama', name: 'Jasa pasang AC bekas / lama',   unit: 'set',   price: null, mode: 'satuan', note: 'Belum termasuk material dan vakum.' },
         { id: 'pipa',    name: 'Pipa tembaga AC',                unit: 'meter', price: null, mode: 'satuan', note: 'Sesuai pilihan pipa di atas.' },
-        { id: 'kabel',   name: 'Kabel AC isi 3',                 unit: 'meter', price: null, mode: 'both',   note: 'Panjang kabel mengikuti panjang pipa.' },
-        { id: 'drain',   name: 'Pipa drain (selang)',            unit: 'meter', price: null, mode: 'both' },
+        // Paket: kabel, selang, duct tape and the extra metres are in the package / per-meter price, so satuan only.
+        { id: 'kabel',   name: 'Kabel AC isi 3',                 unit: 'meter', price: null, mode: 'satuan', note: 'Panjang kabel mengikuti panjang pipa.' },
+        { id: 'drain',   name: 'Pipa drain (selang)',            unit: 'meter', price: null, mode: 'satuan' },
         { id: 'bracket', name: 'Bracket outdoor',                unit: 'set',   price: null, mode: 'satuan' },
-        { id: 'tape',    name: 'Duct tape',                      unit: 'roll',  price: null, mode: 'both',   note: 'Setiap 5 m pipa butuh 1 roll.' },
-        { id: 'tarik',   name: 'Jasa tarik pipa',                unit: 'meter', price: null, mode: 'both',   note: 'Dikenakan jika pipa lebih panjang dari standar.' },
+        { id: 'tape',    name: 'Duct tape',                      unit: 'roll',  price: null, mode: 'satuan', note: 'Setiap 5 m pipa butuh 1 roll.' },
+        { id: 'tarik',   name: 'Jasa tarik pipa',                unit: 'meter', price: null, mode: 'satuan', note: 'Dikenakan jika pipa lebih panjang dari standar.' },
         { id: 'freon',   name: 'Tambah freon',                   unit: 'set',   price: null, mode: 'both',   note: 'Disarankan jika pipa lebih dari 10 m.' },
         { id: 'flush',   name: 'Flushing pipa lama + vakum',     unit: 'set',   price: null, mode: 'both',   note: 'Untuk pipa lama yang dipakai ulang.' },
         { id: 'bongkar', name: 'Bongkar AC lama',                unit: 'set',   price: null, mode: 'both' },
@@ -139,11 +168,9 @@
         { id: 'power',   name: 'Kabel power',                    unit: 'meter', price: null, mode: 'both' },
         { id: 'mcb',     name: 'MCB',                            unit: 'pcs',   price: null, mode: 'both' }
       ];
-      var PIPE_PRICE = { 'Basic (0,50 mm)': null, 'Premium (0,60 mm)': null, 'Elite (0,76 mm)': null }; // harga paket per pilihan pipa
-      var PAKET_PRICE = null; // harga dasar paket lengkap (3 m)
-
       var $ = function (id) { return document.getElementById(id); };
-      var mode = 'paket', pipe = 'Basic (0,50 mm)', len = 3;
+      var INC = P.included_m || 3; // metres of pipe in the package
+      var mode = 'paket', pipe = 'std', len = INC;
       var sel = {}; // id -> qty
       var rp = function (n) { return 'Rp ' + n.toLocaleString('id-ID'); };
 
@@ -166,8 +193,21 @@
         if (pk) Array.prototype.forEach.call($('iPk').options, function (o) { if (o.value && o.value.replace(',', '.').toLowerCase() === pk.replace(',', '.').toLowerCase()) $('iPk').value = o.value; });
         $('pickName').textContent = name || 'Pilih AC (opsional)';
         $('pickPk').textContent = $('iPk').value || (pk && name ? pk : '-');
+        // AC titles end in "Standard" or "Inverter".
+        if (/inverter/i.test(name || '')) setType('Inverter'); else if (/standard/i.test(name || '')) setType('Standard');
         if (insReady) refresh();
       }
+      function setType(v) {
+        type = v;
+        document.querySelectorAll('#iType button').forEach(function (b) { var on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      }
+      // The price band of the chosen PK, null when unknown or without a fixed price (3 PK).
+      function band() {
+        if (!$('iPk').value) return null;
+        var v = pkVal($('iPk').value);
+        return P.bands.filter(function (b) { return v >= b.min_pk && v <= b.max_pk; })[0] || null;
+      }
+      var typeKey = function () { return type === 'Inverter' ? 'inverter' : 'standard'; };
       function togglePanel(open) {
         $('pickPanel').hidden = !open;
         $('pickBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -235,8 +275,12 @@
       function lines() {
         var out = [];
         if (mode === 'paket') {
-          out.push({ t: 'Paket lengkap pasang AC (pipa ' + pipe + ', ' + len + ' m)', price: (PAKET_PRICE == null || PIPE_PRICE[pipe] == null) ? null : PAKET_PRICE + PIPE_PRICE[pipe] });
-          if (len > 3) out.push({ t: 'Tambahan jarak ' + (len - 3) + ' m (pipa, kabel, jasa tarik)', price: null });
+          var b = band(), k = typeKey();
+          out.push(b
+            ? { t: 'Paket pasang AC ' + b.label + ' ' + type + ' (pipa ' + b.pipe + ', ' + INC + ' m)', price: b.price[k] }
+            : { t: 'Paket pasang AC' + ($('iPk').value ? ' ' + $('iPk').value + ' ' + type : '') + ' (' + INC + ' m)', price: null });
+          if (pipe !== 'std') out.push({ t: 'Upgrade pipa ke ' + pipe + ' mm', price: null });
+          if (len > INC) out.push({ t: 'Tambahan pipa ' + (len - INC) + ' m' + (b ? ' (' + rp(b.per_meter[k]) + '/m)' : ''), price: b ? (len - INC) * b.per_meter[k] : null });
         }
         visible().forEach(function (x) {
           if (!(sel[x.id] > 0)) return;
@@ -248,12 +292,19 @@
       function refresh() {
         var L = lines();
         $('sumList').innerHTML = L.length ? L.map(function (l) { return '<li><span>' + l.t + '</span><em>' + (l.price == null ? 'Hubungi kami' : rp(l.price)) + '</em></li>'; }).join('') : '<li class="empty">Belum ada yang dipilih</li>';
-        var allPriced = L.length && L.every(function (l) { return l.price != null; });
-        $('sumTotal').textContent = allPriced ? rp(L.reduce(function (s, l) { return s + l.price; }, 0)) : 'Dikonfirmasi admin';
+        // Sum of the priced lines; lines without a fixed price are left to the admin.
+        var priced = L.filter(function (l) { return l.price != null; });
+        var total = priced.length ? rp(priced.reduce(function (s, l) { return s + l.price; }, 0)) : 'Dikonfirmasi admin';
+        var partial = priced.length > 0 && priced.length < L.length;
+        $('sumTotal').textContent = total;
+        $('sumPart').hidden = !partial;
+        drawPipes();
         var msg = ['Halo 23 Electronic, saya mau pesan jasa pasang AC (' + (mode === 'paket' ? 'paket lengkap' : 'jasa satuan') + ').'];
         if ($('iAc').value.trim()) msg.push('AC: ' + $('iAc').value.trim());
         if ($('iPk').value) msg.push('Kapasitas: ' + $('iPk').value);
-        if (L.length) { msg.push('', 'Pesanan:'); L.forEach(function (l) { msg.push('- ' + l.t); }); }
+        msg.push('Jenis: ' + type);
+        if (L.length) { msg.push('', 'Pesanan:'); L.forEach(function (l) { msg.push('- ' + l.t + (l.price != null ? ': ' + rp(l.price) : '')); }); }
+        if (priced.length) msg.push('', 'Estimasi: ' + total + (partial ? ' (belum termasuk item lain)' : ''));
         if ($('iNote').value.trim()) msg.push('', 'Catatan: ' + $('iNote').value.trim());
         msg.push('', 'Mohon info harga dan jadwalnya.');
         $('insWa').href = window.__waUrl ? window.__waUrl(msg.join('\n')) : '#';
@@ -275,13 +326,28 @@
         insReady = true;
       drawAdd(); refresh();
       });
+      // Standard pipe follows the PK band; only thicker pipes are offered as an upgrade.
+      function drawPipes() {
+        var b = band(), k = typeKey();
+        $('pipeStd').textContent = b ? b.pipe + ', termasuk paket' : 'Ikut kapasitas AC, termasuk paket';
+        document.querySelectorAll('#iPipe .ins-pipe[data-mm]').forEach(function (x) {
+          x.hidden = !!b && Number(x.dataset.mm) <= b.pipe_mm;
+          if (x.hidden && pipe === x.dataset.v) pipe = 'std';
+        });
+        document.querySelectorAll('#iPipe .ins-pipe').forEach(function (x) { x.classList.toggle('on', x.dataset.v === pipe); });
+        $('lenNote').textContent = 'Paket sudah termasuk ' + INC + ' meter. Lebih dari ' + INC + ' meter: ' + (b ? rp(b.per_meter[k]) + ' per meter.' : 'biaya per meter sesuai kapasitas dan jenis AC.');
+      }
       $('iPipe').addEventListener('click', function (e) {
         var b = e.target.closest('.ins-pipe'); if (!b) return;
         pipe = b.dataset.v;
-        document.querySelectorAll('.ins-pipe').forEach(function (x) { x.classList.toggle('on', x === b); });
         refresh();
       });
-      stepper($('qLen'), function () { return len; }, function (v) { len = v; refresh(); }, 3, 20);
+      $('iType').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        setType(b.dataset.v); refresh();
+      });
+      $('iPk').addEventListener('change', function () { $('pickPk').textContent = $('iPk').value || '-'; refresh(); });
+      stepper($('qLen'), function () { return len; }, function (v) { len = v; refresh(); }, INC, 20);
 
       $('addList').addEventListener('change', function (e) {
         var row = e.target.closest('.ins-it'); if (!row || e.target.type !== 'checkbox') return;

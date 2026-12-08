@@ -1,0 +1,77 @@
+{
+  "category": "kulkas",
+  "group": [
+    "Side by Side",
+    "Kulkas 2 Pintu"
+  ],
+  "series": "",
+  "variant": "",
+  "title": "Kulkas GEA 2 Pintu 472L",
+  "model": "G2D-472.R",
+  "photo": "/assets/uploads/produk-kulkas-gea-g2d-472r-1.webp",
+  "photos": [
+    "/assets/uploads/produk-kulkas-gea-g2d-472r-1.webp"
+  ],
+  "alt": "Kulkas side by side GEA G2D-472.R black inox 472 liter",
+  "description": "Kulkas side by side 472 liter, pintu Black Inox, kompresor inverter.\n- Kompresor inverter: hemat listrik.\n- Kontrol suhu elektronik.\n- Layar LED di luar dan lampu interior.\n- Laci chiller/freezer dan rak pintu warna cool grey.\n- Super Freezer dan Power Cool.\n- DC centrifugal fan.\n- Twist ice maker (pembuat es putar).",
+  "specs": [
+    {
+      "label": "Tipe",
+      "value": "Side by side"
+    },
+    {
+      "label": "Kapasitas Total",
+      "value": "472 L"
+    },
+    {
+      "label": "Kapasitas Kulkas",
+      "value": "294 L"
+    },
+    {
+      "label": "Kapasitas Freezer",
+      "value": "178 L"
+    },
+    {
+      "label": "Daya",
+      "value": "150 Watt"
+    },
+    {
+      "label": "Kompresor",
+      "value": "Inverter"
+    },
+    {
+      "label": "Suhu",
+      "value": "Freezer -22 s/d -14 °C, kulkas +2 s/d +8 °C"
+    },
+    {
+      "label": "Refrigeran",
+      "value": "R600a"
+    },
+    {
+      "label": "Dimensi (L x D x T)",
+      "value": "90 x 59 x 177 cm"
+    },
+    {
+      "label": "Berat Bersih",
+      "value": "81 kg"
+    },
+    {
+      "label": "Warna",
+      "value": "Black Inox"
+    },
+    {
+      "label": "Fitur",
+      "value": "Electronic temperature control, External LED display, Super freezer, Power cool, DC centrifugal fan, Twist ice maker"
+    },
+    {
+      "label": "Garansi",
+      "value": "10 Tahun Kompresor"
+    }
+  ],
+  "wa_message": "",
+  "order": 1103,
+  "stock": null,
+  "price": 0,
+  "featured": false,
+  "published": true
+}
