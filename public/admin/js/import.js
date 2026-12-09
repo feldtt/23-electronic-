@@ -7,7 +7,7 @@ import { closeDrawer, drawer, ensureDrawer, scrim } from "./drawer.js";
 // =====================================================================
 // IMPORT / EXPORT (Excel or CSV)
 // =====================================================================
-const IMPORT_HEADERS = ['name', 'model', 'category', 'sub-category', 'series', 'variant', 'description', 'specs', 'stock', 'cost', 'price', 'discount', 'photo', 'alt', 'wa_message', 'featured', 'published'];
+const IMPORT_HEADERS = ['name', 'model', 'category', 'sub-category', 'series', 'variant', 'description', 'specs', 'stock', 'cost', 'price', 'discount', 'photo', 'alt', 'wa_message', 'cek gudang', 'featured', 'published'];
 const SAMPLE_ROWS = [
   ['AC Daikin 1/2 PK Inverter', 'FTKH15YV14', 'AC', 'Available AC Units', 'Daikin Alpha Inverter FTKH', '1/2 PK', 'AC split ½ PK · 350 W · R32', 'Daya Listrik (Watt): 350 Watt\nTipe Refrigerant: R-32', 5, 2850000, '', 300000, 'daikin.jpg, daikin-2.jpg', 'Daikin STC15YV', '', 'yes', 'yes'],
   ['Sharp Kulkas 1 Pintu', 'SJ-N162', 'Fridge', 'Fridge 1 Door; Fridge 2 Doors', '', '', '1-door fridge, 162 L', '', 3, 1500000, '', '', '', '', '', 'no', 'yes'],
@@ -76,7 +76,7 @@ async function readSheetFile(file) {
 }
 const exportGrid = () => [IMPORT_HEADERS, ...products.map((p) => [
   p.title, p.model || '', catLabel(p.category), groupsOf(p).join('; '), p.series || '', p.variant || '', p.description || '', specsText(p), p.stock ?? '', p.cost > 0 ? p.cost : '', p.price > 0 ? p.price : '', p.discount > 0 ? p.discount : '',
-  photosOf(p).map((x) => x.replace('/assets/uploads/', '')).join(', '), p.alt || '', p.wa_message || '', p.featured ? 'yes' : 'no', p.published === false ? 'no' : 'yes',
+  photosOf(p).map((x) => x.replace('/assets/uploads/', '')).join(', '), p.alt || '', p.wa_message || '', p.check_first ? 'yes' : 'no', p.featured ? 'yes' : 'no', p.published === false ? 'no' : 'yes',
 ])];
 
 export function openImport() {
@@ -88,7 +88,7 @@ export function openImport() {
     <div class="drawer-b imp">
       <div class="fld"><label>1. Get the template</label>
         <div class="imp-row"><button type="button" class="btn btn-ghost btn-sm" id="tplX">Excel template (.xlsx)</button><button type="button" class="btn btn-ghost btn-sm" id="tplC">CSV template</button><button type="button" class="btn btn-ghost btn-sm" id="expX">Export current products (.xlsx)</button><button type="button" class="btn btn-ghost btn-sm" id="expC">Export (.csv)</button></div>
-        <small>Columns: <b>name*</b> (without model and PK), model (sub heading, e.g. <b>FTKH15YV14</b>), <b>category*</b>, sub-category (separate several with <b>;</b>), series + variant (products with the same series name become one page with choice buttons, e.g. <b>1/2 PK</b>), description, specs (one <b>Label: value</b> per line inside the cell, shown as a table), stock, cost (modal in Rupiah, digits only; the price becomes cost + 600.000), price (only for products without a cost), discount (at most 300.000), photo (file name; several separated by <b>,</b>, the first is the main photo), alt, wa_message, featured (yes/no, shows on the home page), published (yes/no). New categories and sub-categories are created automatically. Tip: export, edit in Excel, then import with "Update it".</small></div>
+        <small>Columns: <b>name*</b> (without model and PK), model (sub heading, e.g. <b>FTKH15YV14</b>), <b>category*</b>, sub-category (separate several with <b>;</b>), series + variant (products with the same series name become one page with choice buttons, e.g. <b>1/2 PK</b>), description, specs (one <b>Label: value</b> per line inside the cell, shown as a table), stock, cost (modal in Rupiah, digits only; the price becomes cost + 600.000), price (only for products without a cost), discount (at most 300.000), photo (file name; several separated by <b>,</b>, the first is the main photo), alt, wa_message, cek gudang (yes/no: stock or price not sure, the website button says Tanya stok &amp; harga instead of Order), featured (yes/no, shows on the home page), published (yes/no). New categories and sub-categories are created automatically. Tip: export, edit in Excel, then import with "Update it".</small></div>
       <div class="fld"><label for="imp_photos">2. Photos (optional)</label><input type="file" id="imp_photos" accept="image/jpeg,image/png,image/webp" multiple><small id="imp_pstat">Select the image files named in the photo column. They are uploaded right away.</small></div>
       <div class="fld"><label for="imp_file">3. Spreadsheet file</label><input type="file" id="imp_file" accept=".xlsx,.xls,.csv,.txt"></div>
       <div class="fld"><label>If a product already exists (same name and category)</label>

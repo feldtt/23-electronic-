@@ -62,8 +62,10 @@
   ],
   "wa_message": "",
   "order": 1000,
-  "stock": null,
-  "price": 0,
+  "stock": 3,
+  "cost": 2000000,
+  "price": 2600000,
+  "discount": 0,
   "featured": false,
   "published": true
 }

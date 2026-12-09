@@ -73,8 +73,11 @@
   ],
   "wa_message": "",
   "order": 1000,
-  "stock": null,
+  "stock": 1,
+  "cost": 0,
   "price": 0,
+  "discount": 0,
+  "check_first": true,
   "featured": false,
   "published": true
 }

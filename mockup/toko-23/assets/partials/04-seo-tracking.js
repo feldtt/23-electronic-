@@ -11,7 +11,7 @@
     "telephone": "+62-811-1523-239",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Jl. Dewi Sartika, Cipayung / Ciputat",
+      "streetAddress": "23 Electronic",
       "addressLocality": "Ciputat",
       "addressRegion": "Tangerang Selatan",
       "addressCountry": "ID"

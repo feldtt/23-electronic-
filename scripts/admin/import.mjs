@@ -21,6 +21,7 @@ const IMPORT_COLS = {
   wa_message: ["wa_message", "whatsapp message", "wa message", "message", "pesan whatsapp"],
   published: ["published", "visible", "show", "tampil"],
   featured: ["featured", "unggulan", "produk unggulan"],
+  check_first: ["check_first", "cek gudang", "cek gudang dulu", "check first"],
   series: ["series", "seri"],
   variant: ["variant", "varian", "pilihan", "pk", "option"],
   model: ["model", "kode model", "tipe model", "sku", "sub heading", "subheading"],
@@ -108,6 +109,7 @@ export function importProducts({ rows, mode, dryRun }) {
       if (r.price !== "") next.price = parsePrice(r.price);
       if (r.cost !== "") next.cost = parsePrice(r.cost);
       if (r.discount !== "") next.discount = parsePrice(r.discount);
+      if (r.check_first !== undefined && r.check_first !== "") next.check_first = ["yes", "y", "true", "1", "ya"].includes(r.check_first.toLowerCase());
       if (r.featured !== "") next.featured = ["yes", "y", "true", "1", "ya"].includes(r.featured.toLowerCase());
       if (r.published !== "") next.published = !["no", "n", "false", "0", "hidden", "hide", "tidak"].includes(r.published.toLowerCase());
       else if (!match) next.published = true;

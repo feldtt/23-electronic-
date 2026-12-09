@@ -1,5 +1,5 @@
 // One detail page per product or series (produk/<id>.html), plus redirect pages for series members.
-import { CATEGORY_PAGES, SITE_URL, noPhotoIcon, defaultMessage, esc, formatPrice, requireTitle, soldOut } from "./common.mjs";
+import { CATEGORY_PAGES, SITE_URL, noPhotoIcon, defaultMessage, esc, formatPrice, orderable, requireTitle, soldOut } from "./common.mjs";
 import { allSoldOut, buildEntities, entityByOrder } from "./entities.mjs";
 import { isLiterLabels, shortLabels } from "./labels.mjs";
 import { WA_PATH, card } from "./cards.mjs";
@@ -42,7 +42,9 @@ function view(p, isSeries = false, pasang = null) {
     : `<div class="pd-price pd-price-ask">Cek harga via WA</div>`;
   const warrantyRow = p.specs.find((x) => /garansi/i.test(String(x.label)));
   const warranty = warrantyRow ? String(warrantyRow.value).trim() : "";
-  const cta = price ? "Pesan via WhatsApp" : "Tanya harga & stok via WhatsApp";
+  // Ready (price, in stock, not "Cek gudang dulu") = Order; otherwise the visitor asks first.
+  const cta = orderable(p) ? "Order via WhatsApp" : "Tanya stok & harga via WhatsApp";
+  const barCta = orderable(p) ? "Order" : "Tanya via WA";
   const stockBlock = soldOut(p)
     ? `<div class="pd-stock out">Stok habis</div>
           <p class="pd-note">Tanya inden atau produk pengganti lewat WhatsApp.</p>`
@@ -82,7 +84,7 @@ function view(p, isSeries = false, pasang = null) {
   return {
     id: p.id, title, model, sub, price, description, gallery,
     priceHtml: `${priceBlock}\n          ${stockBlock}`,
-    specs, desc, msg: defaultMessage(p), warranty, cta,
+    specs, desc, msg: defaultMessage(p), warranty, cta, barCta,
     install: p.category === "ac" ? installInfo(p, pasang) : null,
   };
 }
@@ -121,13 +123,13 @@ function renderDetailPage(e, entities, pasang) {
   const variantBlock = isSeries ? `
           <div class="pd-variants" role="group" aria-label="${vLabel}">
             <span class="pd-vlabel">${vLabel}</span>
-            ${e.members.map((m, i) => `<button type="button" class="pd-vbtn${i === 0 ? " on" : ""}" data-id="${esc(m.id)}" data-label="${esc(pdShort ? pdShort[i] : String(m.variant).trim())}" aria-pressed="${i === 0 ? "true" : "false"}" title="${esc(String(m.variant).trim())}">${esc(pdShort ? pdShort[i] : String(m.variant).trim())}</button>`).join("\n            ")}
+            ${e.members.map((m, i) => `<button type="button" class="pd-vbtn${m === p ? " on" : soldOut(m) ? " off" : ""}" data-id="${esc(m.id)}" data-label="${esc(pdShort ? pdShort[i] : String(m.variant).trim())}" aria-pressed="${m === p ? "true" : "false"}" title="${esc(String(m.variant).trim())}${soldOut(m) ? ": stok habis" : ""}"${soldOut(m) && m !== p ? " disabled" : ""}>${esc(pdShort ? pdShort[i] : String(m.variant).trim())}</button>`).join("\n            ")}
           </div>` : "";
 
   const data = isSeries
     ? JSON.stringify(Object.fromEntries(e.members.map((m) => {
         const mv = view(m, true, pasang);
-        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, priceText: mv.price || "Cek harga via WA", specs: mv.specs, desc: mv.desc, msg: mv.msg, warranty: mv.warranty, cta: mv.cta, install: mv.install }];
+        return [m.id, { variant: String(m.variant).trim(), title: mv.title, sub: mv.sub, gallery: mv.gallery, price: mv.priceHtml, priceText: mv.price || "Cek harga via WA", specs: mv.specs, desc: mv.desc, msg: mv.msg, warranty: mv.warranty, cta: mv.cta, barCta: mv.barCta, install: mv.install }];
       }))).replace(/</g, "\\u003c")
     : "";
   const seriesScript = isSeries ? `
@@ -147,7 +149,7 @@ function renderDetailPage(e, entities, pasang) {
         document.getElementById('pdWarranty').textContent = v.warranty ? 'Garansi ' + v.warranty : 'Garansi resmi pabrik';
         if (v.install) { document.getElementById('pdInstallPrice').textContent = v.install.price; document.getElementById('pdInstallNote').textContent = v.install.note; }
         var btn = document.querySelector('.pd-vbtn[data-id="' + id + '"]');
-        window.__pd.set({ msg: v.msg, product: v.title, cta: v.cta, price: v.priceText, variant: btn ? btn.dataset.label : '', install: v.install ? v.install.price : '' });
+        window.__pd.set({ msg: v.msg, product: v.title, cta: v.cta, bar: v.barCta, price: v.priceText, variant: btn ? btn.dataset.label : '', install: v.install ? v.install.price : '' });
         document.title = v.title + (btn ? ' ' + btn.dataset.label : '') + ' — 23 Electronic';
         document.querySelectorAll('.pd-vbtn').forEach(function (b) { var on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         if (fromClick && history.replaceState) history.replaceState(null, '', '#' + id);
@@ -212,7 +214,6 @@ function renderDetailPage(e, entities, pasang) {
             <li id="pdWarranty">${v.warranty ? `Garansi ${esc(v.warranty)}` : "Garansi resmi pabrik"}</li>
             <li>Bisa diantar hari yang sama (area Ciputat, tergantung pesanan)</li>
             <li>Cicilan DP 0% (admin Rp 200.000 flat) via Indodana, Kredivo, Akulaku, AEON, YES Credit, Shopee PayLater</li>
-            <li>Toko fisik di Jl. Dewi Sartika, buka setiap hari 08.00–21.00</li>
           </ul>
         </div>
       </div>
@@ -232,9 +233,9 @@ ${related.length ? `
   <div class="pd-bar" id="pdBar">
     <div class="pd-bar-info">
       <b>${esc(title)}</b>
-      <span><span id="pdBarVariant"${isSeries ? "" : " hidden"}>${esc(isSeries ? (pdShort ? pdShort[0] : String(e.members[0].variant).trim()) : "")}</span><span id="pdBarPrice">${esc(v.price || "Cek harga via WA")}</span></span>
+      <span><span id="pdBarVariant"${isSeries ? "" : " hidden"}>${esc(isSeries ? (pdShort ? pdShort[e.members.indexOf(p)] : String(p.variant).trim()) : "")}</span><span id="pdBarPrice">${esc(v.price || "Cek harga via WA")}</span></span>
     </div>
-    <a href="#" id="pdBarWa" class="btn btn-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg>Tanya via WA</a>
+    <a href="#" id="pdBarWa" class="btn btn-wa wa-link" data-msg="${esc(v.msg)}" data-product="${esc(title)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg><span id="pdBarLabel">${esc(v.barCta)}</span></a>
   </div>
 
   <div id="cta"></div>
@@ -254,9 +255,9 @@ ${related.length ? `
       document.body.classList.add('pd-page');
       var wa = document.getElementById('pdWa'), lbl = document.getElementById('pdWaLabel'), inst = document.getElementById('pdInstall');
       var bar = document.getElementById('pdBar'), barWa = document.getElementById('pdBarWa');
-      var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice');
+      var barV = document.getElementById('pdBarVariant'), barP = document.getElementById('pdBarPrice'), barL = document.getElementById('pdBarLabel');
       var ip = document.getElementById('pdInstallPrice');
-      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
+      var S = { msg: wa.dataset.msg, product: wa.dataset.product, cta: lbl.textContent, bar: barL.textContent, price: barP.textContent, variant: barV.textContent, install: ip ? ip.textContent : '' };
       function message() {
         if (!inst) return S.msg;
         return S.msg.replace(/[.\\s]+$/, '') + (inst.checked ? ', sekalian dengan jasa pasang' + (S.install ? ' (' + S.install.replace(/^\\+\\s*/, '') + ')' : '') + '.' :', unit saja tanpa jasa pasang.');
@@ -264,7 +265,7 @@ ${related.length ? `
       function render() {
         var m = message(), u = window.__waUrl ? window.__waUrl(m) : wa.href;
         [wa, barWa].forEach(function (a) { a.href = u; a.dataset.msg = m; a.dataset.product = S.product; a.target = '_blank'; a.rel = 'noopener'; });
-        lbl.textContent = S.cta; barP.textContent = S.price; barV.textContent = S.variant; barV.hidden = !S.variant;
+        lbl.textContent = S.cta; barL.textContent = S.bar; barP.textContent = S.price; barV.textContent = S.variant; barV.hidden = !S.variant;
       }
       window.__pd = { set: function (o) { for (var k in o) S[k] = o[k]; render(); } };
       if (inst) inst.addEventListener('change', render);

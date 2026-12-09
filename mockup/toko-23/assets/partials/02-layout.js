@@ -19,7 +19,7 @@
         <div class="header-actions">
           <a href="${base}kontak-lokasi.html" class="header-info">
             <strong>Buka 08.00–21.00</strong>
-            <span>${pinIcon}Jl. Dewi Sartika, Ciputat</span>
+            <span>${pinIcon}23 Electronic</span>
           </a>
           <a href="${telLink}" class="header-call" aria-label="Telepon toko 0811-1523-239" title="0811-1523-239">${phoneIcon}</a>
           <a href="${waLink}" class="nav-cta" target="_blank" rel="noopener">
@@ -91,7 +91,7 @@
               Lihat lokasi di Google Maps
             </a>
             <p style="color:rgba(255,255,255,0.7);font-size:13px;max-width:340px;line-height:1.55;margin-bottom:14px;">
-              Toko elektronik lokal di Jl. Dewi Sartika, Ciputat. Tanya stok, harga, dan kebutuhan pemasangan AC via WhatsApp — atau datang langsung ke toko.
+              Toko elektronik lokal di Ciputat. Tanya stok, harga, dan kebutuhan pemasangan AC via WhatsApp — atau datang langsung ke toko.
             </p>
             <div style="font-size:12px;color:rgba(255,255,255,0.85);font-weight:600;margin-bottom:6px;">Pembayaran Diterima</div>
             <div class="pay-row">

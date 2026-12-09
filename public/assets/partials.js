@@ -131,7 +131,7 @@
         <div class="header-actions">
           <a href="${base}kontak-lokasi.html" class="header-info">
             <strong>Buka 08.00–21.00</strong>
-            <span>${pinIcon}Jl. Dewi Sartika, Ciputat</span>
+            <span>${pinIcon}23 Electronic</span>
           </a>
           <a href="${telLink}" class="header-call" aria-label="Telepon toko 0811-1523-239" title="0811-1523-239">${phoneIcon}</a>
           <a href="${waLink}" class="nav-cta" target="_blank" rel="noopener">
@@ -203,7 +203,7 @@
               Lihat lokasi di Google Maps
             </a>
             <p style="color:rgba(255,255,255,0.7);font-size:13px;max-width:340px;line-height:1.55;margin-bottom:14px;">
-              Toko elektronik lokal di Jl. Dewi Sartika, Ciputat. Tanya stok, harga, dan kebutuhan pemasangan AC via WhatsApp — atau datang langsung ke toko.
+              Toko elektronik lokal di Ciputat. Tanya stok, harga, dan kebutuhan pemasangan AC via WhatsApp — atau datang langsung ke toko.
             </p>
             <div style="font-size:12px;color:rgba(255,255,255,0.85);font-weight:600;margin-bottom:6px;">Pembayaran Diterima</div>
             <div class="pay-row">
@@ -382,7 +382,13 @@
         const wa = cardEl.querySelector('.wa-link[data-msg]');
         if (wa && window.__waUrl) {
           const model = chip.dataset.model ? ` (${chip.dataset.model})` : '';
-          wa.href = window.__waUrl(`${wa.dataset.msg.replace(/\.\s*$/, '')}, ukuran ${chip.textContent.trim()}${model}.`);
+          // The picked size decides: ready = Order with its price, "Cek gudang dulu" or no price = ask first.
+          const ask = chip.dataset.ask === '1';
+          const head = (ask ? wa.dataset.asking : wa.dataset.order) || wa.dataset.msg.replace(/\.\s*$/, '');
+          const price = !ask && /\d/.test(chip.dataset.price || '') ? `, harga ${chip.dataset.price}` : '';
+          wa.href = window.__waUrl(`${head}, ukuran ${chip.textContent.trim()}${model}${price}.`);
+          const lbl = wa.querySelector('.cw-l');
+          if (lbl && chip.dataset.ask !== undefined) lbl.textContent = ask ? 'Tanya stok & harga' : 'Order';
         }
       }
     });
@@ -415,7 +421,7 @@
     "telephone": "+62-811-1523-239",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Jl. Dewi Sartika, Cipayung / Ciputat",
+      "streetAddress": "23 Electronic",
       "addressLocality": "Ciputat",
       "addressRegion": "Tangerang Selatan",
       "addressCountry": "ID"
@@ -583,17 +589,19 @@
     // price (o) above the price and a red badge ("Hemat Rp X", or "Ada diskon" on a series).
     const card = (x, pk) => {
       const chips = (x.s || []).map((m) => {
+        // Sold out (so): still shown, grey and not a link, like the category cards.
+        if (m.so) return { hit: false, html: `<span class="cv-chip off" aria-disabled="true" title="${esc(m.v)}: stok habis">${esc(m.l || m.v)}</span>` };
         const hit = pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01;
         return { hit, html: `<a class="cv-chip${hit ? ' on' : ''}" href="${esc(`${x.u}#${m.id}`)}" title="Lihat ${esc(m.v)}" data-model="${esc(m.mo || '')}" data-photo="${esc(m.ph || '')}" data-price="${esc(m.p || 'Cek harga via WA')}" data-old="${esc(m.o || '')}">${esc(m.l || m.v)}</a>` };
       });
-      const hit = (x.s || []).find((m) => pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01);
+      const hit = (x.s || []).find((m) => !m.so && pk != null && Math.abs((pkNum(m.v) ?? -1) - pk) < 0.01);
       const price = hit ? hit.p : x.p;
       const old = x.s ? (hit ? hit.o : '') : x.o;
       const anyOff = x.s ? x.s.some((m) => m.o) : !!x.o;
       const num = (s) => Number(String(s || '').replace(/\D/g, '')) || 0;
       const save = !x.s && x.o ? num(x.o) - num(x.p) : 0;
       const badge = x.s ? (anyOff ? '<span class="card-badge red">Ada diskon</span>' : '') : save > 0 ? `<span class="card-badge red">Hemat Rp ${String(save).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</span>` : '';
-      const model = x.s ? ((hit || x.s[0]).mo || '') : (x.m || '');
+      const model = x.s ? ((hit || x.s.find((m) => !m.so) || x.s[0]).mo || '') : (x.m || '');
       const id = x.u.split('/').pop().replace(/\.html$/, '');
       return `<div class="card" data-id="${esc(id)}"><a class="card-img${x.i ? ' has-photo' : ''}" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}" tabindex="-1" aria-hidden="true">${badge}${x.i ? `<img src="${esc(x.i)}" alt="" loading="lazy">` : ''}</a><div class="card-body"><h3><a class="card-title" href="${esc(hit ? `${x.u}#${hit.id}` : x.u)}">${esc(x.t)}</a></h3>${model ? `<div class="card-model"><span>${esc(model)}</span></div>` : ''}${chips.length ? `<div class="card-variants">${chips.map((c) => c.html).join('')}</div>` : ''}${anyOff ? `<s class="price-old"${old ? '' : ' hidden'}>${esc(old || '')}</s>` : ''}<div class="price">${esc(price || 'Cek harga via WA')}</div></div></div>`;
     };

@@ -1,5 +1,5 @@
 // Product cards (category pages, home, related products) and the header search index.
-import { noPhotoIcon, defaultMessage, esc, formatPrice, pkValue } from "./common.mjs";
+import { noPhotoIcon, cardCta, defaultMessage, esc, formatPrice, orderable, pkValue, soldOut } from "./common.mjs";
 import { allSoldOut, brandOf, buildEntities, entityByOrder, entityTitle, maxPrice, minPrice } from "./entities.mjs";
 import { isSizeGroup, kgLabel, literBand, literOf, pkLabel, shortLabels, tvRes, tvSize } from "./labels.mjs";
 
@@ -24,17 +24,29 @@ export function card(e, prefix = "", first = false) {
   let meta;
   let metaHtml = null;
   let msg;
+  let cta;
+  let waData = "";
   if (isSeries) {
     const lowest = minPrice(e);
     const highest = maxPrice(e);
     // One price when all variants cost the same, otherwise the range. Hovering a chip shows that variant's price.
     priceText = !lowest ? "Cek harga via WA" : lowest === highest ? formatPrice(lowest) : `${formatPrice(lowest)} - ${formatPrice(highest).replace(/^Rp /, "")}`;
     const modelOf = (m) => String(m.model ?? "").trim();
-    const leadModel = modelOf(e.members[0]);
+    const leadModel = modelOf(e.lead);
     // Model (type) line first, PK chips below it. Hovering a chip swaps the model, price shows that PK too.
     const short = shortLabels(e.members);
-    metaHtml = `${leadModel ? `<div class="card-model"><span>${esc(leadModel)}</span></div>` : ""}<div class="card-variants">${e.members.map((m, mi) => `<a class="cv-chip" href="${esc(`${href}#${m.id}`)}" title="Lihat ${esc(String(m.variant).trim())}" data-model="${esc(modelOf(m))}" data-photo="${esc(m.photos[0] ?? "")}" data-price="${esc(formatPrice(m.price) ?? "Cek harga via WA")}" data-old="${esc(formatPrice(m.listPrice) ?? "")}">${esc(short ? short[mi] : String(m.variant).trim())}</a>`).join("")}</div>`;
-    msg = `Halo 23 Electronic, mau tanya stok & harga ${title}.`;
+    metaHtml = `${leadModel ? `<div class="card-model"><span>${esc(leadModel)}</span></div>` : ""}<div class="card-variants">${e.members.map((m, mi) => soldOut(m)
+      // Sold out: still shown so the visitor sees the size exists, but grey and not a link.
+      ? `<span class="cv-chip off" aria-disabled="true" title="${esc(String(m.variant).trim())}: stok habis">${esc(short ? short[mi] : String(m.variant).trim())}</span>`
+      : `<a class="cv-chip" href="${esc(`${href}#${m.id}`)}" title="Lihat ${esc(String(m.variant).trim())}" data-model="${esc(modelOf(m))}" data-photo="${esc(m.photos[0] ?? "")}" data-price="${esc(formatPrice(m.price) ?? "Cek harga via WA")}" data-old="${esc(formatPrice(m.listPrice) ?? "")}" data-ask="${orderable(m) ? "" : "1"}">${esc(short ? short[mi] : String(m.variant).trim())}</a>`).join("")}</div>`;
+    // Order only when every size in stock is ready; picking a size (touch) switches to what that size needs.
+    const inStock = e.members.filter((m) => !soldOut(m));
+    const ready = inStock.length > 0 && inStock.every(orderable);
+    const orderText = `Halo 23 Electronic, saya mau order ${title}`;
+    const askText = `Halo 23 Electronic, mau tanya stok & harga ${title}`;
+    msg = `${ready ? orderText : askText}.`;
+    cta = ready ? "Order" : allSoldOut(e) ? "Tanya stok" : "Tanya stok & harga";
+    waData = ` data-order="${esc(orderText)}" data-asking="${esc(askText)}"`;
   } else {
     priceText = formatPrice(p.price) ?? "Cek harga via WA";
     const model = String(p.model ?? "").trim();
@@ -42,6 +54,7 @@ export function card(e, prefix = "", first = false) {
     metaHtml = model || pk ? `${model ? `<div class="card-model"><span>${esc(model)}</span></div>` : ""}${pk ? `<div class="card-variants"><span class="cv-chip">${esc(pk)}</span></div>` : ""}` : null;
     meta = p.description;
     msg = defaultMessage(p);
+    cta = cardCta(p);
   }
   const brand = brandOf(p.title);
   const pks = [...new Set(e.members.map((m) => pkLabel(m)).filter(Boolean))];
@@ -58,7 +71,7 @@ export function card(e, prefix = "", first = false) {
                 ${anyOff ? `<s class="price-old"${!isSeries ? "" : " hidden"}>${esc(isSeries ? "" : formatPrice(p.listPrice))}</s>` : ""}
                 <div class="price${/\d/.test(priceText) ? "" : " is-ask"}">${esc(priceText)}</div>
                 <div class="card-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Ciputat</div>
-                <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="${esc(msg)}" aria-label="Tanya stok ${esc(title)} di WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg>Tanya stok</a>
+                <a class="card-wa wa-link" href="https://wa.me/628111523239" data-msg="${esc(msg)}"${waData} aria-label="${esc(cta)} ${esc(title)} via WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${WA_PATH}"/></svg><span class="cw-l">${esc(cta)}</span></a>
               </div>
             </div>`;
 }
@@ -82,7 +95,7 @@ export function buildSearchIndex(products) {
         const n = pkValue(raw);
         return n === 99 ? null : n;
       }).filter((n) => n !== null))],
-      s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", o: formatPrice(m.listPrice) ?? "", id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
+      s: e.series ? e.members.map((m, mi) => ({ v: String(m.variant).trim(), l: (shortLabels(e.members) || [])[mi] || "", p: formatPrice(m.price) ?? "", o: formatPrice(m.listPrice) ?? "", ...(soldOut(m) ? { so: 1 } : {}), id: m.id, mo: String(m.model ?? "").trim(), ph: m.photos[0] ?? "" })) : undefined,
       p: !lo ? "" : lo === hi ? formatPrice(lo) : `${formatPrice(lo)} - ${formatPrice(hi).replace(/^Rp /, "")}`,
       // o = normal price before the discount (single products only), f = "Produk pilihan" in the search panel.
       o: !e.series && e.lead.listPrice ? formatPrice(e.lead.listPrice) : undefined,

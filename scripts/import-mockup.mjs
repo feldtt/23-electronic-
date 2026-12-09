@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, rmdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSearchIndex, expandProductMarkers, loadProducts, renderDetailPages } from "./render-products.mjs";
@@ -23,9 +23,24 @@ if (!existsSync(mockupRoot)) {
   throw new Error(`Mockup folder not found: ${mockupRoot}`);
 }
 
-rmSync(pagesRoot, { recursive: true, force: true });
 mkdirSync(pagesRoot, { recursive: true });
 mkdirSync(publicRoot, { recursive: true });
+
+// Publishing runs while the dev server serves the site. Deleting and rewriting every page made it answer 500 for
+// a moment and reload every open page, so only files whose content really changed are written, each one through
+// a temp file + rename (a reader never sees half a file), and only pages that no longer exist are deleted.
+// Everything is computed and checked first: when the import stops with an error, the site stays as it was.
+function writeIfChanged(file, content) {
+  const data = Buffer.isBuffer(content) ? content : Buffer.from(content);
+  if (existsSync(file) && statSync(file).size === data.length && readFileSync(file).equals(data)) return false;
+  mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, data);
+  try { renameSync(tmp, file); } catch { writeFileSync(file, data); rmSync(tmp, { force: true }); } // file busy (Windows)
+  return true;
+}
+// src/pages/... -> page source, filled below and written at the end.
+const pageOut = new Map();
 
 function walkHtmlFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -98,16 +113,13 @@ for (const sourcePath of walkHtmlFiles(mockupRoot)) {
   const relativePath = path.relative(mockupRoot, sourcePath);
   const astroPath = toAstroPath(relativePath);
 
-  mkdirSync(path.dirname(astroPath), { recursive: true });
   const html = expandProductMarkers(readFileSync(sourcePath, "utf8"), products, pasang);
-  writeFileSync(astroPath, preserveScripts(html));
+  pageOut.set(astroPath, preserveScripts(html));
 }
 
 // One detail page per published product: produk/<id>.html (the id is the content file name).
 for (const { id, html } of renderDetailPages(products, pasang)) {
-  const astroPath = path.join(pagesRoot, "produk", `${id}.astro`);
-  mkdirSync(path.dirname(astroPath), { recursive: true });
-  writeFileSync(astroPath, preserveScripts(html));
+  pageOut.set(path.join(pagesRoot, "produk", `${id}.astro`), preserveScripts(html));
 }
 
 // The home hero lists a few products by hand (data-hero-page="<page slug>"). Stop with a clear message
@@ -116,11 +128,21 @@ for (const { id, html } of renderDetailPages(products, pasang)) {
   const homeHtml = readFileSync(path.join(mockupRoot, "index.html"), "utf8");
   const missing = [...homeHtml.matchAll(/data-hero-page="([^"]+)"/g)]
     .map((m) => m[1])
-    .filter((slug) => !existsSync(path.join(pagesRoot, "produk", `${slug}.astro`)));
+    .filter((slug) => !pageOut.has(path.join(pagesRoot, "produk", `${slug}.astro`)));
   if (missing.length) {
     throw new Error(`Hero di mockup/toko-23/index.html menunjuk ke produk yang tidak ada: ${missing.join(", ")}. Perbarui atau hapus kartunya.`);
   }
 }
+
+// Write the pages that changed, then delete pages that are gone (removed or renamed products) and empty folders.
+for (const [file, content] of pageOut) writeIfChanged(file, content);
+(function prune(dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { prune(p); if (!readdirSync(p).length) rmdirSync(p); }
+    else if (!pageOut.has(p)) rmSync(p, { force: true });
+  }
+})(pagesRoot);
 
 // Copy EVERY non-.html file/dir into public/, preserving relative paths,
 // except design artifacts (screenshots/, .thumbnail).
@@ -139,8 +161,7 @@ function copyAssets(dir) {
     }
 
     if (entry.isFile() && !entry.name.endsWith(".html")) {
-      mkdirSync(path.dirname(targetPath), { recursive: true });
-      cpSync(sourcePath, targetPath);
+      writeIfChanged(targetPath, readFileSync(sourcePath));
     }
   }
 }
@@ -158,11 +179,10 @@ const PARTIALS_HEAD = [
 {
   const dir = path.join(mockupRoot, PARTIALS_DIR);
   const parts = readdirSync(dir).filter((f) => f.endsWith(".js")).sort().map((f) => readFileSync(path.join(dir, f), "utf8").replace(/\r/g, "").trimEnd());
-  writeFileSync(path.join(publicRoot, "assets", "partials.js"), `${PARTIALS_HEAD}\n${parts.join("\n\n")}\n})();\n`);
+  writeIfChanged(path.join(publicRoot, "assets", "partials.js"), `${PARTIALS_HEAD}\n${parts.join("\n\n")}\n})();\n`);
 }
 
 // Header search reads this file (generated, not in mockup/).
-mkdirSync(path.join(publicRoot, "assets"), { recursive: true });
-writeFileSync(path.join(publicRoot, "assets", "search-index.json"), JSON.stringify(buildSearchIndex(products)));
+writeIfChanged(path.join(publicRoot, "assets", "search-index.json"), JSON.stringify(buildSearchIndex(products)));
 // "Pencarian populer" chips: real visitor searches (empty until enough visitors searched; the site then shows the categories).
-writeFileSync(path.join(publicRoot, "assets", "search-popular.json"), JSON.stringify(readPopularSearches(path.join(repoRoot, "content", "analytics", "events.jsonl"))));
+writeIfChanged(path.join(publicRoot, "assets", "search-popular.json"), JSON.stringify(readPopularSearches(path.join(repoRoot, "content", "analytics", "events.jsonl"))));

@@ -78,7 +78,13 @@
         const wa = cardEl.querySelector('.wa-link[data-msg]');
         if (wa && window.__waUrl) {
           const model = chip.dataset.model ? ` (${chip.dataset.model})` : '';
-          wa.href = window.__waUrl(`${wa.dataset.msg.replace(/\.\s*$/, '')}, ukuran ${chip.textContent.trim()}${model}.`);
+          // The picked size decides: ready = Order with its price, "Cek gudang dulu" or no price = ask first.
+          const ask = chip.dataset.ask === '1';
+          const head = (ask ? wa.dataset.asking : wa.dataset.order) || wa.dataset.msg.replace(/\.\s*$/, '');
+          const price = !ask && /\d/.test(chip.dataset.price || '') ? `, harga ${chip.dataset.price}` : '';
+          wa.href = window.__waUrl(`${head}, ukuran ${chip.textContent.trim()}${model}${price}.`);
+          const lbl = wa.querySelector('.cw-l');
+          if (lbl && chip.dataset.ask !== undefined) lbl.textContent = ask ? 'Tanya stok & harga' : 'Order';
         }
       }
     });

@@ -87,6 +87,22 @@ test("pricing: cost + Rp 600.000 = price; discount at most Rp 300.000 and needs 
   await srv.request("DELETE", `/api/products/${id}`, { cookie });
 });
 
+test("'Cek gudang dulu' (check_first) is saved, kept on other edits, and set in bulk", async () => {
+  const c = await srv.request("POST", "/api/products", { cookie, body: { category: "ac", title: "Check First AC", check_first: true } });
+  assert.equal(c.status, 201);
+  const id = c.body.id;
+  assert.equal(c.body.check_first, true);
+  let u = await srv.request("PUT", `/api/products/${id}`, { cookie, body: { stock: 3 } });
+  assert.equal(u.body.check_first, true, "kept when another field changes");
+  u = await srv.request("PUT", `/api/products/${id}`, { cookie, body: { check_first: false } });
+  assert.equal(u.body.check_first, false);
+  assert.equal((await srv.request("POST", "/api/products/bulk", { cookie, body: { ids: [id], action: "checkFirst", value: true } })).status, 200);
+  assert.equal((await srv.request("GET", "/api/products", { cookie })).body.find((p) => p.id === id).check_first, true);
+  assert.equal((await srv.request("POST", "/api/products/bulk", { cookie, body: { ids: [id], action: "checkFirst", value: false } })).status, 200);
+  assert.equal((await srv.request("GET", "/api/products", { cookie })).body.find((p) => p.id === id).check_first, false);
+  await srv.request("DELETE", `/api/products/${id}`, { cookie });
+});
+
 test("product ids cannot reach outside content/products", async () => {
   for (const id of ["..%2F..%2Fpackage", "..%2Fpackage", "%2E%2E%2Fpackage", "%E0%A4%A", "a%00b"]) {
     const r = await srv.request("DELETE", `/api/products/${id}`, { cookie });

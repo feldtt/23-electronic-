@@ -37,6 +37,8 @@ export function commaInput(inp) {
     if (document.activeElement === inp) inp.setSelectionRange(pos, pos);
   });
 }
+// Under the stock box in the table.
+const stockNote = (s) => (s == null ? 'Not tracked' : s === 0 ? 'Out of stock' : 'In stock');
 // Under the cost box in the table: what the website shows.
 const priceNote = (p) => !(p.price > 0) ? 'No price'
   : `Sells Rp ${fmtNum(p.price - (p.discount || 0))}${p.discount > 0 ? ` <s>Rp ${fmtNum(p.price)}</s>` : ''}${p.cost > 0 ? '' : ' (no cost)'}`;
@@ -118,6 +120,8 @@ function drawBulk() {
   el.innerHTML = `<b id="bk_count">${selected.size} selected</b>
     <button class="btn btn-ghost btn-sm" data-a="publish">Show</button>
     <button class="btn btn-ghost btn-sm" data-a="hide">Hide</button>
+    <button class="btn btn-ghost btn-sm" data-a="ready" title="Website button: Order">Ready to order</button>
+    <button class="btn btn-ghost btn-sm" data-a="checkFirst" title="Website button: Tanya stok & harga">Cek gudang</button>
     <select id="bk_cat"><option value="">Move to category…</option>${allCats().map((c) => `<option value="${esc(c.v)}">${esc(c.l)}</option>`).join('')}</select>
     <span class="inl"><input type="number" id="bk_stock" min="0" placeholder="Stock"><button class="btn btn-ghost btn-sm" data-a="stock">Set</button></span>
     <span class="inl"><span class="prw"><input type="text" inputmode="numeric" id="bk_disc" placeholder="Discount"></span><button class="btn btn-ghost btn-sm" data-a="discount">Set</button></span>
@@ -153,6 +157,8 @@ function drawBulk() {
     const a = b.dataset.a;
     if (a === 'publish') bulk('publish', null, 'Product shown');
     else if (a === 'hide') bulk('hide', null, 'Product hidden');
+    else if (a === 'ready') bulk('checkFirst', false, 'Ready to order: button says Order');
+    else if (a === 'checkFirst') bulk('checkFirst', true, 'Cek gudang: button says Tanya stok & harga');
     else if (a === 'clear') { selected.clear(); drawList(false); }
     else if (a === 'stock') { const v = $('#bk_stock').value; if (v === '') return toast('Enter a stock number', true); bulk('stock', Number(v), 'Stock updated'); }
     else if (a === 'discount') {
@@ -199,15 +205,16 @@ export function drawList(full) {
   const list = filtered();
   $('#pager').textContent = `Showing ${list.length} of ${products.length} products`;
   const allOn = list.length && list.every((p) => selected.has(p.id));
-  $('#tbl').innerHTML = list.length ? `<table><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" ${allOn ? 'checked' : ''} aria-label="Select all"></th><th>Product</th><th>Category / type</th><th>Stock</th><th>Cost (Rp)</th><th>Visible</th><th></th></tr></thead><tbody>${list.map((p) => {
+  $('#tbl').innerHTML = list.length ? `<table><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" ${allOn ? 'checked' : ''} aria-label="Select all"></th><th>Product</th><th>Category / type</th><th>Stock</th><th>Cost (Rp)</th><th title="On = stock or price not sure: the website button says Tanya stok & harga instead of Order">Cek gudang</th><th>Visible</th><th></th></tr></thead><tbody>${list.map((p) => {
     const iss = issuesOf(p).filter((x) => x.k !== 'stock');
     return `
     <tr data-id="${esc(p.id)}" class="${selected.has(p.id) ? 'sel' : ''}">
       <td><input type="checkbox" class="pick" ${selected.has(p.id) ? 'checked' : ''} aria-label="Select"></td>
       <td><div class="prod"><div class="thumb" style="${photosOf(p)[0] ? `background-image:url('${esc(photosOf(p)[0])}')` : ''}">${photosOf(p)[0] ? '' : 'No photo'}</div><div><b>${esc(p.title)}</b><small>${esc([p.model, p.variant].filter(Boolean).join(' · ') || p.description)}</small>${iss.length ? `<div class="issues">${iss.map((x) => `<span class="pill o">${x.l}</span>`).join('')}</div>` : ''}</div></div></td>
       <td><span class="pill b">${esc(catLabel(p.category))}</span><div style="color:var(--muted);font-size:12px;margin-top:4px">${esc(groupsOf(p).join(', ') || '—')}</div></td>
-      <td>${p.stock == null ? '–' : p.stock > 0 ? p.stock : '<span class="pill o">Out</span>'}</td>
+      <td><span class="stw"><button type="button" class="stb" data-d="-1" aria-label="Stock minus one">−</button><input type="text" inputmode="numeric" class="st" value="${p.stock == null ? '' : p.stock}" placeholder="–" aria-label="Stock"><button type="button" class="stb" data-d="1" aria-label="Stock plus one">+</button></span><small class="psub ssub${p.stock === 0 ? ' out' : ''}">${stockNote(p.stock)}</small></td>
       <td><span class="prw"><input type="text" inputmode="numeric" class="pr" value="${p.cost > 0 ? fmtCost(p.cost) : ''}" placeholder="Not set" aria-label="Cost in Rupiah"></span><small class="psub">${priceNote(p)}</small></td>
+      <td><label class="sw" title="Cek gudang dulu: website button says Tanya stok &amp; harga instead of Order"><input type="checkbox" class="ck" ${p.check_first ? 'checked' : ''} aria-label="Cek gudang dulu"><span></span></label></td>
       <td><label class="sw"><input type="checkbox" class="tg" ${p.published !== false ? 'checked' : ''}><span></span></label></td>
       <td><div class="row-act"><button class="btn btn-ghost btn-sm dup" title="Make a copy of this product">Duplicate</button><button class="btn btn-ghost btn-sm ed">Edit</button></div></td>
     </tr>`; }).join('')}</tbody></table>` : `<div class="empty">No matching products.</div>`;
@@ -241,6 +248,41 @@ export function drawList(full) {
         setPending(true); toast(saved.cost > 0 ? `Cost Rp ${fmtNum(saved.cost)}: sells for Rp ${fmtNum(saved.price)}` : 'Cost and price cleared');
       } catch (err) { pr.value = shown(cur.cost); toast(err.message, true); }
       pr.disabled = false;
+    };
+    // Stock: type a number, or − / + for one unit; empty = not tracked (the website shows nothing).
+    const st = tr.querySelector('.st'), ssub = tr.querySelector('.ssub');
+    const stShown = (s) => (s == null ? '' : String(s));
+    const saveStock = async (stock) => {
+      const cur = products.find((p) => p.id === id);
+      if (stock === (cur.stock ?? null)) { st.value = stShown(stock); return; }
+      tr.querySelectorAll('.st, .stb').forEach((x) => { x.disabled = true; });
+      try {
+        const saved = await api(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ stock }) });
+        Object.assign(cur, saved);
+        st.value = stShown(saved.stock);
+        ssub.textContent = stockNote(saved.stock); ssub.classList.toggle('out', saved.stock === 0);
+        setPending(true); toast(saved.stock == null ? 'Stock not tracked' : saved.stock === 0 ? 'Out of stock' : `Stock ${saved.stock}`);
+      } catch (err) { st.value = stShown(cur.stock); toast(err.message, true); }
+      tr.querySelectorAll('.st, .stb').forEach((x) => { x.disabled = false; });
+    };
+    st.onfocus = () => st.select();
+    st.oninput = () => { st.value = st.value.replace(/\D/g, ''); };
+    st.onkeydown = (e) => { if (e.key === 'Enter') st.blur(); else if (e.key === 'Escape') { st.value = stShown(products.find((p) => p.id === id).stock); st.blur(); } };
+    st.onchange = () => saveStock(st.value.trim() === '' ? null : Number(st.value));
+    tr.querySelectorAll('.stb').forEach((b) => {
+      b.onclick = () => {
+        const cur = products.find((p) => p.id === id).stock;
+        saveStock(Math.max(0, (cur ?? 0) + Number(b.dataset.d)));
+      };
+    });
+    // "Cek gudang dulu" straight from the table: on = the website asks (Tanya stok & harga), off = Order.
+    tr.querySelector('.ck').onchange = async (e) => {
+      const on = e.target.checked;
+      try {
+        const saved = await api(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ check_first: on }) });
+        Object.assign(products.find((p) => p.id === id), saved);
+        setPending(true); toast(on ? 'Cek gudang: button says Tanya stok & harga' : 'Ready: button says Order');
+      } catch (err) { e.target.checked = !on; toast(err.message, true); }
     };
     tr.querySelector('.tg').onchange = async (e) => {
       const on = e.target.checked;

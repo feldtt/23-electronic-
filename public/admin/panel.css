@@ -128,6 +128,8 @@ tr:last-child td { border-bottom: 0; }
 .sw input:checked + span { background: var(--green); }
 .sw input:checked + span::after { transform: translateX(16px); }
 .row-act { display: flex; gap: 6px; justify-content: flex-end; }
+/* Products table: Edit and Duplicate stacked, so the cost, stock and switch columns fit without scrolling. */
+#tbl .row-act { flex-direction: column; align-items: stretch; }
 .pager { padding: 12px 16px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); }
 
 /* ---------- drawer ---------- */
@@ -218,6 +220,16 @@ div[style*="display:flex"] > .dd { flex: 1; }
 .prw input:disabled { opacity: .6; }
 .bulkbar .prw input { padding: 6px 0; }
 .psub { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+/* Inline stock box: − [n] +, bordered like the cost box. */
+.stw { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.stw:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-s); }
+.stw input { width: 44px; border: 0; background: transparent; padding: 8px 0; text-align: center; font: inherit; font-variant-numeric: tabular-nums; }
+.stw input:focus { outline: 0; }
+.stw input::placeholder { color: var(--muted); }
+.stb { width: 30px; align-self: stretch; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 16px; cursor: pointer; }
+.stb:hover { background: var(--blue-s); color: var(--blue); }
+.stw :disabled { opacity: .6; }
+.ssub.out { color: #b42318; font-weight: 600; }
 .psum { margin: -6px 0 14px; padding: 9px 12px; border-radius: 8px; background: var(--blue-s, #eef4ff); font-size: 13px; }
 .psum.bad { background: #fdecea; color: #b42318; }
 .fld .prw { display: flex; width: 100%; padding: 0 11px; } .fld .prw input { padding: 9px 0; border: 0; } .fld .prw input:focus { box-shadow: none; }
@@ -254,3 +266,10 @@ div[style*="display:flex"] > .dd { flex: 1; }
 .login-err[hidden] { display: none; }
 .login-card .btn { justify-content: center; padding: 10px 14px; }
 .login-card .btn:disabled { opacity: .6; cursor: default; }
+
+/* Products table fits a laptop screen (1280 px) without sideways scrolling. */
+#tbl .psub { white-space: normal; max-width: 150px; line-height: 1.35; }
+#tbl .prod { min-width: 220px; }
+#tbl th { white-space: normal; }
+#tbl .prod small { max-width: 210px; }
+#tbl th, #tbl td { padding-left: 10px; padding-right: 10px; }

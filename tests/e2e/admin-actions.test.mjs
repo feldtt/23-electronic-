@@ -123,6 +123,65 @@ test("change the cost in the table; the price follows and the row shows it", { s
   await noErrors("inline cost");
 });
 
+test("change the stock in the table without opening the editor: type it, − / +, empty = not tracked", { skip }, async () => {
+  const { id } = await byTitle("Test Editor AC v2");
+  await productsPage("Test Editor");
+  const sel = (s) => JSON.stringify(`${row(id)} ${s}`);
+  const note = () => page.eval(`document.querySelector(${sel(".ssub")}).textContent`);
+  await page.eval(`(() => { const s = document.querySelector(${sel(".st")}); s.value = '5'; s.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).stock === 5, "stock typed");
+  await page.waitFor(`document.querySelector(${sel(".ssub")}).textContent === 'In stock' || null`);
+  await page.eval(`document.querySelector(${sel('.stb[data-d="-1"]')}).click()`);
+  await until(async () => (await product(id)).stock === 4, "minus one");
+  await page.waitFor(`document.querySelector(${sel(".st")}).value === '4' || null`);
+  await page.eval(`document.querySelector(${sel('.stb[data-d="1"]')}).click()`);
+  await until(async () => (await product(id)).stock === 5, "plus one");
+  await page.eval(`(() => { const s = document.querySelector(${sel(".st")}); s.value = '0'; s.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).stock === 0, "out of stock");
+  await page.waitFor(`document.querySelector(${sel(".ssub")}).textContent === 'Out of stock' || null`);
+  // Minus never goes below 0.
+  await page.eval(`document.querySelector(${sel('.stb[data-d="-1"]')}).click()`);
+  assert.equal((await product(id)).stock, 0);
+  await page.eval(`(() => { const s = document.querySelector(${sel(".st")}); s.value = ''; s.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).stock === null, "not tracked");
+  assert.equal(await note(), "Not tracked");
+  assert.equal((await product(id)).price, 3350000, "other fields kept");
+  await noErrors("inline stock");
+});
+
+test("'Cek gudang dulu': switch in the table (no editor needed), in the editor, and bulk on/off", { skip }, async () => {
+  const { id } = await byTitle("Test Editor AC v2");
+  await productsPage("Test Editor");
+  const sel = (s) => JSON.stringify(`${row(id)} ${s}`);
+  const ck = () => page.eval(`document.querySelector(${sel(".ck")}).checked`);
+  // Table switch: saves right away, no editor.
+  assert.equal(await ck(), false);
+  await page.eval(`(() => { const c = document.querySelector(${sel(".ck")}); c.checked = true; c.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).check_first === true, "switched on in the table");
+  await page.eval(`(() => { const c = document.querySelector(${sel(".ck")}); c.checked = false; c.dispatchEvent(new Event('change')); })()`);
+  await until(async () => (await product(id)).check_first === false, "switched off in the table");
+  assert.equal(await page.eval("!!document.querySelector('.drawer.on')"), false, "the editor never opened");
+  await page.eval(`document.querySelector(${sel(".ed")}).click()`);
+  await page.waitFor("document.querySelector('.drawer.on #f_check') || null");
+  assert.equal(await page.eval("document.getElementById('f_check').checked"), false);
+  await page.eval("document.getElementById('f_check').checked = true; document.getElementById('pf').requestSubmit()");
+  await until(async () => (await product(id)).check_first === true, "saved from the editor");
+  await productsPage("Test Editor");
+  await page.waitFor(`document.querySelector(${sel(".ck")}).checked || null`);
+  // Bulk: select the row, "Ready to order" clears it, "Cek gudang" sets it.
+  await page.eval(`(() => { const c = document.querySelector(${sel(".pick")}); c.checked = true; c.dispatchEvent(new Event('change')); })()`);
+  await page.eval(`document.querySelector('#bulk button[data-a="ready"]').click()`);
+  await until(async () => (await product(id)).check_first === false, "bulk ready");
+  await page.waitFor(`!document.querySelector(${sel(".ck")}).checked || null`);
+  await page.eval(`(() => { const c = document.querySelector(${sel(".pick")}); if (!c.checked) { c.checked = true; c.dispatchEvent(new Event('change')); } })()`);
+  await page.eval(`document.querySelector('#bulk button[data-a="checkFirst"]').click()`);
+  await until(async () => (await product(id)).check_first === true, "bulk cek gudang");
+  await page.eval(`document.querySelector('#bulk button[data-a="ready"]').click()`);
+  await until(async () => (await product(id)).check_first === false, "back to ready");
+  await page.eval(`document.querySelector('#bulk button[data-a="clear"]')?.click()`);
+  await noErrors("cek gudang");
+});
+
 test("editor refuses a discount over Rp 300.000", { skip }, async () => {
   const { id } = await byTitle("Test Editor AC v2");
   await productsPage("Test Editor");

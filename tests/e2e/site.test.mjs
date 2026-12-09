@@ -327,11 +327,11 @@ test("touch screen: tapping a size chip shows its price and keeps it; links and 
     await sleep(300);
     const st = () => page.eval(`(() => { const c = document.getElementById('tcard'), h = c.querySelector('.cv-hint'); return {
       price: c.querySelector('.price').textContent, hint: h ? (h.hidden ? 'hidden' : h.textContent) : 'none', on: [...c.querySelectorAll('.cv-chip.on')].map((x) => x.textContent),
-      title: c.querySelector('a.card-title').getAttribute('href'), wa: decodeURIComponent(c.querySelector('.wa-link').href.split('text=')[1] || ''), path: location.pathname }; })()`);
+      title: c.querySelector('a.card-title').getAttribute('href'), wa: decodeURIComponent(c.querySelector('.wa-link').href.split('text=')[1] || ''), label: c.querySelector('.wa-link .cw-l').textContent, path: location.pathname }; })()`);
     const before = await st();
     assert.match(before.price, / - /, "a range before picking");
     assert.equal(before.hint, "Ketuk ukuran untuk harga", "tells touch users to tap a size");
-    const chip = await page.eval("(() => { const x = [...document.querySelectorAll('#tcard .cv-chip')].find((x) => x.dataset.price.startsWith('Rp')), b = x.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, label: x.textContent, price: x.dataset.price, href: x.href }; })()");
+    const chip = await page.eval("(() => { const x = [...document.querySelectorAll('#tcard .cv-chip')].find((x) => x.dataset.price.startsWith('Rp')), b = x.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, label: x.textContent, price: x.dataset.price, href: x.href, ask: x.dataset.ask }; })()");
     await tapAt(chip.x, chip.y);
     let r = await st();
     assert.equal(r.path, "/produk/ac.html", "first tap stays on the page");
@@ -340,6 +340,9 @@ test("touch screen: tapping a size chip shows its price and keeps it; links and 
     assert.equal(r.hint, "hidden");
     assert.equal(r.title, chip.href, "card opens the picked size");
     assert.match(r.wa, new RegExp(`ukuran ${chip.label.replace(/[/]/g, "\\/")}`), "WhatsApp message names the size");
+    // The button follows the size: ready = Order (an order with the price), otherwise ask first.
+    assert.equal(r.label, chip.ask === "1" ? "Tanya stok & harga" : "Order");
+    if (chip.ask !== "1") assert.ok(r.wa.includes("saya mau order") && r.wa.endsWith(`harga ${chip.price}.`), r.wa);
     await tapAt(5, chip.y + 200); // tap the page margin
     assert.equal((await st()).price, chip.price, "tapping elsewhere keeps the picked price");
     await tapAt(chip.x, chip.y);
@@ -697,5 +700,28 @@ test("Jasa Pasang AC: package price by PK and standard/inverter, extra meters, 3
   await open(u, 1280);
   assert.equal(await page.eval(`document.getElementById('pdInstallPrice').textContent`), "+ Rp 550.000");
   assert.match(await page.eval(`decodeURIComponent(new URL(document.getElementById('pdWa').href).searchParams.get('text'))`), /jasa pasang \(Rp 550\.000\)/);
+  assert.deepEqual(page.errors, []);
+});
+
+test("search cards: a sold-out size stays as a grey chip that does nothing when clicked or hovered", { skip }, async () => {
+  await open("/cari.html", 1280);
+  await page.waitFor("window.__searchCard || null");
+  const r = await page.eval(`(() => {
+    const x = { t: 'Kulkas A', u: '/produk/a.html', m: '', c: 'kulkas', g: [], i: '', v: [], p: 'Rp 3.500.000', s: [
+      { v: 'Merah', l: '', p: 'Rp 3.000.000', o: '', id: 'a-1', mo: 'A-RED', ph: '', so: 1 },
+      { v: 'Biru', l: '', p: 'Rp 3.500.000', o: '', id: 'a-2', mo: 'A-BLUE', ph: '' } ] };
+    const box = document.createElement('div'); box.className = 'grid-4'; box.innerHTML = window.__searchCard(x).html || window.__searchCard(x);
+    document.body.appendChild(box); window.__wireChips(box);
+    const off = box.querySelector('.cv-chip.off'), price = box.querySelector('.price');
+    off.dispatchEvent(new MouseEvent('mouseenter')); off.click();
+    const cs = getComputedStyle(off);
+    return { tag: off.tagName, text: off.textContent, title: off.title, price: price.textContent, cursor: cs.cursor, other: box.querySelectorAll('a.cv-chip').length };
+  })()`);
+  assert.equal(r.tag, "SPAN");
+  assert.equal(r.text, "Merah");
+  assert.match(r.title, /stok habis/);
+  assert.equal(r.price, "Rp 3.500.000", "hovering the sold-out chip does not swap the price");
+  assert.equal(r.cursor, "not-allowed");
+  assert.equal(r.other, 1);
   assert.deepEqual(page.errors, []);
 });

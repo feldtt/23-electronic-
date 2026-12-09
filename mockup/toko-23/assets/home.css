@@ -70,6 +70,7 @@ body.v2 .banner-main {
 body.v2 .bm-copy { position: relative; z-index: 1; padding: 36px 8px 36px 36px; display: flex; flex-direction: column; justify-content: center; }
 body.v2 .bm-place { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
 body.v2 .bm-place svg { width: 14px; height: 14px; }
+body.v2 a.bm-place:hover { color: #fff; text-decoration: underline; }
 body.v2 .banner-main h1 { color: #fff; margin-top: 12px; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
 body.v2 .banner-main h1 span { display: block; color: #ffd84d; }
 body.v2 .banner-main p { margin-top: 12px; color: rgba(255,255,255,0.88); font-size: 15px; max-width: 40ch; }

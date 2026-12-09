@@ -4,7 +4,7 @@ import path from "node:path";
 import { fail } from "./http.mjs";
 import { productsDir } from "./paths.mjs";
 
-export const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "cost", "price", "discount", "featured", "published"];
+export const FIELD_ORDER = ["category", "group", "series", "variant", "title", "model", "photo", "photos", "alt", "description", "specs", "wa_message", "order", "stock", "cost", "price", "discount", "check_first", "featured", "published"];
 export const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 export const groupList = (p) => [].concat(p.group ?? []).map((x) => String(x).trim()).filter(Boolean);
 export const safeId = (id) => typeof id === "string" && /^[a-z0-9][a-z0-9\-_.]*$/i.test(id) && !id.includes("..");
@@ -78,6 +78,8 @@ export function cleanProduct(input) {
     cost: parsePrice(input.cost),
     price: parsePrice(input.price),
     discount: parsePrice(input.discount),
+    // "Cek gudang dulu": stock/price not sure, so the website asks (Tanya stok & harga) instead of Order.
+    check_first: input.check_first === true,
     featured: input.featured === true,
     published: input.published !== false,
   };
@@ -117,6 +119,7 @@ export function bulkProducts({ ids, action, value }) {
     else if (action === "hide") p.published = false;
     else if (action === "category") p.category = value;
     else if (action === "stock") p.stock = value;
+    else if (action === "checkFirst") p.check_first = value === true;
     else if (action === "price") p.price = value;
     else if (action === "discount") {
       // Products without a price yet are left alone (a discount needs a price).

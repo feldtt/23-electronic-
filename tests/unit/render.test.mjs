@@ -189,3 +189,61 @@ test("the real home page and category pages list only brands from the catalogue"
     for (const b of list) assert.ok(products.some((p) => (c === "all" || p.category === c) && p.title.toLowerCase().includes(b.name.toLowerCase())), `${b.name} is in the catalogue`);
   }
 });
+
+test("sold-out sizes of a series stay visible but greyed out and not clickable; the card and page open on a size in stock", () => {
+  const products = catalogue([
+    P("kul-a-1", { category: "kulkas", group: ["Kulkas 2 Pintu"], title: "Kulkas A", series: "A", variant: "Merah", model: "A-RED", price: 3000000, stock: 0 }),
+    P("kul-a-2", { category: "kulkas", group: ["Kulkas 2 Pintu"], title: "Kulkas A", series: "A", variant: "Biru", model: "A-BLUE", price: 3500000, stock: 2 }),
+    P("kul-a-3", { category: "kulkas", group: ["Kulkas 2 Pintu"], title: "Kulkas A", series: "A", variant: "Hijau", model: "A-GREEN", price: 3600000 }),
+  ]);
+  const html = renderCategory(products, "kulkas");
+  // The sold-out chip is still there, as a plain span (no link, no hover data), marked off.
+  assert.match(html, /<span class="cv-chip off" aria-disabled="true" title="Merah: stok habis">Merah<\/span>/);
+  assert.doesNotMatch(html, /href="[^"]*#kul-a-1"/);
+  assert.equal((html.match(/<a class="cv-chip"/g) || []).length, 2);
+  // Card leads with the first size in stock; the price range leaves the sold-out one out.
+  assert.match(html, /class="card-model"><span>A-BLUE</);
+  assert.match(html, />Rp 3\.500\.000 - 3\.600\.000</);
+  assert.doesNotMatch(html, /card-badge gray/);
+  // Product page: the sold-out button is disabled, the first one in stock is picked.
+  const page = renderDetailPages(products).find((x) => x.html.includes('class="pd-vbtn')).html;
+  assert.match(page, /<button type="button" class="pd-vbtn off" data-id="kul-a-1"[^>]* disabled[^>]*>/);
+  assert.match(page, /class="pd-vbtn on" data-id="kul-a-2"/);
+  assert.match(page, /id="pdTitle">Kulkas A</);
+  assert.match(page, /id="pdSub">A-BLUE</);
+  // Search index marks it so the search cards can grey it too.
+  const s = buildSearchIndex(products)[0].s;
+  assert.deepEqual(s.map((m) => m.so || 0), [1, 0, 0]);
+});
+
+test("button and WhatsApp text: Order when ready (price, not 'cek gudang', in stock); otherwise Tanya stok & harga / Tanya stok", () => {
+  const products = catalogue([
+    P("ac-ready", { title: "AC Ready 1 PK Standard", price: 3000000, order: 1 }),
+    P("ac-check", { title: "AC Check 1 PK Standard", price: 3000000, check_first: true, order: 2 }),
+    P("ac-noprice", { title: "AC NoPrice 1 PK Standard", order: 3 }),
+    P("ac-out", { title: "AC Out 1 PK Standard", price: 3000000, stock: 0, order: 4 }),
+    P("ac-s-05", { title: "AC Seri 1/2 PK Standard", series: "Seri", variant: "1/2 PK", price: 3000000, order: 5 }),
+    P("ac-s-10", { title: "AC Seri 1 PK Standard", series: "Seri", variant: "1 PK", price: 3500000, check_first: true, order: 5 }),
+  ]);
+  const html = renderCategory(products, "ac");
+  const cardOf = (id) => html.split('<div class="card" ').find((c) => c.startsWith(`data-id="${id}"`));
+  const btn = (id) => cardOf(id).match(/<a class="card-wa[^>]*data-msg="([^"]*)"[^>]*>.*?<span class="cw-l">([^<]*)<\/span><\/a>/s).slice(1);
+  assert.deepEqual(btn("ac-ready"), ["Halo 23 Electronic, saya mau order AC Ready 1 PK Standard, harga Rp 3.000.000.", "Order"]);
+  assert.deepEqual(btn("ac-check"), ["Halo 23 Electronic, mau tanya stok &amp; harga AC Check 1 PK Standard.", "Tanya stok &amp; harga"]);
+  assert.equal(btn("ac-noprice")[1], "Tanya stok &amp; harga");
+  assert.equal(btn("ac-out")[1], "Tanya stok");
+  // Series: one size needs checking, so the card asks until a size is picked; each chip says what it needs.
+  const s = cardOf("seri");
+  assert.equal(btn("seri")[1], "Tanya stok &amp; harga");
+  assert.match(s, /data-order="Halo 23 Electronic, saya mau order AC Seri/);
+  assert.match(s, /<a class="cv-chip"[^>]*#ac-s-05"[^>]*data-ask=""/);
+  assert.match(s, /<a class="cv-chip"[^>]*#ac-s-10"[^>]*data-ask="1"/);
+  // Product pages
+  const pages = Object.fromEntries(renderDetailPages(products).map((x) => [x.id, x.html]));
+  assert.match(pages["ac-ready"], /id="pdWaLabel">Order via WhatsApp</);
+  assert.match(pages["ac-ready"], /id="pdBarLabel">Order</);
+  assert.match(pages["ac-check"], /id="pdWaLabel">Tanya stok &amp; harga via WhatsApp</);
+  assert.match(pages["ac-check"], /id="pdBarLabel">Tanya via WA</);
+  const data = JSON.parse(pages.seri.match(/id="pdData">([^<]*)</)[1]);
+  assert.deepEqual([data["ac-s-05"].cta, data["ac-s-10"].cta], ["Order via WhatsApp", "Tanya stok & harga via WhatsApp"]);
+});

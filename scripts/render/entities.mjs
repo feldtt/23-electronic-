@@ -27,7 +27,8 @@ export function buildEntities(products) {
     slugs.add(slug);
     members.forEach((m) => grouped.add(m.id));
     entities.push({
-      id: slug, series: name, members, lead: members[0], category: members[0].category,
+      // Lead = first size in stock: the card and the page open on it. Sold-out sizes stay as greyed-out chips.
+      id: slug, series: name, members, lead: members.find((m) => !soldOut(m)) || members[0], category: members[0].category,
       groups: unionGroups(members), order: Math.min(...members.map((m) => m.order ?? 1000)),
       featured: members.some((m) => m.featured === true),
     });
@@ -64,14 +65,13 @@ export function entityTitle(e) {
 }
 export const entityByOrder = (a, b) => a.order - b.order || entityTitle(a).localeCompare(entityTitle(b));
 export const allSoldOut = (e) => e.members.every(soldOut);
-export const minPrice = (e) => {
-  const prices = e.members.map((m) => Math.round(Number(m.price))).filter((n) => Number.isFinite(n) && n > 0);
-  return prices.length ? Math.min(...prices) : null;
+// Price range of the sizes in stock (all sizes when every one is sold out).
+const pricesOf = (e) => {
+  const inStock = e.members.filter((m) => !soldOut(m));
+  return (inStock.length ? inStock : e.members).map((m) => Math.round(Number(m.price))).filter((n) => Number.isFinite(n) && n > 0);
 };
-export const maxPrice = (e) => {
-  const prices = e.members.map((m) => Math.round(Number(m.price))).filter((n) => Number.isFinite(n) && n > 0);
-  return prices.length ? Math.max(...prices) : null;
-};
+export const minPrice = (e) => { const p = pricesOf(e); return p.length ? Math.min(...p) : null; };
+export const maxPrice = (e) => { const p = pricesOf(e); return p.length ? Math.max(...p) : null; };
 
 // Brand = first word of the title, skipping a leading type word ("Kulkas Sharp 2 Pintu 205L" -> "sharp").
 // "Dispenser Sharp Galon Bawah" -> "sharp" too.

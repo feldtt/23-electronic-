@@ -109,7 +109,14 @@ const fullName = (p) => {
   const [title, ...rest] = [p.title, p.variant, p.model].map((x) => String(x ?? "").trim());
   return [...new Set([title, ...rest.filter((x) => !` ${title} `.toLowerCase().includes(` ${x.toLowerCase()} `))].filter(Boolean))].join(" ");
 };
-export const defaultMessage = (p) => p.wa_message?.trim() || `Halo 23 Electronic, mau tanya stok & harga ${fullName(p)}.`;
+// Ready to order: has a price, in stock (or stock not tracked) and not marked "Cek gudang dulu" (check_first).
+// The button then says "Order" and the WhatsApp text is an order with the price; otherwise the visitor asks.
+export const orderable = (p) => p.price > 0 && p.check_first !== true && !soldOut(p);
+export const askMessage = (p) => `Halo 23 Electronic, mau tanya stok & harga ${fullName(p)}.`;
+export const orderMessage = (p) => `Halo 23 Electronic, saya mau order ${fullName(p)}, harga ${formatPrice(p.price)}.`;
+export const defaultMessage = (p) => p.wa_message?.trim() || (orderable(p) ? orderMessage(p) : askMessage(p));
+// Card button text.
+export const cardCta = (p) => (orderable(p) ? "Order" : soldOut(p) ? "Tanya stok" : "Tanya stok & harga");
 
 export function requireTitle(p) {
   const title = String(p.title ?? "").trim();

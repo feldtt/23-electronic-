@@ -20,7 +20,7 @@ export function closeDrawer() { drawer?.classList.remove('on'); scrim?.classList
 export function openDrawer(p, tpl) {
   ensureDrawer();
   const isNew = !p;
-  const d = p ? { ...p } : tpl ? { ...tpl } : { category: tab !== 'all' ? tab : 'ac', group: '', series: '', variant: '', title: '', model: '', photo: '', photos: [], alt: '', description: '', specs: [], wa_message: '', order: 1000, stock: null, cost: 0, price: 0, discount: 0, featured: false, published: true };
+  const d = p ? { ...p } : tpl ? { ...tpl } : { category: tab !== 'all' ? tab : 'ac', group: '', series: '', variant: '', title: '', model: '', photo: '', photos: [], alt: '', description: '', specs: [], wa_message: '', order: 1000, stock: null, cost: 0, price: 0, discount: 0, check_first: false, featured: false, published: true };
   const groups = [...new Set([...products.flatMap(groupsOf), ...tax.groups])].sort();
   drawer.innerHTML = `
     <div class="drawer-h"><h2>${isNew ? (tpl ? 'Duplicate product' : 'Add product') : 'Edit product'}</h2><button id="dx" aria-label="Close">×</button></div>
@@ -38,6 +38,7 @@ export function openDrawer(p, tpl) {
         <div class="fld"><label for="f_cat">Category</label>${catFieldHtml(d.category)}</div>
         <div class="fld"><label for="f_stock">Stock</label><input type="number" id="f_stock" min="0" value="${d.stock ?? ''}" placeholder="Not tracked"><small>Empty = not shown on the website. 0 = "Stok habis".</small></div>
       </div>
+      <div class="fld" style="display:flex;align-items:center;gap:12px"><label class="sw"><input type="checkbox" id="f_check" ${d.check_first ? 'checked' : ''}><span></span></label><b>Cek gudang dulu</b><small>Stock or price not sure yet: the website button says "Tanya stok &amp; harga" instead of "Order".</small></div>
       <div class="two">
         <div class="fld"><label for="f_cost">Cost / modal (Rp)</label><span class="prw"><input type="text" inputmode="numeric" id="f_cost" value="${d.cost > 0 ? fmtCost(d.cost) : ''}" placeholder="Not set"></span><small>Selling price = cost + Rp ${fmtNum(PRICING.markup)}. The cost is never shown on the website.</small></div>
         <div class="fld"><label for="f_disc">Discount (Rp)</label><span class="prw"><input type="text" inputmode="numeric" id="f_disc" value="${d.discount > 0 ? fmtNum(d.discount) : ''}" placeholder="None"></span><small>At most Rp ${fmtNum(PRICING.maxDiscount)}. Shown as a struck-through price.</small></div>
@@ -53,7 +54,7 @@ export function openDrawer(p, tpl) {
       <div class="fld"><label for="f_alt">Photo alt text</label><input type="text" id="f_alt" value="${esc(d.alt)}"></div>
       <div class="fld" style="display:flex;align-items:center;gap:12px"><label class="sw"><input type="checkbox" id="f_feat" ${d.featured ? 'checked' : ''}><span></span></label><b>Featured product</b><small>Shown in "Produk Unggulan" on the home page.</small></div>
       <div class="fld" style="display:flex;align-items:center;gap:12px"><label class="sw"><input type="checkbox" id="f_pub" ${d.published !== false ? 'checked' : ''}><span></span></label><b>Show on website</b></div>
-      <div class="preview"><h4>Card preview</h4><div class="pc"><div class="thumb" id="pv_th"></div><div><b id="pv_t"></b><div style="color:var(--muted);font-size:12.5px" id="pv_d"></div><span class="wa">Tanya stok</span></div></div></div>
+      <div class="preview"><h4>Card preview</h4><div class="pc"><div class="thumb" id="pv_th"></div><div><b id="pv_t"></b><div style="color:var(--muted);font-size:12.5px" id="pv_d"></div><span class="wa" id="pv_wa">Tanya stok</span></div></div></div>
     </form>
     <div class="drawer-f">
       ${isNew ? '<span></span>' : '<button type="button" class="btn btn-danger" id="del">Delete</button>'}
@@ -87,6 +88,9 @@ export function openDrawer(p, tpl) {
     for (const id of ['#pth', '#pv_th']) { const el = g(id); el.style.backgroundImage = bg; el.textContent = photo ? '' : 'No photo'; }
     g('#pv_t').textContent = g('#f_title').value || 'Product name';
     g('#pv_d').textContent = g('#f_desc').value || 'Short description';
+    // Same rule as the website (orderable in scripts/render/common.mjs): price, in stock, not "Cek gudang dulu".
+    const priced = parsePriceInput(g('#f_cost').value) > 0 || d.price > 0;
+    g('#pv_wa').textContent = g('#f_stock').value === '0' ? 'Tanya stok' : g('#f_check').checked || !priced ? 'Tanya stok & harga' : 'Order';
     g('#pl').innerHTML = photos.map((src, i) => `<div class="pli${i === 0 ? ' main' : ''}" style="background-image:url('${src.replace(/'/g, '%27')}')"><button type="button" data-i="${i}" data-a="rm" title="Remove" aria-label="Remove photo">×</button>${i === 0 ? '<span>Main</span>' : `<button type="button" data-i="${i}" data-a="main" class="mk">Make main</button>`}</div>`).join('');
   };
   g('#pl').onclick = (e) => {
@@ -97,7 +101,8 @@ export function openDrawer(p, tpl) {
     paint();
   };
   paint();
-  ['#f_title', '#f_desc'].forEach((id) => g(id).addEventListener('input', paint));
+  ['#f_title', '#f_desc', '#f_cost', '#f_stock'].forEach((id) => g(id).addEventListener('input', paint));
+  g('#f_check').addEventListener('change', paint);
   g('#dx').onclick = g('#cancel').onclick = closeDrawer;
 
   const drop = g('#drop'), file = g('#file');
@@ -134,7 +139,7 @@ export function openDrawer(p, tpl) {
     const body = {
       category: getCat(), group: getGroup(), series: (g('#f_series').value === '__new__' ? g('#f_series_new').value.trim() : g('#f_series').value), variant: g('#f_variant').value, title: g('#f_title').value, model: g('#f_model').value, photos,
       alt: g('#f_alt').value, description: g('#f_desc').value, specs: g('#f_specs').value, wa_message: g('#f_wa').value,
-      stock: g('#f_stock').value, cost: parsePriceInput(g('#f_cost').value), discount: parsePriceInput(g('#f_disc').value), featured: g('#f_feat').checked, published: g('#f_pub').checked,
+      stock: g('#f_stock').value, cost: parsePriceInput(g('#f_cost').value), discount: parsePriceInput(g('#f_disc').value), check_first: g('#f_check').checked, featured: g('#f_feat').checked, published: g('#f_pub').checked,
     };
     if (d.cost > 0 && !body.cost) body.price = 0;
     if (!body.category) return toast('Category is required', true);
